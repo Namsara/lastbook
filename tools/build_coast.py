@@ -26,6 +26,7 @@ ap = argparse.ArgumentParser(description='Add ocean and island polygons to an of
 ap.add_argument('pbf', help='.osm.pbf extract (read only)')
 ap.add_argument('dst', help='map database written by tools/build_map.py')
 ap.add_argument('--also', action='append', default=[], help='another .osm.pbf whose coastline is read too (repeatable)')
+ap.add_argument('--mainland-only', action='store_true', help='close only the longest open chain, keeping all closed islands')
 ap.add_argument('--box', help='west,south,east,north: close the sea along this box instead of out to longitude -125')
 ap.add_argument('--end-via', help='lon,lat;... sea points from the end of a chain that stops inside the box to the box edge')
 ap.add_argument('--start-via', help='lon,lat;... sea points from the box edge to the start of a chain that starts inside the box')
@@ -180,6 +181,8 @@ rings = []
 if ARGS.box:
     box = [float(v) for v in ARGS.box.split(',')]
     # the spurs belong to the longest open chain (the mainland), the one whose ends may stop inside the box
+    if ARGS.mainland_only:
+        opened = opened[:1]   # ignore fragments of a neighbouring region beyond the end of the mainland
     ends = [points(ARGS.start_via) + p + points(ARGS.end_via) if i == 0 else p for i, p in enumerate(opened)]
     rings = close_in_box(ends, box)
 else:

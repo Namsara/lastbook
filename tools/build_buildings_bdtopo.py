@@ -48,9 +48,12 @@ class OsmHeights:
     CELL = 100.0
 
     def __init__(self, pbf):
+        self.grid, self.polys = {}, []
+        self.read(pbf)
+
+    def read(self, pbf):
         import osmium
         from build_osm_heights import metres
-        self.grid, self.polys = {}, []
         fp = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY).with_locations('flex_mem')
               .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
               .with_filter(osmium.filter.KeyFilter('height', 'building:levels')))
@@ -155,14 +158,16 @@ def main():
     ap.add_argument('packages', nargs='+', help='extracted BD TOPO folders (or .gpkg files)')
     ap.add_argument('--out', required=True)
     ap.add_argument('--departments', default='14,50,61')
-    ap.add_argument('--osm', help='OpenStreetMap .osm.pbf for heights the BD TOPO lacks')
+    ap.add_argument('--osm', action='append', help='OpenStreetMap .osm.pbf for heights the BD TOPO lacks')
     a = ap.parse_args()
     t0 = time.time()
     pkgs = [bdtopo_package(p) for p in a.packages]
     depts = DepartmentFilter(pkgs, a.departments.split(','))
     osm = None
     if a.osm:
-        osm = OsmHeights(a.osm)
+        osm = OsmHeights(a.osm[0])
+        for extra in a.osm[1:]:
+            osm.read(extra)
         print(f'OpenStreetMap: {len(osm.polys):,} buildings with a height, {time.time() - t0:.0f}s', flush=True)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)

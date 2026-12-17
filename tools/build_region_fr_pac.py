@@ -204,20 +204,24 @@ def safe(names, archive):
 
 
 def unpack(name, digest=None):
+    expected = next(s.get('sha256') for s in sources() if s['file'] == name)
+    return unpack_archive(SOURCE / name, UNPACKED, expected, digest)
+
+
+def unpack_archive(archive, unpacked, expected, digest=None):
     """Each archive into its own folder, kept while the archive stays the same. Beside the folder, a .sha256 file names
     the archive it came from: an archive replaced under the same name is unpacked again, never read from the old
     folder. digest is the archive's SHA-256 when the caller has already computed it. Downloaded archives are data:
     nothing in them is run."""
-    archive = SOURCE / name
-    target = UNPACKED / name.rsplit('.', 1)[0]
+    name = archive.name
+    target = unpacked / archive.stem
     marker = target.with_name(target.name + '.sha256')
     digest = digest or sha256(archive)
+    if expected and digest != expected:
+        raise SystemExit(f'{archive}: not the expected file (SHA-256). Delete it and run "fetch" again.')
     if target.exists() and marker.is_file() and marker.read_text().strip() == digest:
         return target
     log('unpacking', name)
-    expected = next(s.get('sha256') for s in sources() if s['file'] == name)
-    if expected and digest != expected:   # checked again here: the file may have changed since "fetch"
-        raise SystemExit(f'{archive}: not the expected file (SHA-256). Delete it and run "fetch" again.')
     marker.unlink(missing_ok=True)
     if target.is_symlink():
         target.unlink()   # a link to a folder unpacked elsewhere: only the link goes, never what it points to
@@ -268,7 +272,7 @@ def data_as_of(pbf):
     return header.get('osmosis_replication_timestamp') or header.get('timestamp') or ''
 
 
-def companions(data=None):
+def companions(data=None, *, index=INDEX, **fields):
     """The small files a map set carries beside its layers, and its list of files."""
     data = data or DATA
     geo = data / 'derived' / 'geo'
@@ -290,7 +294,7 @@ def companions(data=None):
     # The address index is a sidecar beside the map set, as for the other regional builds: not in map-set.json.
     files = {f.relative_to(data).as_posix(): f.stat().st_size for f in sorted(geo.rglob('*'))
              if f.is_file() and f.parent != geo / 'addresses'}
-    (data / 'map-set.json').write_text(json.dumps({'name': INDEX, 'files': files, 'bytes': sum(files.values())}, indent=1) + '\n')
+    (data / 'map-set.json').write_text(json.dumps({'name': index, 'files': files, 'bytes': sum(files.values()), **fields}, indent=1) + '\n')
 
 
 def as_built(folder, outputs):
@@ -523,26 +527,30 @@ def check(data=None, outputs=None):
 
 def demo():
     """The data folder with an empty library beside it, so server.py starts on the map alone. Files are linked, not copied."""
-    if not (GEO / 'national.sqlite').exists():
+    make_demo(DATA, DEMO, TITLE, INDEX)
+
+
+def make_demo(data, demo_dir, title, index):
+    if not (data / 'derived/geo' / 'national.sqlite').exists():
         raise SystemExit('Run "build" first.')
-    shutil.rmtree(DEMO, ignore_errors=True)
-    for f in sorted(DATA.rglob('*')):
+    shutil.rmtree(demo_dir, ignore_errors=True)
+    for f in sorted(data.rglob('*')):
         if f.is_file():
-            target = DEMO / f.relative_to(DATA)
+            target = demo_dir / f.relative_to(data)
             target.parent.mkdir(parents=True, exist_ok=True)
             try:
                 os.link(f, target)
             except OSError:
                 shutil.copy2(f, target)
-    library = DEMO / 'library-data'
+    library = demo_dir / 'library-data'
     library.mkdir()
     (library / 'catalog.json').write_text('[]\n')
     (library / 'summary.json').write_text(json.dumps({'resources': 0, 'pdfs': 0, 'pdf_pages': 0, 'web_pages': 0, 'videos': 0,
                                                        'collections': 0, 'document_bytes': 0}) + '\n')
-    (DEMO / 'pack.json').write_text(json.dumps({
-        'name': 'Lastbook map trial: ' + TITLE, 'size': 'small', 'map': INDEX, 'built': datetime.date.today().isoformat(),
+    (demo_dir / 'pack.json').write_text(json.dumps({
+        'name': 'Lastbook map trial: ' + title, 'size': 'small', 'map': index, 'built': datetime.date.today().isoformat(),
         'sample': False, 'add_ons': [], 'counts': {}, 'known_gaps': [], 'incomplete': 0}, indent=1) + '\n')
-    print(f'python3 server.py --data {DEMO.relative_to(ROOT).as_posix()} --no-index')
+    print(f'python3 server.py --data {demo_dir.relative_to(ROOT).as_posix()} --no-index')
 
 
 def main():

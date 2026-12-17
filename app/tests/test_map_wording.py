@@ -17,7 +17,7 @@ RPG = 'https://geoservices.ign.fr/rpg'
 USDA = 'https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php'
 
 
-class MapWording(unittest.TestCase):
+class MapHTTP(unittest.TestCase):
     def setUp(self):
         import server  # other test modules set their data folder at import time
         self.server = server
@@ -75,6 +75,8 @@ class MapWording(unittest.TestCase):
             self.assertEqual(item.get('crop_declaration'), 'IGN/ASP, RPG 2025' if source == RPG else None)
         return member
 
+
+class MapWording(MapHTTP):
     def test_us_crop_and_credits_without_region_metadata(self):
         self.layer('map', data_as_of='2026-10-25T21:21:21Z')
         self.layer('crops', built='{"year":2025,"cells":1,"states":1}')

@@ -20,8 +20,9 @@ Output tables:
   poi(id, cls, name, lon, lat)             help-relevant points (hospitals, pharmacies, water...)
   meta(key, value)
 """
-import argparse, math, sqlite3, struct, time
+import argparse, hashlib, math, sqlite3, struct, time
 from array import array
+from contextlib import ExitStack, closing
 from pathlib import Path
 
 Q = 1e6
@@ -135,7 +136,7 @@ MAP_SCHEMA = '''DROP TABLE IF EXISTS feat; DROP TABLE IF EXISTS feat_idx; DROP T
       CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);'''
 
 
-def build(src, dst, metadata, buildings=True, waterways=True):
+def build(src, dst, metadata, buildings=True, waterways=True, others=()):
     t0 = time.time()
     dst.executescript('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;')
     dst.executescript(MAP_SCHEMA)
@@ -150,13 +151,25 @@ def build(src, dst, metadata, buildings=True, waterways=True):
         dst.execute('INSERT INTO feat_idx VALUES (?,?,?,?,?,?,?)', (fid[0], *bx, minz, 30))
 
     def each(table, cols='fclass,name'):
-        for row in src.execute(f'SELECT geom,{cols} FROM {table}'):
-            if row[0] is None:
+        # Overlapping Geofabrik extracts contain the same OSM ways at the seam.
+        # Compare within one layer and class only. A road may have several parts.
+        seen = set()
+        for source in (src, *others):
+            if table.startswith('gis_osm_traffic') and not source.execute(
+                    'SELECT 1 FROM sqlite_master WHERE name=?', (table,)).fetchone():
                 continue
-            try:
-                yield gpkg_parts(row[0]), row[1:]
-            except Exception:
-                continue
+            for row in source.execute(f'SELECT geom,{cols} FROM {table}'):
+                if row[0] is None:
+                    continue
+                if others:
+                    key = (hashlib.blake2b(row[0], digest_size=16).digest(), row[1:])
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                try:
+                    yield gpkg_parts(row[0]), row[1:]
+                except Exception:
+                    continue
 
     # Water bodies
     for parts, (cls, name) in each('gis_osm_water_a_free'):
@@ -198,8 +211,6 @@ def build(src, dst, metadata, buildings=True, waterways=True):
     # Geofabrik files fuel stations under "traffic", not "pois"; only fuel is taken from those tables.
     for table in ('gis_osm_pois_free', 'gis_osm_pois_a_free', 'gis_osm_natural_free', 'gis_osm_natural_a_free',
                   'gis_osm_traffic_free', 'gis_osm_traffic_a_free'):
-        if table.startswith('gis_osm_traffic') and not src.execute('SELECT 1 FROM sqlite_master WHERE name=?', (table,)).fetchone():
-            continue   # a cut extract may leave the traffic tables out; any other table missing is still an error
         for parts, (cls, name) in each(table):
             if cls not in POI_KEEP:
                 continue
@@ -221,6 +232,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description='Geofabrik free GeoPackage -> offline map database')
     ap.add_argument('src', help='extracted .gpkg (read only)')
     ap.add_argument('dst', help='map database to write (its four tables are replaced)')
+    ap.add_argument('--also', action='append', default=[], help='another overlapping Geofabrik GeoPackage (repeatable)')
     ap.add_argument('--source', default='OpenStreetMap contributors, via Geofabrik socal-latest-free.gpkg.zip (ODbL 1.0)', help='meta.source')
     ap.add_argument('--data-as-of', default='2026-10-25T21:21:21Z', help='meta.data_as_of: the date in the extract\'s README')
     ap.add_argument('--bounds', default='-121.36,32.50,-114.10,35.89', help='meta.bounds: west,south,east,north')
@@ -230,5 +242,8 @@ if __name__ == '__main__':
     a = ap.parse_args()
     metadata = {'source': a.source, 'data_as_of': a.data_as_of, 'bounds': a.bounds,
                 'built': time.strftime('%Y-%m-%dT%H:%M:%S'), **({'region': a.region} if a.region else {})}
-    with sqlite3.connect(Path(a.src).resolve().as_uri() + '?mode=ro', uri=True) as source, sqlite3.connect(a.dst) as output:
-        build(source, output, metadata, buildings=not a.no_buildings, waterways=not a.no_waterways)
+    with ExitStack() as stack:
+        sources = [stack.enter_context(closing(sqlite3.connect(Path(p).resolve().as_uri() + '?mode=ro', uri=True)))
+                   for p in (a.src, *a.also)]
+        output = stack.enter_context(closing(sqlite3.connect(a.dst)))
+        build(sources[0], output, metadata, buildings=not a.no_buildings, waterways=not a.no_waterways, others=sources[1:])

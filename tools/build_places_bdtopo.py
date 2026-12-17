@@ -42,7 +42,8 @@ from lambert93 import to_lonlat  # noqa: E402
 
 SOURCE = 'IGN BD TOPO'
 DEPT_NAME = {'04': 'Alpes-de-Haute-Provence', '05': 'Hautes-Alpes', '06': 'Alpes-Maritimes', '13': 'Bouches-du-Rhône',
-             '14': 'Calvados', '50': 'Manche', '61': 'Orne', '83': 'Var', '84': 'Vaucluse'}
+             '14': 'Calvados', '27': 'Eure', '50': 'Manche', '61': 'Orne', '76': 'Seine-Maritime',
+             '83': 'Var', '84': 'Vaucluse'}
 HABITATION_KIND = {'Lieu-dit habité': 'hamlet', 'Quartier': 'neighbourhood', 'Château': 'château', 'Moulin': 'mill',
                    'Grange': 'farm building', 'Ruines': 'ruins', 'Habitat temporaire': 'temporary settlement'}
 UNINHABITED_KIND = {'Lieu-dit non habité': 'locality', 'Bois': 'wood', 'Arbre': 'notable tree', 'Pare-feu': 'firebreak'}

@@ -37,7 +37,8 @@ FT_PER_M = 1 / 0.3048
 BDTOPO_URL = 'https://geoservices.ign.fr/bdtopo'
 ROE_URL = 'https://www.data.gouv.fr/datasets/597b4533c751df06dd254d52/'
 DEPT_NAME = {'04': 'Alpes-de-Haute-Provence', '05': 'Hautes-Alpes', '06': 'Alpes-Maritimes', '13': 'Bouches-du-Rhône',
-             '14': 'Calvados', '50': 'Manche', '61': 'Orne', '83': 'Var', '84': 'Vaucluse'}
+             '14': 'Calvados', '27': 'Eure', '50': 'Manche', '61': 'Orne', '76': 'Seine-Maritime',
+             '83': 'Var', '84': 'Vaucluse'}
 
 # surface_hydrographique nature -> (layer, cls) for drawing, as tools/build_water.py LAYER / AREA_LAYER
 SURFACE_LAYER = {'Ecoulement naturel': ('water', 'river'), 'Ecoulement canalisé': ('water', 'river'), 'Canal': ('water', 'river'),

@@ -142,15 +142,24 @@ def fill(rings, x0, y0, step, w, h, flip=True):
 MASK_STEP = 50.0
 
 
-def load_mask(path, layer, names, name_col):
+def load_mask(path, layer, names, name_col, others=()):
     """Polygons named `names` in a GeoPackage layer -> (label grid of 1..len(names), x0, y0) on a 50 m Lambert-93 grid."""
     db = connect_ro(path)
     srs = db.execute('SELECT srs_id FROM gpkg_geometry_columns WHERE table_name=?', (layer,)).fetchone()[0]
     defn = db.execute('SELECT organization, organization_coordsys_id, definition FROM gpkg_spatial_ref_sys WHERE srs_id=?', (srs,)).fetchone()
     lambert = defn[1] == 2154 or ('Lambert' in (defn[2] or '') and '93' in (defn[2] or ''))
+    # Adjacent extracts may both hold the same department boundary.
+    extras = [connect_ro(p) for p in others]
+    for extra in extras:
+        if extra.execute('SELECT srs_id FROM gpkg_geometry_columns WHERE table_name=?', (layer,)).fetchone()[0] != srs:
+            raise SystemExit('mask: incompatible coordinate systems')
     polys = {}
     for n in names:
         rows = db.execute(f'SELECT geom FROM "{layer}" WHERE "{name_col}"=?', (n,)).fetchall()
+        for extra in extras:
+            if rows:
+                break
+            rows = extra.execute(f'SELECT geom FROM "{layer}" WHERE "{name_col}"=?', (n,)).fetchall()
         if len(rows) != 1:
             raise SystemExit(f'mask: {len(rows)} polygons named {n!r} in {layer}')
         rings = [r for p in gpkg_polygons(rows[0][0]) for r in p]
@@ -199,6 +208,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--rpg', required=True, help='RPG_Parcelles.gpkg')
     ap.add_argument('--mask', required=True, help='GeoPackage with the polygons of the area to keep')
+    ap.add_argument('--also-mask', action='append', default=[], help='another mask GeoPackage in the same CRS')
     ap.add_argument('--mask-layer', default='gis_osm_adminareas_a_free')
     ap.add_argument('--mask-name-col', default='name')
     ap.add_argument('--mask-names', default='Calvados,Manche,Orne')
@@ -209,7 +219,7 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
     names = a.mask_names.split(',')
-    mask = load_mask(a.mask, a.mask_layer, names, a.mask_name_col)
+    mask = load_mask(a.mask, a.mask_layer, names, a.mask_name_col, a.also_mask)
     print(f'mask: {mask[0].shape[1]} x {mask[0].shape[0]} cells of {MASK_STEP:.0f} m, {time.time() - t0:.0f}s', flush=True)
 
     # 1. every parcel: area by code inside and outside the mask (the report), and the kept perennial parcels
