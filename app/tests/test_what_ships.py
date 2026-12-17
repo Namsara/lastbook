@@ -7,6 +7,7 @@ and no household area or working name in the web/ and content/ an app build pack
 Uses the made-up library in derived/app-build/testdata (no model). Never packaged."""
 import json, os, re, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -83,6 +84,11 @@ class Article(unittest.TestCase):
 class Guides(unittest.TestCase):
     """The made-up library holds none of the guides' documents and no encyclopedia, so nothing the guides name may show."""
 
+    def setUp(self):
+        # Address tests can import engine.paths before this module selects its fixture.
+        self.enterContext(patch.multiple(server, HERE=DATA, LIB=DATA / 'library-data',
+                                         _pack={}, _cat={'mtime': 0}))
+
     def test_nothing_shown_opens_nothing(self):
         self.assertEqual(server.zim_names(), [])
         for t in server.topics_resolved():
@@ -112,6 +118,8 @@ class WhatShips(unittest.TestCase):
             self.assertFalse([p for p in files if p.name in SHIP['never_ship']])
             for p in files:
                 self.assertIsNone(HOUSEHOLD.search(p.read_text(encoding='utf-8', errors='replace')), p)
+            emergency = Path('content/emergency/FR.json')
+            self.assertEqual((Path(out) / emergency).read_bytes(), (ROOT / emergency).read_bytes())
             land = (Path(out) / 'content/topics/land.json').read_text(encoding='utf-8')
             self.assertNotIn('"land-', land)
             grow = (Path(out) / 'content/topics/grow.json').read_text(encoding='utf-8')
@@ -135,6 +143,27 @@ class WhatShips(unittest.TestCase):
                 code = marshal.loads(marshal.dumps(compile(src, 'x', 'exec')))
                 self.assertTrue(mod.HOUSEHOLD.search(mod.numbers(code)), (scan, src))
             self.assertIsNone(mod.HOUSEHOLD.search(mod.numbers(compile('A = (39.0997, 2.5)', 'x', 'exec'))))
+
+    def test_mac_personal_build_needs_no_release_files(self):
+        # Exercise the real spec's file selection without compiling a Mac app on other platforms.
+        import runpy
+        import types
+        hooks = types.SimpleNamespace(collect_all=lambda _: ([], [], []), collect_submodules=lambda _: [])
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {'PyInstaller.utils.hooks': hooks}):
+            root = Path(tmp)
+            stage = root / 'ship'
+            subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'packaging/ship_app_files.py'), str(stage)],
+                           check=True, capture_output=True)
+            inputs = {k: Mock() for k in ('Analysis', 'PYZ', 'EXE', 'COLLECT', 'BUNDLE')}
+            inputs.update(SPECPATH=str(root / 'packaging'), workpath=tmp)
+            for local in ('1', '0'):
+                with patch.dict(os.environ, LASTBOOK_SHIP=str(stage), LASTBOOK_LOCAL_BUILD=local,
+                                LASTBOOK_SPARKLE_PUBLIC_ED_KEY=''):
+                    spec = runpy.run_path(str(ROOT / 'packaging/lastbook_macos.spec'), init_globals=inputs)
+                names = {Path(src).name for src, _ in spec['datas'] + spec['binaries']}
+                self.assertTrue({'FR.json', 'i18n-locales.js', 'map.js', 'roots.pem'} <= names)
+                for name in ('manifest-v1.json', 'lastbook-llm', 'LICENSE-llama.cpp.txt'):
+                    self.assertEqual(name in names, local == '0', name)
 
     def test_shipped_code_names_no_household_place(self):
         for rel in ('server.py', 'assistant.py', 'retrieval.py', 'engine/library.py', 'engine/saved_pages.py', 'engine/paths.py', 'app/main.py', 'app/bridge.py',

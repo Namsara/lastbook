@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds Lastbook.app for Apple Silicon. Needs uv. Run from anywhere:
 #   bash packaging/build_app_macos.sh
+#   bash packaging/build_app_macos.sh --local   # existing library, no release manifest required
 #
 # Each build gets a new folder, derived/app-build/mac/<date-time>/, so nothing ever has to be removed.
 # derived/app-build/mac/Lastbook.app points at the newest good one.
@@ -10,6 +11,13 @@
 # its SHA-256 pinned in sparkle.lock.json) and LASTBOOK_SPARKLE_PUBLIC_ED_KEY (generate_keys' public key). Neither: About offers the
 # download page, as before. Only one, or a digest that does not match: the build stops.
 set -euo pipefail
+export LASTBOOK_LOCAL_BUILD=0
+if [[ "$#" == 1 && "$1" == "--local" ]]; then
+  export LASTBOOK_LOCAL_BUILD=1
+elif [[ "$#" != 0 ]]; then
+  echo "Usage: bash packaging/build_app_macos.sh [--local]" >&2
+  exit 2
+fi
 HERE="$(dirname "$(/bin/realpath "$0")")"
 ROOT="$(dirname "$HERE")"
 BUILD="$ROOT/derived/app-build"
@@ -29,7 +37,11 @@ mkdir -p "$OUT"
 uv pip install --python "$VENV/bin/python" -r "$HERE/requirements_macos.txt"
 "$VENV/bin/python" -I -B "$HERE/ship_app_files.py" "$OUT/ship"   # web/ and content/ as they ship: see ship_edits.json
 # What setup can install (docs/SETUP-API.md): the packs publish-packs has verified, with Small from the 1.0.0 release, and the model
-"$VENV/bin/python" -I -B "$HERE/release_manifest.py" --small-from "$ROOT/derived/release/1.0.0-20261104-1507" --out "$OUT/ship/setup/manifest-v1.json"
+if [[ "$LASTBOOK_LOCAL_BUILD" == 1 ]]; then
+  echo "Personal build for an existing library. No bundled Setup manifest."
+else
+  "$VENV/bin/python" -I -B "$HERE/release_manifest.py" --small-from "$ROOT/derived/release/1.0.0-20261104-1507" --out "$OUT/ship/setup/manifest-v1.json"
+fi
 # Release gate: setup's downloader verifies every download host through engine/setup/roots.pem only (no system trust store)
 "$VENV/bin/python" -I -B "$HERE/check_tls_roots.py" || { echo "TLS roots gate failed: refresh engine/setup/roots.pem (packaging/setup_roots.py)" >&2; exit 1; }
 export LASTBOOK_SHIP="$OUT/ship"

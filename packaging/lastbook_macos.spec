@@ -32,13 +32,17 @@ def clean_sysconfig():
 
 
 datas = files('web', 'web') + files('content', 'content', 'gaps.json') + files('content/topics', 'content/topics', '*.json')
+datas += files('content/emergency', 'content/emergency', '*.json')
 binaries = []
 hidden = ['server', 'retrieval', 'assistant', 'llm_local', 'engine.paths', 'engine.library', 'engine.safe_paths', 'engine.encyclopedias', 'engine.saved_pages', 'engine.address_search', 'engine.page_tables', 'engine.notes', 'engine.model_server', 'bridge', 'shell_macos', 'PyObjCTools.AppHelper', 'update_macos']
 # The optional local AI's runner (packaging/llm/build_llm_macos.sh), in Contents/Frameworks/llm/. The model itself never ships.
 LLM = ROOT / 'derived' / 'llm' / 'bin-mac'
-binaries += [(str(LLM / 'lastbook-llm'), 'llm')]
-datas += [(str(LLM / 'LICENSE-llama.cpp.txt'), 'llm')]
-datas += [(str(SHIP / 'setup' / 'manifest-v1.json'), 'setup')]   # what first-run setup can install
+local_build = os.environ.get('LASTBOOK_LOCAL_BUILD') == '1'
+if not local_build or (LLM / 'lastbook-llm').is_file():
+    binaries += [(str(LLM / 'lastbook-llm'), 'llm')]
+    datas += [(str(LLM / 'LICENSE-llama.cpp.txt'), 'llm')]
+if not local_build:
+    datas += [(str(SHIP / 'setup' / 'manifest-v1.json'), 'setup')]   # what first-run setup can install
 hidden += collect_submodules('engine.setup')
 datas += [(str(ROOT / 'engine' / 'setup' / 'roots.pem'), 'engine/setup')]   # the only roots setup's downloader trusts
 for package in ('libzim', 'pypdfium2', 'pypdfium2_raw'):   # loaded only when a ZIM or PDF is first opened, and they carry native libraries
