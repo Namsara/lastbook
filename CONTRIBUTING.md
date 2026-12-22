@@ -22,7 +22,7 @@ python3 -B -m unittest app.tests.test_readable app.tests.test_bridge app.tests.t
 ```
 
 ```bash
-python3 -B -m unittest app.tests.test_map_wording app.tests.test_fr_adaptation
+python3 -B -m unittest app.tests.test_map_wording app.tests.test_fr_adaptation app.tests.test_topic_search_fr app.tests.test_fetch_fr_kit
 ```
 
 Run these before you open a pull request (the tests that run browser scripts, such as `test_topic_search`, `test_appearance_ui`, `test_video_moments` and `test_wiki_routes`, need Node and are skipped without it; `test_shell_macos` and part of `test_update_macos` need a Mac with PyObjC and are skipped elsewhere; `test_run_source_linux` needs bash and is skipped on Windows; `test_encyclopedias_real` needs a real ZIM file; and without the packages from [Set up](#set-up), the tests that need them are skipped: `test_retrieval` and a few in `test_readable`, `test_video_transcripts` and `test_bridge` for NumPy, `test_videos_search`, `test_videos_speed` and the PDF tests in `test_bridge` for pypdfium2 (and one in `test_library_extract` when there is no `pdftotext` either), one each in `test_libq` and `test_validate_topics` for libzim). Install those packages to run them all. Every `app/tests/test_*.py` module belongs in this command; `test_test_list` fails when one is left out. If you change the packaging, also run the build for your platform: it ends
