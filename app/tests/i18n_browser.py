@@ -167,6 +167,58 @@ class Browser(unittest.TestCase):
         finally:
             context.close()
 
+    def test_french_library(self):
+        self.language_file.write_text('{"language":"fr"}', encoding='utf-8')
+        self.configure_setup(current=DATA)
+        with serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
+            page.goto(origin + '/#/guides')
+            expect(page.locator('.emergency h2')).to_have_text('Numéros d’urgence — France')
+            expect(page.locator('.emergency strong').first).to_have_text('112')
+            expect(page.locator('.emergency details')).to_contain_text('Enfance en danger')
+            expect(page.locator('#bigQ')).to_have_attribute('placeholder', 'Ex. faire bouillir de l’eau, coupure, panne de courant')
+            for path, heading in [('videos', 'Vidéos'), ('encyclopedias', 'Encyclopédies'),
+                                  ('ask', 'Que voulez-vous savoir ?'), ('about', 'À propos de cette bibliothèque'),
+                                  ('map', 'Carte et secours à proximité')]:
+                page.evaluate('(path) => location.hash = "#/" + path', path)
+                expect(page.locator('main h1')).to_have_text(heading)
+            expect(page.locator('#layers-btn')).to_contain_text('Couches')
+            expect(page.locator('#pq')).to_have_attribute('placeholder', 'Rechercher une adresse, ville ou code postal')
+
+    def test_french_map_and_archives_in_both_languages(self):
+        names = ['wikipedia_fr_medicine.zim', 'ifixit_fr_all.zim', 'diy.stackexchange.com_en.zim',
+                 'wikipedia_fr_all.zim', 'woodworking.stackexchange.com_en.zim']
+        self.configure_setup(current=DATA)
+        self.enterContext(patch.object(server, 'zim_names', return_value=names))
+        self.enterContext(patch.object(server.install, 'map_set', return_value={'name': 'FR-NOR'}))
+        with serve(server, self.language_file) as (origin, http):
+            for lang, title, emergency in [('en', 'Stack Exchange — Home improvement (DIY)', 'Emergency numbers — France'),
+                                           ('fr', 'Stack Exchange — Bricolage (DIY)', 'Numéros d’urgence — France')]:
+                self.language_file.write_text(json.dumps({'language': lang}))
+                with self.page(origin, http) as page:
+                    page.goto(origin + '/#/guides')
+                    expect(page.locator('.emergency h2')).to_have_text(emergency)
+                    page.evaluate('location.hash = "#/encyclopedias"')
+                    expect(page.locator('main a.card')).to_have_count(len(names))
+                    expect(page.locator('main')).to_contain_text(title)
+                    expect(page.locator('main')).not_to_contain_text('undefined')
+
+    def test_french_guides_change_with_the_preference(self):
+        for suffix, title in [('', 'Water'), ('-fr', 'Eau')]:
+            folder = self.tmp / 'content' / ('topics' + suffix)
+            folder.mkdir(parents=True)
+            (folder / 'water.json').write_text(json.dumps(dict(id='water', title=title, short=title, mode='now')))
+        self.configure_setup(current=DATA)
+        self.language_file.write_text('{"language":"fr"}', encoding='utf-8')
+        with patch.object(server, 'APP', self.tmp), serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
+            page.goto(origin + '/#/guides')
+            expect(page.locator('.need small')).to_have_text('Eau')
+            self.assertEqual(page.evaluate("async () => (await (await fetch('/api/topics')).json())[0].title"), 'Eau')
+            self.assertEqual(page.evaluate("async () => (await (await fetch('/api/topics')).json())[0].title"), 'Eau')
+            self.language_file.write_text('{"language":"en"}', encoding='utf-8')
+            page.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}))")
+            expect(page.locator('.need small')).to_have_text('Water')
+            expect(page.locator('.hero h1')).to_have_text('What do you need?')
+
     def test_setup_save_and_library_in_a_fresh_profile(self):
         self.configure_setup()
         with serve(server.setup_api.SetupServer, self.language_file) as (origin, http), self.page(origin, http) as page:

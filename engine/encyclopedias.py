@@ -20,13 +20,37 @@ INITIAL_CHARS = 2000
 READ_CHARS = 3500
 TRUST = 'Community-written encyclopedia'
 
-# Short names as they appear on the Encyclopedias page (web/app.js ZIMNAMES / ZIMS).
+# More specific archive names must precede the general Wikipedia prefix.
 LABELS = (
+    ('wikipedia_fr_medicine', 'WikiMed FR — medical encyclopedia'),
+    ('wikipedia_fr_all', 'Wikipedia FR'),
+    ('ifixit_fr', 'iFixit FR — repair guides'),
     ('mdwiki', 'Medical encyclopedia (MDWiki)'),
     ('wikipedia', 'Wikipedia (text only)'),
     ('wikibooks', 'Wikibooks — how-to textbooks'),
     ('appropedia', 'Appropedia — appropriate technology'),
 )
+
+FRENCH_LABELS = (
+    ('wikipedia_fr_medicine', 'WikiMed FR — encyclopédie médicale'),
+    ('wikipedia_fr_all', 'Wikipédia FR'),
+    ('ifixit_fr', 'iFixit FR — guides de réparation'),
+    ('mdwiki', 'Encyclopédie médicale (MDWiki)'),
+    ('wikipedia', 'Wikipédia'),
+    ('wikibooks', 'Wikibooks — manuels pratiques'),
+    ('appropedia', 'Appropedia — technologies adaptées'),
+)
+STACK_EXCHANGE = {
+    'diy': ('Home improvement (DIY)', 'Bricolage (DIY)'),
+    'outdoors': ('Outdoors & survival', 'Plein air & survie'),
+    'gardening': ('Gardening', 'Potager & jardinage'),
+    'cooking': ('Cooking & preservation', 'Cuisine & conservation'),
+    'electronics': ('Electronics & energy', 'Électronique & énergie'),
+    'mechanics': ('Car repair', 'Mécanique auto'),
+    'ham': ('Amateur radio', 'Radioamateur'),
+    'medicalsciences': ('Medical sciences', 'Sciences médicales'),
+    'sustainability': ('Sustainable living', 'Autonomie & sobriété'),
+}
 
 # zim/<file>.zim/<Article_path> as used in content/topics and #/wiki/ addresses.
 KEY = re.compile(r'^(?:zim/)?([^/]+\.zim)/(.+)$', re.I)
@@ -72,9 +96,14 @@ def list_files(root=None):
     return [n for n in names if zim_path(n, root) is not None]
 
 
-def publisher(name):
+def publisher(name, lang='en'):
     stem = (name or '').lower()
-    for prefix, label in LABELS:
+    site, sep, _ = stem.partition('.stackexchange')
+    if sep and site:
+        labels = STACK_EXCHANGE.get(site)
+        title = labels[lang == 'fr'] if labels else site.replace('-', ' ').replace('.', ' ').title()
+        return 'Stack Exchange — ' + title
+    for prefix, label in (FRENCH_LABELS if lang == 'fr' else LABELS):
         if stem.startswith(prefix):
             return label
     return Path(name or '').stem.replace('_', ' ') or 'Encyclopedia'

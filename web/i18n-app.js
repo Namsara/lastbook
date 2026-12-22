@@ -44,6 +44,8 @@
   function activate(saved) {
     selection = saved || 'en';
     engine.usePreferredLocales(selection);
+    // French covers the full shell. Other previews still mark just their translated leaves.
+    document.documentElement.lang = engine.catalogLocale === 'fr' ? 'fr' : 'en';
     apply();
     document.dispatchEvent(new Event('lastbook:languagechange'));
   }
@@ -133,7 +135,8 @@
     });
   }
 
-  activate(desktop ? readHint() : null);
+  const requested = new URLSearchParams(location.search).get('lang');
+  activate(desktop ? readHint() : LANGUAGES.includes(requested) ? requested : null);
   if (desktop) {
     load();
     // Returning from Settings can restore the old library document and its

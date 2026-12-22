@@ -29,9 +29,9 @@ def view(page):
 
 
 class Map(ux_harness.LibraryTest):
-    def crop_map(self, metric, source, declaration=None):
+    def crop_map(self, metric, source, declaration=None, lang='en'):
         """One apple block, both as a coloured patch and in the nearby list."""
-        page = self.open()
+        page = self.open('?lang=fr#/guides' if lang == 'fr' else '#/guides')
         info = {**BASE_ONLY, 'layers': ['orchard'], 'units': 'metric' if metric else 'us'}
         if metric:
             info.update(meta={'region': 'Basse-Normandie', 'data_as_of': '2026-11-24T21:00:00Z'},
@@ -62,7 +62,7 @@ class Map(ux_harness.LibraryTest):
         expect(page.locator('#near')).to_contain_text(area)
         return page
 
-    def check_crop_cards(self, page, wording, year_label, area_label):
+    def check_crop_cards(self, page, wording, year_label, area_label, summary=None):
         # No pins in view. Wait for the red overlay to draw, then click the patch itself.
         page.wait_for_function('''() => {
             const c = document.querySelector('#mapc');
@@ -79,7 +79,7 @@ class Map(ux_harness.LibraryTest):
         page.click('#card .x')
         page.click('#near button')
         expect(card).to_be_visible()
-        expect(card).to_contain_text('Apples · about ' + ('10 ha' if 'IGN' in wording else '25 acres') + ' in this block')
+        expect(card).to_contain_text(summary or 'Apples · about ' + ('10 ha' if 'IGN' in wording else '25 acres') + ' in this block')
         expect(card.locator('.caveat')).to_have_text(wording)
 
     def test_us_crop_cards(self):
@@ -92,6 +92,17 @@ class Map(ux_harness.LibraryTest):
         page = self.crop_map(True, 'https://geoservices.ign.fr/rpg', 'IGN/ASP, RPG 2025')
         self.check_crop_cards(page, 'IGN/ASP, RPG 2025. Farmers declared these parcels. Public access is unverified. '
                               'Private farmland — ask first.', 'Declaration year', 'Crop area in this block (ha)')
+
+    def test_french_normandy_crop_and_layers(self):
+        page = self.crop_map(True, 'https://geoservices.ign.fr/rpg', 'IGN/ASP, RPG 2025', 'fr')
+        expect(page.locator('.maphead')).to_contain_text('Carte routière hors ligne au 24/11/2026')
+        expect(page.locator('#near')).to_contain_text('Pommes')
+        self.check_crop_cards(page, 'IGN/ASP, RPG 2025. Parcelles déclarées par les agriculteurs. '
+                              'Accès public non vérifié. Terrain privé — demander avant.',
+                              'Année de déclaration', 'Surface cultivée dans ce bloc (ha)', 'Pommes · environ 10 ha dans ce bloc')
+        page.click('#layers-btn')
+        expect(page.locator('#layers')).to_contain_text('Cultures pérennes')
+        expect(page.locator('#layers')).to_contain_text('Vergers')
 
     def test_region_without_a_date_never_promises_the_us_date(self):
         info = {**BERLIN, 'units': 'metric', 'credit': 'OpenStreetMap contributors',

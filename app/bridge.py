@@ -296,6 +296,12 @@ class _Sock:
 
 def _make_handler(base, language_file):
     class BridgeHandler(base):
+        def preferred_language(self):
+            try:
+                return ui_language._load(language_file) if language_file is not None else None
+            except OSError:
+                return None
+
         def do_GET(self):
             if language_file is not None and self.path == ui_language.ROUTE:
                 return ui_language.handle(self, language_file)

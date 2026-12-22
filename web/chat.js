@@ -1,6 +1,16 @@
 'use strict';
 /* "Ask the library" — chat with the local model, grounded in the library. Conversations stay on this device only. */
 const Chat = (() => {
+  const STARTERS_FR = [
+    ['water', 'L’eau est coupée. Comment rendre l’eau potable ?'],
+    ['hurt', 'Une plaie profonde saigne sans arrêt. Que faire ?'],
+    ['power', 'Comment utiliser un groupe électrogène en sécurité pendant une panne ?'],
+    ['food', 'Le réfrigérateur est arrêté depuis six heures. Quels aliments puis-je garder ?'],
+    ['sanitation', 'Comment installer des toilettes de secours ?'],
+    ['comms', 'Comment rester en contact sans téléphone ?'],
+    ['grow', 'Quels légumes planter ce mois-ci ?'],
+    ['repair', 'Comment vidanger un groupe électrogène Honda EU2200i ?']
+  ];
   const STARTERS = [
     ['water', 'The tap water is off. How do I make water safe to drink?'],
     ['hurt', 'Someone has a deep cut that won’t stop bleeding. What do I do?'],
@@ -18,15 +28,17 @@ const Chat = (() => {
   const ABOUT_STARTERS = { doc: ['Explain this page in simple words', 'What are the warnings on this page?', 'Is there a video that shows this?'],
     video: ['Summarise what this video shows', 'What safety points does this video make?', 'Find a manual page that covers the same thing'],
     topic: ['What should I do first?', 'What are the most important warnings?', 'Which video should I watch first?'] };
+  const states = () => french() ? { starting: 'Démarrage de l’IA locale…', thinking: 'Réflexion…', searching: 'Recherche dans la bibliothèque…', reading: 'Lecture des pages trouvées…', writing: 'Rédaction de la réponse…' } : STATES;
   const STATES = { starting: 'Starting the local AI…', thinking: 'Thinking…', searching: 'Searching the library…', reading: 'Reading the pages it found…', writing: 'Writing the answer…' };
   // Where an answer is: search, then read, then write (none yet while the local AI starts). A later round can search again, so a step can light up a second time.
-  const STAGES = ['Search', 'Read', 'Write'], STAGE_AT = { starting: -1, thinking: 0, searching: 0, reading: 1, writing: 2 };
+  const stagesForLanguage = () => tr(['Search', 'Read', 'Write'], ['Recherche', 'Lecture', 'Rédaction']);
+  const STAGE_AT = { starting: -1, thinking: 0, searching: 0, reading: 1, writing: 2 };
   // The stage the answer is at, and how far the local AI has loaded (null: no figure, so the bar sweeps).
   const stage = m => ({ at: STAGE_AT[m.state] ?? 0, pct: m.state === 'starting' && m.pct != null ? Math.max(0, Math.min(100, +m.pct || 0)) : null });
   const stageClass = (i, at) => i < at ? 'done' : i === at ? 'now' : '';
   function progress(m) {
     const { at, pct } = stage(m);
-    const stages = STAGES.map((t, i) => `<li class="${stageClass(i, at)}">${t}</li>`).join('');
+    const stages = stagesForLanguage().map((t, i) => `<li class="${stageClass(i, at)}">${t}</li>`).join('');
     return `<ol class="wk-stages" aria-hidden="true">${stages}</ol><span class="wk-bar${pct === null ? ' run' : ''}" aria-hidden="true"><span${pct === null ? '' : ` style="width:${pct}%"`}></span></span>`;
   }
   let chats = load(), live = {};   // live[chatId] = {abort, state, steps}
@@ -55,24 +67,24 @@ const Chat = (() => {
     const ctx = !cur && about ? await describe(about) : (cur && cur.about ? cur.aboutInfo : null);
     if (stale(me)) return;   // the person has gone to another page: the chat now open keeps its own context
     aboutCtx = ctx;
-    document.title = (cur ? cur.title : 'Chat') + ' · Lastbook';
-    $('#tbTitle').textContent = cur ? cur.title : 'Chat';
+    document.title = (cur ? cur.title : tr('Chat', 'Discussion')) + ' · Lastbook';
+    $('#tbTitle').textContent = cur ? cur.title : tr('Chat', 'Discussion');
     main.innerHTML = `<div class="chat">
       <aside class="chat-side" id="chatSide" aria-label="Conversations">
-        <div class="cs-head"><b>Chats</b><button class="iconbtn" id="closeSide" aria-label="Close chat list">${ico('back')}</button></div>
-        <a class="btn plain" href="#/ask" id="newChat2">${ico('ask')}New chat</a>
+        <div class="cs-head"><b>${tr('Chats', 'Discussions')}</b><button class="iconbtn" id="closeSide" aria-label="${tr('Close chat list', 'Fermer les discussions')}">${ico('back')}</button></div>
+        <a class="btn plain" href="#/ask" id="newChat2">${ico('ask')}${tr('New chat', 'Nouvelle discussion')}</a>
         <ul class="cs-list" id="csList"></ul>
         <div class="cs-privacy">
-          <label><input type="checkbox" id="keepChats" ${keep() ? 'checked' : ''}> Keep chat history on this device</label>
-          <p class="small muted">Chats stay on this device. Nothing is sent anywhere except this computer’s own assistant.</p>
-          <button class="btn plain" id="clearChats">Delete all chats</button>
+          <label><input type="checkbox" id="keepChats" ${keep() ? 'checked' : ''}> ${tr('Keep chat history on this device', 'Conserver l’historique sur cet appareil')}</label>
+          <p class="small muted">${tr('Chats stay on this device. Nothing is sent anywhere except this computer’s own assistant.', 'Vos discussions restent sur cet appareil et seul l’assistant de cet ordinateur les reçoit.')}</p>
+          <button class="btn plain" id="clearChats">${tr('Delete all chats', 'Supprimer toutes les discussions')}</button>
         </div>
       </aside>
       <section class="chat-main">
         <div class="chat-top">
-          <button class="btn plain chat-histbtn" id="openSide" aria-label="Show chats">${ico("clock")}<span>Chats</span></button>
+          <button class="btn plain chat-histbtn" id="openSide" aria-label="${tr('Show chats', 'Afficher les discussions')}">${ico("clock")}<span>${tr('Chats', 'Discussions')}</span></button>
           <div class="chat-status" id="chatStatus" aria-live="polite"></div>
-          <a class="btn plain" href="#/ask" id="newChat" aria-label="New chat">${ico('ask')}<span>New</span></a>
+          <a class="btn plain" href="#/ask" id="newChat" aria-label="${tr('New chat', 'Nouvelle discussion')}">${ico('ask')}<span>${tr('New', 'Nouvelle')}</span></a>
         </div>
         ${q.get('from') && !cur ? `<div style="margin:2px 0 8px">${backButton(q.get('from'))}</div>` : ''}
         <div class="ai-setup" id="aiSetup" hidden></div>
@@ -80,11 +92,11 @@ const Chat = (() => {
         <form class="composer" id="composer">
           <div class="ctxchip" id="ctxChip" hidden></div>
           <div class="comp-row">
-            <label class="sr" for="chatIn">Your question</label>
-            <textarea id="chatIn" rows="1" placeholder="Ask a question…" enterkeyhint="send"></textarea>
-            <button class="sendbtn" id="sendBtn" aria-label="Send">${ico("up")}</button>
+            <label class="sr" for="chatIn">${tr('Your question', 'Votre question')}</label>
+            <textarea id="chatIn" rows="1" placeholder="${tr('Ask a question…', 'Posez une question…')}" enterkeyhint="send"></textarea>
+            <button class="sendbtn" id="sendBtn" aria-label="${tr(tr('Send', 'Envoyer'), 'Envoyer')}">${ico("up")}</button>
           </div>
-          <p class="comp-note">Answers come from the library on this computer and can be wrong. Check the linked pages; get trained help for anything serious.</p>
+          <p class="comp-note">${tr('Answers come from the library on this computer and can be wrong. Check the linked pages; get trained help for anything serious.', 'Les réponses issues de cette bibliothèque peuvent contenir des erreurs. Vérifiez les pages citées et demandez une aide qualifiée en cas de problème grave.')}</p>
         </form>
         <div class="ask-more" id="askMore" hidden></div>
       </section></div>`;
@@ -102,7 +114,7 @@ const Chat = (() => {
       try { localStorage.setItem('sg.chatKeep', e.target.checked ? 'yes' : 'no') } catch { }
       if (!e.target.checked) { try { localStorage.removeItem('sg.chats') } catch { } toast('Chats will be forgotten when you close this page') } else { persist(); toast('Chats will be kept on this device') }
     };
-    $('#clearChats').onclick = () => { if (!confirm('Delete all chats on this device?')) return; Object.values(live).forEach(l => l.abort && l.abort()); chats = []; try { localStorage.removeItem('sg.chats') } catch { } location.hash = '#/ask' };
+    $('#clearChats').onclick = () => { if (!confirm(tr('Delete all chats on this device?', 'Supprimer toutes les discussions sur cet appareil ?'))) return; Object.values(live).forEach(l => l.abort && l.abort()); chats = []; try { localStorage.removeItem('sg.chats') } catch { } location.hash = '#/ask' };
     // A link in the chats list (New chat on the new-chat screen, the chat already open) may not change the page: close the list
     $('#chatSide').addEventListener('click', e => { if (e.target.closest('a[href]') && $('#chatSide.open')) side(false, '#chatIn') });
     // Widened past the chats column's breakpoint: the list is a column there, not a cover over the chat
@@ -129,6 +141,21 @@ const Chat = (() => {
   // The optional local AI (desktop app): [ready?, the line to show]. The server version has no s.local.
   function localLine(l) {
     const gb = n => (n / 1e9).toFixed(0) + ' GB';
+    if (french()) {
+      const progress = l.pct != null ? ' ' + l.pct + ' %' : '…';
+      return ({
+        ready: [true, 'IA locale prête'],
+        stopped: [true, 'IA locale disponible · son chargement à la première question peut prendre du temps'],
+        loading: [true, 'Démarrage de l’IA locale' + progress],
+        checking: [false, 'Vérification du fichier de l’IA locale' + progress],
+        measuring: [false, 'Vérification de la mémoire de cet ordinateur…'],
+        absent: [false, 'Aucune IA locale installée'],
+        wrong: [false, 'Le fichier de l’IA locale ne convient pas.'],
+        too_big: [false, `L’IA locale nécessite environ ${Math.round((l.needs_bytes || 0) / 1e9)} Go de mémoire.`],
+        off: [false, 'IA locale désactivée'],
+        error: [false, 'Le démarrage de l’IA locale a échoué.']
+      })[l.state] || [false, 'IA locale indisponible'];
+    }
     return ({
       ready: [true, 'Local AI ready'],
       stopped: [true, 'Local AI available · your first question loads it and may take a while'],
@@ -149,13 +176,13 @@ const Chat = (() => {
     const still = ix.state === 'indexing' || ix.state === 'indexing (other process)' ? ` · <span class="muted">still indexing (${(ix.chunks || 0).toLocaleString()} passages so far)</span>` : '';
     if (l && (/ready|stopped|loading/.test(l.state) || !s.online)) {
       const [ok, line] = localLine(l);
-      el.innerHTML = `<span class="${ok ? 'dotok' : 'dotoff'}"></span><span>${esc(line)}${ok ? still : '<span class="long"> — search and reading still work</span>'}</span>`;
+      el.innerHTML = `<span class="${ok ? 'dotok' : 'dotoff'}"></span><span>${esc(line)}${ok ? still : `<span class="long"> — ${tr('search and reading still work', 'la recherche et la lecture restent disponibles')}</span>`}</span>`;
     } else {
       const srv = s.server;   // a model server the person chose in Settings (#78)
-      el.innerHTML = s.online ? `<span class="dotok"></span>${srv ? esc(srv.model) + ' ready' : 'Local assistant ready'}${still}`
-        : `<span class="dotoff"></span><span>${srv ? `The model server at ${esc(srv.address)} is not answering` : 'Assistant offline'}<span class="long"> — search and browsing still work</span></span>`;
+      el.innerHTML = s.online ? `<span class="dotok"></span>${srv ? esc(srv.model) + ' ready' : tr('Local assistant ready', 'Assistant local prêt')}${still}`
+        : `<span class="dotoff"></span><span>${srv ? `The model server at ${esc(srv.address)} is not answering` : tr('Assistant offline', 'Assistant hors ligne')}<span class="long">${tr(' — search and browsing still work', ' — la recherche et la consultation restent disponibles')}</span></span>`;
     }
-    const sb = $('#sendBtn'); if (sb) sb.title = s.online ? 'Send' : 'The assistant is offline; you will get matching pages instead';
+    const sb = $('#sendBtn'); if (sb) sb.title = s.online ? tr('Send', 'Envoyer') : tr('The assistant is offline; you will get matching pages instead', 'Assistant hors ligne. Vous recevrez les pages correspondantes.');
     setupCard(s);
     clearTimeout(polling);
     if (l && /checking|measuring|loading/.test(l.state) && $('#chatStatus')) polling = setTimeout(statusLine, 1000);
@@ -167,11 +194,11 @@ const Chat = (() => {
     box.hidden = !show;
     if (!show) return;
     box.innerHTML = l.state === 'off'
-      ? `<p>The local AI is turned off.</p><div class="row"><button class="btn" data-ai="on">Turn on</button></div>`
-      : l.state === 'error' ? `<p>${esc(l.message || 'The local AI could not start.')}</p><div class="row"><button class="btn" data-ai="rescan">Look again</button></div>`
-      : `<p><b>Add the local AI to get written answers.</b> It is about 17 GB, and runs on this computer only.</p>
-         <div class="row"><a class="btn" href="/ui/setup.html#manage">Add the local AI</a><button class="btn plain" data-ai="rescan">Look again</button></div>
-         <p class="small">Already downloaded <code>${esc(l.file)}</code>? Move it into the <b>models</b> folder inside your <b>LastbookData</b> folder, then Look again. Or open <b>Add the local AI</b> and pick the file you already have.</p>`;
+      ? `<p>${tr('The local AI is turned off.', 'L’IA locale est désactivée.')}</p><div class="row"><button class="btn" data-ai="on">${tr('Turn on', 'Activer')}</button></div>`
+      : l.state === 'error' ? `<p>${esc(l.message || tr('The local AI could not start.', 'Le démarrage de l’IA locale a échoué.'))}</p><div class="row"><button class="btn" data-ai="rescan">${tr('Look again', 'Rechercher à nouveau')}</button></div>`
+      : `<p><b>${tr('Add the local AI to get written answers.', 'Ajoutez l’IA locale pour obtenir des réponses écrites.')}</b> ${tr('It is about 17 GB, and runs on this computer only.', 'Elle occupe environ 17 Go et fonctionne uniquement sur cet ordinateur.')}</p>
+         <div class="row"><a class="btn" href="/ui/setup.html#manage">${tr('Add the local AI', 'Ajouter l’IA locale')}</a><button class="btn plain" data-ai="rescan">${tr('Look again', 'Rechercher à nouveau')}</button></div>
+         <p class="small">${french() ? `Si vous avez déjà <code>${esc(l.file)}</code>, placez-le dans <b>LastbookData/models</b> puis relancez la recherche ou choisissez ce fichier dans les paramètres.` : `Already downloaded <code>${esc(l.file)}</code>? Move it into the <b>models</b> folder inside your <b>LastbookData</b> folder, then ${tr('Look again', 'Rechercher à nouveau')}. Or open <b>Add the local AI</b> and pick the file you already have.`}</p>`;
     $$('[data-ai]', box).forEach(b => b.onclick = async () => {
       b.disabled = true;
       try { await fetch('/api/assistant/local', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: b.dataset.ai }) }) } catch { }
@@ -191,13 +218,13 @@ const Chat = (() => {
     const a = aboutCtx;
     if (!a) { el.hidden = true; return }
     el.hidden = false;
-    el.innerHTML = `${ico(a.kind === 'video' ? 'video' : a.kind === 'topic' ? 'book' : 'page')}<span>Asking about: <b>${esc(a.label)}</b> <span class="muted">${esc(a.sub || '')}</span></span>${cur && cur.messages.length ? '' : '<button type="button" aria-label="Don’t use this as context" id="ctxX">×</button>'}`;
+    el.innerHTML = `${ico(a.kind === 'video' ? 'video' : a.kind === 'topic' ? 'book' : 'page')}<span>${tr('Asking about: ', 'Question sur ')}<b>${esc(a.label)}</b> <span class="muted">${esc(a.sub || '')}</span></span>${cur && cur.messages.length ? '' : '<button type="button" aria-label="Don’t use this as context" id="ctxX">×</button>'}`;
     const x = $('#ctxX'); if (x) x.onclick = () => { aboutCtx = null; renderCtx(); renderLog() };
   }
   function renderSide() {
     const el = $('#csList'); if (!el) return;
-    el.innerHTML = chats.length ? chats.map(c => `<li><a href="#/ask/${c.id}" ${cur && cur.id === c.id ? 'aria-current="page"' : ''}><b>${esc(c.title)}</b><small>${new Date(c.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${c.messages.filter(m => m.role === 'user').length} question${c.messages.filter(m => m.role === 'user').length > 1 ? 's' : ''}</small></a><button class="iconbtn" data-del="${c.id}" aria-label="Delete this chat">×</button></li>`).join('')
-      : '<li class="muted small" style="padding:8px 4px">No chats yet.</li>';
+    el.innerHTML = chats.length ? chats.map(c => `<li><a href="#/ask/${c.id}" ${cur && cur.id === c.id ? 'aria-current="page"' : ''}><b>${esc(c.title)}</b><small>${new Date(c.updated).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${c.messages.filter(m => m.role === 'user').length} question${c.messages.filter(m => m.role === 'user').length > 1 ? 's' : ''}</small></a><button class="iconbtn" data-del="${c.id}" aria-label="${tr('Delete this chat', 'Supprimer cette discussion')}">×</button></li>`).join('')
+      : `<li class="muted small" style="padding:8px 4px">${tr('No chats yet.', 'Aucune discussion.')}</li>`;
     const clr = $('#clearChats'); if (clr) clr.hidden = !chats.length;   // nothing to delete
     $$('[data-del]', el).forEach(b => b.onclick = () => { const id = b.dataset.del; live[id]?.abort?.(); chats = chats.filter(c => c.id !== id); persist(); if (cur && cur.id === id) location.hash = '#/ask'; else renderSide() });
     // the list fades at an edge with more chats past it, so a row cut off there reads as more to scroll to
@@ -214,20 +241,20 @@ const Chat = (() => {
     if (more) { more.hidden = !home; more.innerHTML = home ? homeMore() : '' }
     if (home) {
       log.innerHTML = `<div class="ask-hero">
-        <div><h1>What do you need to know?</h1>
-        <p class="lead">Answers from the guides, manuals and videos on this computer, with the page or video moment for each point.</p></div>
+        <div><h1>${tr('What do you need to know?', 'Que voulez-vous savoir ?')}</h1>
+        <p class="lead">${tr('Answers from the guides, manuals and videos on this computer, with the page or video moment for each point.', 'Les réponses s’appuient sur les guides, manuels et vidéos de cet ordinateur et indiquent les pages ou passages concernés.')}</p></div>
         <img class="ink-art" src="/ui/ink-pair.svg" alt="" width="240" height="120"></div>`;
       $$('[data-start]', more).forEach(b => b.onclick = () => send(b.dataset.start));
       return;
     }
     if (empty) {
-      const st = ABOUT_STARTERS[aboutCtx.kind] || [];
+      const st = french() ? ['Que faire en premier ?', 'Quelles précautions prendre ?', 'Existe-t-il une vidéo sur le sujet ?'] : ABOUT_STARTERS[aboutCtx.kind] || [];
       log.innerHTML = `<div class="chat-empty">
         <div class="ce-mark">${ico('ask')}</div>
-        <h1>Chat</h1>
-        <p class="lead">Answers are built only from the manuals, guides and video transcripts on this computer — with the exact page or video moment for each point.</p>
+        <h1>${tr('Chat', 'Discussion')}</h1>
+        <p class="lead">${tr('Answers are built only from the manuals, guides and video transcripts on this computer — with the exact page or video moment for each point.', 'Les réponses s’appuient uniquement sur les manuels, guides et transcriptions de cet ordinateur, avec les pages ou passages concernés.')}</p>
         <div class="starters">${st.map(t => ['ask', t]).map(([i, t]) => `<button class="starter" ${tcStyle(i)} data-start="${esc(t)}"><span class="ico">${ico(i)}</span><span>${esc(t)}</span></button>`).join('')}</div>
-        <p class="small muted" style="margin-top:18px">It reads text only: it can’t see inside videos without captions, scanned pages without text, or raw map files. It tells you when the library has nothing on a question.</p></div>`;
+        <p class="small muted" style="margin-top:18px">${tr('It reads text only: it can’t see inside videos without captions, scanned pages without text, or raw map files. It tells you when the library has nothing on a question.', 'L’assistant lit le texte. Il n’a pas accès aux vidéos sans sous-titres, aux pages numérisées sans texte ni aux fichiers cartographiques bruts.')}</p></div>`;
       $$('[data-start]', log).forEach(b => b.onclick = () => send(b.dataset.start));
       fitEmpty();
       return;
@@ -236,13 +263,13 @@ const Chat = (() => {
     wire(log);
   }
   function homeMore() {
-    const q = Object.fromEntries(STARTERS), title = id => esc(SHORT[id] || id);
+    const q = Object.fromEntries(tr(STARTERS, STARTERS_FR)), title = id => esc(SHORT[id] || id);
     return `<p class="ask-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.6"/></svg>Runs on this computer. Nothing you ask leaves it.</p>
-      <h2 class="ask-h">Start with what matters</h2>
+      <h2 class="ask-h">${tr('Start with what matters', 'Commencer par l’essentiel')}</h2>
       <div class="ask-cards">${HOME.map(([id, art]) => `<button class="ask-card" ${tcStyle(id)} data-start="${esc(q[id])}">
         <span class="ink-tile"><img src="/ui/ink-${art}.svg" alt="" width="44" height="44"></span><span class="ac-t"><b>${title(id)}</b><span>${esc(q[id])}</span></span>${ico('right', 'ac-go')}</button>`).join('')}</div>
-      <div class="ask-learn-head"><h2 class="ask-h">Keep learning</h2><a href="#/library">All skills</a></div>
-      <div class="ask-learn">${LEARN.map(([id, art]) => `<a href="#/t/${id}" ${tcStyle(id)}><span class="ink-tile"><img src="/ui/ink-${art}.svg" alt="" width="44" height="44"></span><span><b>${title(id)}</b><small>Step-by-step guide</small></span></a>`).join('')}</div>`;
+      <div class="ask-learn-head"><h2 class="ask-h">${tr('Keep learning', 'Continuer à apprendre')}</h2><a href="#/library">${tr('All skills', 'Tous les savoir-faire')}</a></div>
+      <div class="ask-learn">${LEARN.map(([id, art]) => `<a href="#/t/${id}" ${tcStyle(id)}><span class="ink-tile"><img src="/ui/ink-${art}.svg" alt="" width="44" height="44"></span><span><b>${title(id)}</b><small>${tr('Step-by-step guide', 'Guide par étapes')}</small></span></a>`).join('')}</div>`;
   }
   // The page itself never scrolls while a chat is empty: in a window too short for every suggestion (or with lines wrapped narrow beside
   // the chats column), the last ones go, a row at a time down to one row, then the note under them, the introduction and the mark.
@@ -323,12 +350,12 @@ const Chat = (() => {
     if (!work) {   // the same parts progress() writes, made here when the message has none yet
       work = doc.createElement('div'); work.className = 'working';
       const ol = doc.createElement('ol'); ol.className = 'wk-stages'; ol.setAttribute('aria-hidden', 'true');
-      for (const t of STAGES) { const li = doc.createElement('li'); li.textContent = t; ol.append(li) }
+      for (const t of stagesForLanguage()) { const li = doc.createElement('li'); li.textContent = t; ol.append(li) }
       const bar = doc.createElement('span'); bar.className = 'wk-bar'; bar.setAttribute('aria-hidden', 'true'); bar.append(doc.createElement('span'));
       work.append(doc.createElement('b'), ol, bar);
       el.prepend(work);
     }
-    const label = esc(STATES[m.state] || 'Working…') + (m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''), b = work.children[0];
+    const label = esc(states()[m.state] || tr('Working…', 'En cours…')) + (m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''), b = work.children[0];
     if (b.lbHtml !== label) { b.innerHTML = label; b.lbHtml = label }
     // The stage list and the bar keep their elements, so the spinner and the bar's sweep carry on.
     [...kid(work, 'wk-stages').children].forEach((li, k) => { const c = stageClass(k, at); if (li.className !== c) li.className = c });
@@ -345,7 +372,7 @@ const Chat = (() => {
     }
 
     const found = m.sources || [];
-    region(el, 'div', 'prefound', found.length ? `<p class="small muted">Pages found so far — you can open them while the answer is written:</p>${srcCards(found.slice(0, 6), true)}` : '', n => el.append(n));
+    region(el, 'div', 'prefound', found.length ? `<p class="small muted">${tr('Pages found so far — you can open them while the answer is written:', 'Vous pouvez déjà ouvrir les pages trouvées.')}</p>${srcCards(found.slice(0, 6), true)}` : '', n => el.append(n));
   }
   // sources-finish:start (app/tests/test_chat_steps.py)
   // After a normal `done` event, `cited` is the final list. If the user stops mid-stream,
@@ -357,21 +384,21 @@ const Chat = (() => {
     const steps = (m.steps || []).map(s => `<li>${stepText(s)}</li>`).join('');
     const found = m.sources || [];
     let h = '';
-    if (running) h += `<div class="working"><b>${esc(STATES[m.state] || 'Working…')}${m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''}</b>${progress(m)}${steps ? `<ul class="steps">${steps}</ul>` : ''}</div>`;
-    if (m.error) h += `<div class="ans-error">${ico('warn')}<div><b>${esc(m.error)}</b>${m.offline ? '<p>You can keep browsing and searching. Here are the pages that best match your question:</p>' : ''}</div></div>`;
+    if (running) h += `<div class="working"><b>${esc(states()[m.state] || tr('Working…', 'En cours…'))}${m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''}</b>${progress(m)}${steps ? `<ul class="steps">${steps}</ul>` : ''}</div>`;
+    if (m.error) h += `<div class="ans-error">${ico('warn')}<div><b>${esc(m.error)}</b>${m.offline ? `<p>${tr('You can keep browsing and searching. Here are the pages that best match your question:', 'La recherche reste disponible. Voici les pages les plus pertinentes.')}</p>` : ''}</div></div>`;
     if (m.content) h += `<div class="answer">${md(m.content, m)}</div>`;
-    if (running && found.length) h += `<div class="prefound"><p class="small muted">Pages found so far — you can open them while the answer is written:</p>${srcCards(found.slice(0, 6), true)}</div>`;
+    if (running && found.length) h += `<div class="prefound"><p class="small muted">${tr('Pages found so far — you can open them while the answer is written:', 'Vous pouvez déjà ouvrir les pages trouvées.')}</p>${srcCards(found.slice(0, 6), true)}</div>`;
     if (m.fallback) h += srcFilter(m.fallback, m.srcType, i) + srcCards(m.fallback, true, m.srcType);
     if (!running && m.content) {
       const cited = sourcesForFinish(m);
       if ((m.invalid || []).length) h += `<p class="small" style="color:var(--stop)">The model referred to sources that don’t exist (${m.invalid.join(', ')}); those markers were removed.</p>`;
-      h += `<div class="legend small"><span><span class="lg-c">1</span> linked to a page or video</span><span><span class="lg-u">dotted</span> the model’s own wording, not linked to a source</span></div>`;
+      h += `<div class="legend small"><span><span class="lg-c">1</span> ${tr('linked to a page or video', 'renvoi à une page ou une vidéo')}</span><span><span class="lg-u">${tr('dotted', 'pointillés')}</span> ${tr('the model’s own wording, not linked to a source', 'formulation de l’IA sans source associée')}</span></div>`;
       if (cited.length) h += `<h3 class="srch">Sources (${cited.length})</h3>${srcFilter(cited, m.srcType, i)}${srcCards(cited, false, m.srcType)}`;
-      else h += `<p class="notice small">This answer has no linked sources. Treat it as unverified.</p>`;
+      else h += `<p class="notice small">${tr('This answer has no linked sources. Treat it as unverified.', 'Cette réponse ne cite aucune source. Son contenu reste à vérifier.')}</p>`;
       const other = (m.consulted || []).filter(s => s.kind !== 'place');
       if (other.length) h += `<details class="also"><summary>Also looked at (${other.length}, not used)</summary>${srcCards(other.slice(0, 10), true)}</details>`;
       if ((m.steps || []).length) h += `<details class="also"><summary>How it searched (${m.steps.length} ${m.steps.length === 1 ? 'step' : 'steps'}${m.latency ? `, ${m.latency.total_s}s` : ''})</summary><ul class="steps">${steps}</ul></details>`;
-      h += `<div class="ans-actions"><button class="btn plain" data-act="copy" data-i="${i}">Copy</button><button class="btn plain" data-act="save" data-i="${i}">${ico('save')}Save answer</button><button class="btn plain" data-act="export">Export chat</button>${i === cur.messages.length - 1 ? `<button class="btn plain" data-act="retry">Ask again</button>` : ''}</div>`;
+      h += `<div class="ans-actions"><button class="btn plain" data-act="copy" data-i="${i}">${tr('Copy', 'Copier')}</button><button class="btn plain" data-act="save" data-i="${i}">${ico('save')}${tr('Save answer', 'Enregistrer la réponse')}</button><button class="btn plain" data-act="export">${tr('Export chat', 'Exporter la discussion')}</button>${i === cur.messages.length - 1 ? `<button class="btn plain" data-act="retry">${tr('Ask again', 'Reposer la question')}</button>` : ''}</div>`;
     }
     return h;
   }
@@ -380,6 +407,21 @@ const Chat = (() => {
     const plain = v => typeof v === 'string' || typeof v === 'number' ? v : '';
     const raw = s.args && typeof s.args === 'object' ? s.args : {}, r = s.summary || {};
     const a = { query: plain(raw.query), kind: plain(raw.kind), doc_id: plain(raw.doc_id), page: plain(raw.page), pages: raw.pages, article: plain(raw.article) };
+    if (globalThis.document?.documentElement?.lang === 'fr') {
+      const search = '« ' + esc(a.query) + ' »', title = esc(r.title || a.doc_id || a.article);
+      const n = r.count ?? '…', plural = r.count === 1 ? '' : 's';
+      if (s.name === 'search_library') return `Recherche de ${search} — ${esc(n)} passage${plural}`;
+      if (s.name === 'read_pages') {
+        const pages = (Array.isArray(a.pages) ? a.pages : [a.pages]).map(plain).filter(p => p !== '');
+        return r.error ? 'Document introuvable' : `Lecture de ${title}, page${pages.length > 1 ? 's' : ''} ${esc(pages.join(', '))}`;
+      }
+      if (s.name === 'view_page') return r.error ? 'Page inaccessible' : `Consultation de l’image de ${title}, page ${esc(a.page)}`;
+      if (s.name === 'get_timed_transcript') return r.error ? 'Transcription indisponible' : `Lecture de la transcription de ${title}`;
+      if (s.name === 'lookup_place') return `Recherche de ${search} sur la carte hors ligne`;
+      if (s.name === 'search_encyclopedia') return `Recherche de ${search} dans les encyclopédies — ${esc(n)} article${plural}`;
+      if (s.name === 'read_encyclopedia') return r.error ? 'Article introuvable' : `Lecture de l’article « ${title} »`;
+      if (s.name === 'found') return `${esc(s.count)} passage${s.count === 1 ? '' : 's'} en rapport avec votre question`;
+    }
     if (s.name === 'search_library') return `Searched “${esc(a.query || '')}”${a.kind && a.kind !== 'any' ? ' (' + esc(a.kind) + 's)' : ''} — ${r.count ?? '…'} passage${r.count === 1 ? '' : 's'}`;
     if (s.name === 'read_pages') {
       const pages = (Array.isArray(a.pages) ? a.pages : [a.pages]).filter(p => typeof p === 'number' || typeof p === 'string');
@@ -394,7 +436,7 @@ const Chat = (() => {
     return esc(s.name);
   }
   function srcHref(s) {
-    if (s.kind === 'place') return `#/map?lat=${s.lat}&lon=${s.lon}&z=16&pin=${encodeURIComponent(s.title || s.name || 'Place from the answer')}`;
+    if (s.kind === 'place') return `#/map?lat=${s.lat}&lon=${s.lon}&z=16&pin=${encodeURIComponent(s.title || s.name || tr('Place from the answer', 'Lieu cité dans la réponse'))}`;
     if (s.kind === 'video') return `#/watch/${encodeURIComponent(s.doc_id)}?${s.t != null ? 't=' + Math.floor(s.t) + '&' : ''}from=${encodeURIComponent(here())}`;
     if (s.kind === 'zim' || s.zim) {
       // s.path is already percent-encoded (encyclopedias.ui_path), as on the Encyclopedias page. A row without one
@@ -606,8 +648,8 @@ const Chat = (() => {
       if (m.offline && !m.fallback) await fallback(m, text);   // the model went away: the matching pages, before the answer is saved and drawn
     } catch (e) {
       if (e.name === 'AbortError') { m.stopped = true; if (!m.content) m.error = 'Stopped.' }
-      else if (e.offline || /model_unavailable/.test(e.message)) { m.offline = true; m.error = e.why || 'The local assistant model isn’t running right now.'; await fallback(m, text) }
-      else m.error = e instanceof TypeError ? 'The connection was lost before the answer finished.' : e.message || 'Something went wrong.';   // the browser's own words ("network error") say nothing to the person
+      else if (e.offline || /model_unavailable/.test(e.message)) { m.offline = true; m.error = e.why || tr('The local assistant model isn’t running right now.', 'Le modèle de l’assistant local est arrêté.'); await fallback(m, text) }
+      else m.error = e instanceof TypeError ? tr('The connection was lost before the answer finished.', 'La connexion a été interrompue pendant la réponse.') : e.message || tr('Something went wrong.', 'Une erreur s’est produite.');   // the browser's own words ("network error") say nothing to the person
     }
     seen.forEach(t => removeEventListener(t, up, { passive: true }));
     m.running = false; delete m.state;
@@ -643,7 +685,7 @@ const Chat = (() => {
   function setBusy(on) {
     const b = $('#sendBtn'); if (!b) return;
     b.innerHTML = on ? '<span class="stopsq"></span>' : ico('up');
-    b.setAttribute('aria-label', on ? 'Stop the answer' : 'Send');
+    b.setAttribute('aria-label', on ? tr('Stop the answer', 'Arrêter la réponse') : tr('Send', 'Envoyer'));
     b.classList.toggle('stop', on);
   }
   // While an answer is written, the view follows the end of the answer, not the end of the page: the sources come after

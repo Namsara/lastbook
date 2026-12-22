@@ -14,7 +14,9 @@ import io
 import json
 import os
 import shutil
+import sqlite3
 import stat
+from contextlib import closing
 import sys
 import threading
 import time
@@ -51,9 +53,9 @@ To use it on another computer:
 3. To make sure every file arrived whole, use Library and local AI, then Check and repair.
    It reads every file, and downloads something only if a file is damaged.
 
-This drive holds only the library's own files, as they were published. Nothing personal
-from the computer it was copied from is on it: no settings, saved pages, chats, notes,
-address search or local AI.
+This drive includes the library and any installed offline address indexes. Nothing personal
+from the computer it was copied from is on it. Settings, saved pages, chats, notes and
+the local AI stay on that computer.
 """
 
 
@@ -829,8 +831,8 @@ class Setup:
     # ------------------------------------------------------------------------------------- copy for someone else (#114) --
     def copy_rows(self, lib):
         """What a copy holds: the library's own files as pack-manifest.tsv lists them (path, bytes, sha256), the manifest itself,
-        and, where a state map replaced the pack's map, that map's files as map-set.json lists them (path, bytes, None). Nothing of
-        the person's own is on either list: no settings, saved items, chats, notes, address indexes or local AI."""
+        and, where a state map replaced the pack's map, that map's files as map-set.json lists them (path, bytes, None).
+        Also include installed address indexes. Keep settings, saved items, chats, notes and local AI private."""
         lib = Path(lib)
         rows = install.read_library_manifest(lib)
         mp = install.map_set(lib)
@@ -840,6 +842,20 @@ class Setup:
             rows.append(('map-set.json', (lib / 'map-set.json').stat().st_size, None))
         rows.append(('pack-manifest.tsv', (lib / 'pack-manifest.tsv').stat().st_size, None))
         root = lib.resolve()
+        addresses = lib / 'derived/geo/addresses'
+        listed = {rel for rel, _, _ in rows}
+        if addresses.resolve() == root / 'derived/geo/addresses':
+            for index in sorted(addresses.glob('*.sqlite')):
+                rel = index.relative_to(lib).as_posix()
+                if rel in listed or index.is_symlink() or not index.is_file():
+                    continue
+                # Only a usable address index belongs on a shared drive, never arbitrary personal files.
+                try:
+                    with closing(sqlite3.connect(index.resolve().as_uri() + '?mode=ro&immutable=1', uri=True)) as db:
+                        db.execute('SELECT num,street,city,state,zip,lat,lon,norm FROM addr LIMIT 0')
+                except sqlite3.Error:
+                    continue
+                rows.append((rel, index.stat().st_size, None))
         for rel, _, _ in rows:
             if '..' in Path(rel).parts or Path(rel).is_absolute():
                 raise install.Refused('copy', f'The library lists a file outside itself ({rel[:80]!r}), so it was not copied.')

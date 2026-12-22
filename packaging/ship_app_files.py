@@ -75,9 +75,15 @@ def main():
         target.parent.mkdir(exist_ok=True)
         shutil.copyfile(p, target)
         written.append(target)
-    for rel in ['gaps.json'] + [f'topics/{p.name}' for p in sorted((ROOT / 'content' / 'topics').glob('*.json'))]:
+    guides = ['gaps.json']
+    if (ROOT / 'content' / 'gaps-fr.json').is_file():
+        guides.append('gaps-fr.json')
+    for folder in ('topics', 'topics-fr'):
+        guides.extend(f'{folder}/{p.name}' for p in sorted((ROOT / 'content' / folder).glob('*.json')))
+    for rel in guides:
+        (out / 'content' / rel).parent.mkdir(exist_ok=True)
         data = clean(json.loads((ROOT / 'content' / rel).read_text(encoding='utf-8')))
-        if rel == 'gaps.json':
+        if rel in ('gaps.json', 'gaps-fr.json'):
             data.pop('_about', None)
         (out / 'content' / rel).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
         written.append(out / 'content' / rel)

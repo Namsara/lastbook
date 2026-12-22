@@ -220,7 +220,7 @@ class El {
   remove() { this.parent.removeChild(this) }
 }
 const doc = { createElement: t => new El(t) };
-const stubs = [line(/^const esc\s*=/), line(/^const fileUrl\s*=/), "const ico = n => '<svg>' + n + '</svg>';", 'const clock = t => String(t);',
+const stubs = ['const french = () => false, tr = en => en;', line(/^const esc\s*=/), line(/^const fileUrl\s*=/), "const ico = n => '<svg>' + n + '</svg>';", 'const clock = t => String(t);',
   "const here = () => '#/ask';", 'const localStorage = { getItem: () => null, setItem() {} };', 'const addEventListener = () => {};'].join('\n');
 const src = chat.replace('return { page, count };', 'return { page, count, patchStream };');
 if (src === chat) throw new Error('chat.js no longer ends with return { page, count }');
@@ -554,7 +554,7 @@ const host = new El('div');
 host.innerHTML = '<div class="chat-main"><div class="chat-log" id="chatLog"></div></div>';
 const $ = (s, r) => (r || host).querySelector(s);
 const $$ = (s, r) => [...(r || host).querySelectorAll(s)];
-const stubs = [line(/^const esc\s*=/), line(/^const fileUrl\s*=/), "const ico = n => '<svg>' + n + '</svg>';", 'const clock = t => String(t);',
+const stubs = ['const french = () => false, tr = en => en;', line(/^const esc\s*=/), line(/^const fileUrl\s*=/), "const ico = n => '<svg>' + n + '</svg>';", 'const clock = t => String(t);',
   "const here = () => '#/ask';", 'const localStorage = { getItem: () => null, setItem() {} };', 'const addEventListener = () => {};'].join('\n');
 const src = chat.replace('return { page, count };',
   'return { page, count, renderLog, setChat(c) { cur = c }, typeOf(i) { return (cur.messages[i] && cur.messages[i].srcType) || ""; } };');

@@ -86,7 +86,8 @@ const Speak = (() => {
     // pressed" would say stopping is on. The look changes by shape, not colour alone: .reading swaps the speaker for a stop square,
     // which also shows in the Mac toolbar, where the button is an icon only.
     const show = v => {
-      const say = v ? 'Stop reading' : 'Read aloud';
+      const say = globalThis.document?.documentElement?.lang === 'fr'
+        ? (v ? 'Arrêter la lecture' : 'Lire à voix haute') : (v ? 'Stop reading' : 'Read aloud');
       on = v; btn.classList.toggle('reading', v); btn.title = say; btn.setAttribute('aria-label', say); if (label) label.textContent = say;
     };
     const onKey = e => { if (on && e.key === 'Escape') { stop(); show(false) } };   // Escape stops reading, as it stops an answer in Chat
