@@ -1,0 +1,444 @@
+{
+  "id": "power",
+  "mode": "now",
+  "title": "Coupure de courant : lumière, téléphone, électricité",
+  "short": "Panne électrique, groupe électrogène, batterie, panneau solaire, odeur de gaz",
+  "intro": "Pour les premières heures et les premiers jours sans électricité. Prenez une lampe plutôt qu'une bougie, gardez frigo et congélateur fermés, débranchez les appareils sensibles. En France, le courant est en 230 V et 50 Hz ; beaucoup d'appareils des manuels américains cités (en anglais) sont en 120 V et 60 Hz. Dépannage Enedis : 09 726 750 suivi de votre département (14, 27, 50, 61 ou 76).",
+  "keywords": [
+    "électricité",
+    "courant",
+    "coupure de courant",
+    "panne de courant",
+    "panne électrique",
+    "plus d'électricité",
+    "délestage",
+    "Enedis",
+    "disjoncteur",
+    "tableau électrique",
+    "compteur",
+    "Linky",
+    "plomb",
+    "fusible",
+    "lampe",
+    "lampe de poche",
+    "bougie",
+    "lumière",
+    "groupe électrogène",
+    "générateur",
+    "essence",
+    "rallonge",
+    "batterie",
+    "batteries",
+    "pile",
+    "piles",
+    "batterie externe",
+    "recharger",
+    "charger",
+    "chargeur",
+    "téléphone",
+    "panneau solaire",
+    "panneaux solaires",
+    "station électrique",
+    "onduleur",
+    "230 V",
+    "50 Hz",
+    "gaz",
+    "fuite de gaz",
+    "odeur de gaz",
+    "couper le gaz",
+    "butane",
+    "propane",
+    "GRDF",
+    "oxygène",
+    "respirateur",
+    "appareil médical",
+    "apnée du sommeil",
+    "ascenseur",
+    "immeuble",
+    "power outage",
+    "blackout",
+    "generator",
+    "battery",
+    "solar",
+    "gas leak"
+  ],
+  "choices": [
+    {
+      "id": "first-hours",
+      "label": "Coupure de courant : que faire tout de suite ?",
+      "hint": "Panne électrique, plus d'électricité, plus de lumière, lampe ou bougie, disjoncteur, délestage, frigo arrêté, on ne sait pas combien de temps",
+      "read": [
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Pendant et après une coupure (en anglais)",
+          "note": "Une page (2023) : lampes et pas de bougies, frigo fermé, monoxyde de carbone, débrancher, quand jeter aliments et médicaments."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 14,
+          "label": "Liste pour une coupure de courant (en anglais)",
+          "note": "Lampes seulement, recharge de secours comme un chargeur de voiture, ne jamais faire tourner la voiture dans un garage (2020)."
+        },
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 1,
+          "label": "Garder les aliments sains sans courant (en anglais)",
+          "note": "Thermomètre, portes fermées, durée du froid, vérification au retour du courant. Voir aussi le guide « Manger »."
+        }
+      ]
+    },
+    {
+      "id": "food-link",
+      "label": "Cuisiner et garder les aliments sans courant",
+      "hint": "Frigo, congélateur, réchaud et barbecue : dans le guide « Manger »",
+      "goto": "food/cook"
+    },
+    {
+      "id": "generator",
+      "label": "Utiliser un groupe électrogène sans danger",
+      "hint": "Groupe électrogène 230 V, moteur, rallonge, plein d'essence : dehors, loin des ouvertures, jamais branché sur une prise de la maison",
+      "read": [
+        {
+          "doc": "equipment-b463000c0e14b4ad",
+          "page": 9,
+          "label": "Le danger du monoxyde de carbone (en anglais)",
+          "note": "Manuel Honda d'un modèle américain ; règles valables pour tous : dehors seulement, loin des fenêtres, jamais au garage, détecteur."
+        },
+        {
+          "doc": "equipment-b463000c0e14b4ad",
+          "page": 10,
+          "label": "Risque de choc électrique (en anglais)",
+          "note": "Garder l'appareil au sec ; ne pas le relier à l'installation de la maison sans inverseur posé par un électricien."
+        },
+        {
+          "doc": "equipment-b463000c0e14b4ad",
+          "page": 11,
+          "label": "Feu, brûlures et plein d'essence (en anglais)",
+          "note": "Pot d'échappement brûlant, distance aux murs, plein seulement moteur arrêté et froid, dehors, bidon prévu pour l'essence."
+        },
+        {
+          "doc": "d2213d245d582c",
+          "page": 1,
+          "label": "Fiche d'une page des pompiers américains (en anglais)",
+          "note": "Dehors, détecteur, pas dans l'eau, rallonge solide, pas de plein moteur en marche. Titre du catalogue en espagnol."
+        }
+      ]
+    },
+    {
+      "id": "batteries-solar",
+      "label": "Recharger un téléphone : batterie, voiture ou panneau solaire",
+      "hint": "Batterie externe, station électrique, panneaux solaires, chargeur de voiture, piles",
+      "read": [
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 14,
+          "label": "Recharge de secours et voiture (en anglais)",
+          "note": "Garder les appareils chargés, chargeur de voiture ; ne pas laisser tourner le moteur dans un garage ou près de la maison."
+        },
+        {
+          "doc": "2c619f4fe19187",
+          "page": 1,
+          "label": "Batteries de rechange, chargeurs solaires ou à manivelle (en anglais)",
+          "note": "Pour continuer à recevoir les alertes sur son téléphone."
+        },
+        {
+          "doc": "89c91ae1008675d0",
+          "page": 15,
+          "label": "Entretenir une petite installation solaire (en anglais)",
+          "note": "Contrôles simples des fils, batteries, aération et fusible. Écrit pour de petites installations isolées au Belize (2023)."
+        },
+        {
+          "doc": "e02dc81261aae7",
+          "page": 358,
+          "label": "Une batterie au lithium qui va prendre feu (en anglais)",
+          "note": "Signes : gonflement, fuite, odeur, trace de brûlure. Guide pour secouristes (2024)."
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "label": "Un malade dépend de l'électricité",
+      "hint": "Oxygène, respirateur, appareil contre l'apnée du sommeil, fauteuil électrique, médicament au froid",
+      "read": [
+        {
+          "doc": "e629b2983d95e4",
+          "page": 4,
+          "label": "Faire la liste de ce qui a besoin de courant (en anglais)",
+          "note": "Appareils et médicaments au froid, solution de secours, où aller sinon. Croix-Rouge américaine."
+        },
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Médicaments au froid après un jour sans courant (en anglais)",
+          "note": "Quand les remplacer, appeler médecin ou pharmacien, en parler avant la coupure."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 14,
+          "label": "Prévoir un secours ou un autre lieu (en anglais)",
+          "note": "Inventaire des appareils vitaux et plan de remplacement, y compris partir ailleurs."
+        }
+      ]
+    },
+    {
+      "id": "apartment",
+      "label": "J'habite en immeuble",
+      "hint": "Ascenseur en panne, coincé, escalier seulement, voisins qui ne peuvent pas descendre",
+      "read": [
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 58,
+          "label": "Qui reste bloqué en haut (en anglais)",
+          "note": "Une personne en fauteuil peut être enfermée chez elle sans ascenseur ; elle a besoin d'eau, de nourriture, de médicaments."
+        },
+        {
+          "doc": "5cf2ec3dc27738",
+          "label": "S'organiser avec les voisins et le gardien (en anglais)",
+          "note": "Décider qui passe voir les voisins âgés ou handicapés ; ne pas prendre l'ascenseur (2026)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 17,
+          "label": "Si on ne peut pas prendre l'escalier (en anglais)",
+          "note": "Chaise d'évacuation, et aide à demander au syndic ou au gardien. Guide ancien (2004)."
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "label": "Odeur de gaz ou arrivée à couper",
+      "hint": "Fuite de gaz, ça sent le gaz, sifflement, butane, propane, compteur, tableau électrique : sortez, puis appelez du dehors le 0 800 47 33 33",
+      "read": [
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 177,
+          "label": "Quand et comment couper le gaz (en anglais)",
+          "note": "Compteur dedans ou dehors, outil adapté, et pourquoi seul un technicien remet le gaz. Compteurs américains, différents des nôtres."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 14,
+          "label": "Ça sent le gaz : sortir d'abord (en anglais)",
+          "note": "Ouvrir une fenêtre, faire sortir tout le monde, couper dehors si possible, appeler de chez un voisin."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 175,
+          "label": "Couper l'électricité au tableau (en anglais)",
+          "note": "Disjoncteurs et fusibles, quand appeler un électricien, ne jamais marcher dans l'eau pour atteindre le tableau."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 66,
+          "label": "Vérifier gaz et cuve de propane (en anglais)",
+          "note": "Où sentir, fermer le robinet du compteur, quoi faire d'une cuve déplacée (guide sur les séismes)."
+        }
+      ],
+      "urgent": [
+        "fuite de gaz",
+        "odeur de gaz",
+        "sent le gaz"
+      ]
+    },
+    {
+      "id": "long-outage",
+      "label": "La coupure peut durer des jours",
+      "hint": "Plusieurs jours ou semaines sans courant, rester ou partir, se préparer",
+      "read": [
+        {
+          "doc": "e629b2983d95e4",
+          "page": 5,
+          "label": "Rester deux semaines chez soi, ou partir (en anglais)",
+          "note": "Où aller si les batteries ne suffisent pas, qui peut aider (Croix-Rouge américaine)."
+        },
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Rester au frais ou au chaud sans courant (en anglais)",
+          "note": "Forte chaleur ou hiver, aller ailleurs, plusieurs problèmes peuvent arriver en même temps."
+        },
+        {
+          "doc": "equipment-b463000c0e14b4ad",
+          "page": 67,
+          "label": "L'essence stockée s'abîme (en anglais)",
+          "note": "Elle peut se dégrader en quelques semaines ou mois selon le stockage (manuel Honda)."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Groupe électrogène : toujours dehors et loin des portes et fenêtres, jamais dans un garage, une cave ou un balcon fermé. Le gaz d'échappement (monoxyde de carbone) tue en quelques minutes. Maux de tête ou vertiges : sortez, appelez le 15, le 18 ou le 112."
+    },
+    {
+      "text": "Ne branchez JAMAIS un groupe électrogène sur une prise de la maison. Le courant repart dans le réseau et peut tuer un agent Enedis ou un voisin. Branchez les appareils directement dessus, ou faites poser un inverseur par un électricien."
+    },
+    {
+      "text": "La France est en 230 V et 50 Hz. Un appareil américain prévu pour 120 V seulement brûle sur nos prises. Suivez l'étiquette de l'appareil, pas les chiffres des manuels américains."
+    },
+    {
+      "text": "Odeur de gaz : ne touchez à aucun interrupteur, pas de flamme ni de téléphone à l'intérieur. Ouvrez, fermez le robinet si c'est possible, sortez, puis appelez du dehors Urgence Sécurité Gaz (GRDF) : 0 800 47 33 33, ou le 18."
+    },
+    {
+      "text": "Câble électrique à terre : n'approchez pas et ne le touchez pas. Appelez Enedis, au 09 726 750 suivi du numéro de votre département, ou le 18 en cas de danger."
+    },
+    {
+      "text": "Malade qui dépend d'un appareil à la maison (oxygène, respirateur) : appelez son prestataire et son médecin, et demandez à l'avance l'inscription sur la liste des patients à haut risque vital. En cas de gêne pour respirer : 15."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 9,
+      "text": "Le gaz d'échappement d'un groupe électrogène ne se voit pas et ne sent rien. Jamais dans une maison, un garage, un sous-sol ou un lieu même à moitié fermé."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 9,
+      "text": "Si vous pensez à une intoxication au monoxyde de carbone, sortez à l'air libre et appelez les secours tout de suite."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "text": "Groupe électrogène, réchaud et barbecue : dehors, à 6 m au moins des ouvertures. Ne chauffez jamais la maison avec le four ou la cuisinière."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 10,
+      "text": "Ne reliez pas un groupe électrogène à l'installation de la maison sans inverseur posé par un électricien qualifié."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 56,
+      "text": "Un mauvais branchement renvoie du courant dans les lignes et peut tuer ceux qui les réparent."
+    },
+    {
+      "doc": "manual-84b9686f64977869",
+      "page": 6,
+      "text": "Groupe de secours fixe : seul un électricien peut le relier à la maison, avec un inverseur agréé."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 11,
+      "text": "Pas de plein d'essence moteur en marche. Laissez refroidir, faites le plein dehors et gardez l'essence dans un bidon prévu pour cela."
+    },
+    {
+      "doc": "0dfdf1fb4b178f",
+      "page": 14,
+      "text": "Si vous avez coupé le gaz, seul un professionnel peut le remettre."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 177,
+      "text": "Compteur de gaz à l'intérieur et odeur de gaz : sortez et appelez le 18 ou le 0 800 47 33 33. N'essayez pas de le fermer si le gaz est dans l'air. Lampe, jamais de bougie."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 175,
+      "text": "N'entrez pas dans une cave inondée pour couper le courant. Appelez un électricien ou Enedis."
+    },
+    {
+      "doc": "47e8a442a2b343f0",
+      "page": 13,
+      "text": "Une batterie au plomb qui charge dégage un gaz explosif : ni cigarette, ni étincelle, ni flamme, et aucun objet en métal posé dessus."
+    },
+    {
+      "doc": "e02dc81261aae7",
+      "page": 358,
+      "text": "Une batterie au lithium abîmée, gonflée ou qui fuit peut prendre feu et enflammer ce qui l'entoure."
+    },
+    {
+      "doc": "89c91ae1008675d0",
+      "page": 18,
+      "text": "Faites poser une installation solaire par un technicien : inverser les fils peut l'abîmer."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 1,
+      "label": "L'essentiel sur les coupures de courant (en anglais)",
+      "note": "Pourquoi c'est dangereux, et la liste courte : moteur dehors, téléphones chargés, appareils médicaux, débrancher."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 14,
+      "label": "Une lampe par personne (en anglais)",
+      "note": "Faire la liste de ce qui marche à l'électricité, détecteurs à piles, lampe et piles pour chacun."
+    },
+    {
+      "doc": "0dfdf1fb4b178f",
+      "page": 14,
+      "label": "Apprendre où couper le gaz et l'eau (en anglais)",
+      "note": "Se renseigner sur son compteur, s'entraîner sans vraiment couper, étiqueter le robinet d'eau. Guide ancien."
+    },
+    {
+      "doc": "0dfdf1fb4b178f",
+      "page": 15,
+      "label": "Apprendre à tous à couper l'électricité (en anglais)",
+      "note": "Trouver le tableau, couper les circuits un par un, puis le disjoncteur général."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 176,
+      "label": "Détecteurs de gaz et de monoxyde (en anglais)",
+      "note": "Les dangers et où placer les détecteurs dans la maison."
+    },
+    {
+      "doc": "e629b2983d95e4",
+      "page": 4,
+      "label": "Prévoir du courant pour les besoins médicaux (en anglais)",
+      "note": "Guide pour personnes âgées, utile à toute famille qui dépend d'un appareil."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 60,
+      "label": "Entretien d'un groupe électrogène (en anglais)",
+      "note": "Huile, filtre, bougie (Honda EU2200i, modèle américain) ; suivez le manuel du vôtre."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 22,
+      "label": "Fiches américaines 2024 : coupure de courant (en anglais)",
+      "note": "Les mêmes conseils dans la série complète de fiches sur les dangers."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "label": "Manuel d'un groupe électrogène Honda EU2200i (en anglais)",
+      "note": "Sécurité, essence, usage, entretien. Modèle américain en 120 V : le vôtre a ses propres règles."
+    },
+    {
+      "doc": "video-XOBl14kLx4o",
+      "label": "Vidéo Honda : l'arrêt automatique en cas de monoxyde (en anglais)",
+      "note": "Vidéo du fabricant sur un modèle précis, sans texte écrit."
+    },
+    {
+      "doc": "manual-84b9686f64977869",
+      "label": "Manuel d'un groupe de secours fixe (en anglais)",
+      "note": "Appareils de 10 à 26 kW, avec avertissements sur l'inverseur et le retour de courant. Modèle américain."
+    },
+    {
+      "doc": "1693406275fcc129",
+      "label": "Tenir sans électricité : guide pour services d'eau (2023) (en anglais)",
+      "note": "Taille du groupe, carburant, branchements et entretien, en mots simples."
+    },
+    {
+      "doc": "1b589c901d3982",
+      "label": "Se préparer aux coupures dans une entreprise (en anglais)",
+      "note": "Pour les organisations ; aide à penser aux longues coupures."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Carbon_monoxide_poisoning",
+      "title": "Carbon monoxide poisoning",
+      "label": "Encyclopédie : intoxication au monoxyde de carbone (en anglais)",
+      "note": "Signes, causes et prévention."
+    }
+  ],
+  "related": [
+    "energy",
+    "food",
+    "comms",
+    "disaster"
+  ]
+}

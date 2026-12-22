@@ -1,0 +1,475 @@
+{
+  "id": "land",
+  "mode": "learn",
+  "title": "Connaître son terrain et la nature autour",
+  "short": "Risques du lieu, falaise, sol, eau, plantes sauvages, champignons, carte",
+  "intro": "Pour comprendre l'endroit où l'on vit : inondation, falaise, mer, usine ou centrale proche ; si la terre et l'eau peuvent servir ; pourquoi les plantes sauvages demandent une grande prudence ; et comment lire une carte. La page Cartes hors ligne montre les lieux. Les documents cités sont américains, en anglais : les risques normands sont précisés ici.",
+  "keywords": [
+    "terrain",
+    "lieu",
+    "sol",
+    "terre",
+    "risques",
+    "danger",
+    "côte",
+    "littoral",
+    "plage",
+    "falaise",
+    "Côte d'Albâtre",
+    "Pays de Caux",
+    "Cotentin",
+    "Bessin",
+    "marnière",
+    "cavité",
+    "éboulement",
+    "glissement de terrain",
+    "zone inondable",
+    "marée",
+    "séisme",
+    "source",
+    "ruisseau",
+    "nappe",
+    "marais",
+    "plantes sauvages",
+    "cueillette",
+    "baies",
+    "mûres",
+    "champignon",
+    "champignons",
+    "plante toxique",
+    "ciguë",
+    "coquillages",
+    "pêche à pied",
+    "obus",
+    "munition",
+    "tique",
+    "carte",
+    "carte IGN",
+    "courbes de niveau",
+    "échelle",
+    "s'orienter",
+    "land",
+    "foraging",
+    "mushrooms",
+    "map",
+    "soil"
+  ],
+  "choices": [
+    {
+      "id": "coast",
+      "label": "J'habite près de la mer ou d'une falaise",
+      "hint": "Littoral normand, falaise, plage, marée, submersion marine, terrain bas, port",
+      "read": [
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 97,
+          "label": "Quelles côtes sont les plus basses et exposées (en anglais)",
+          "note": "Écrit pour les tsunamis : bord de mer, terrain bas, rivières qui rejoignent la mer. Utile pour penser à la submersion."
+        },
+        {
+          "doc": "a7a60dbbb26052",
+          "page": 2,
+          "label": "Zones et signes d'un tsunami (en anglais)",
+          "note": "Fiche américaine : zones, trajets, signes naturels. Très rare en Normandie."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 16,
+          "label": "Pourquoi un sol mou et mouillé bouge plus (en anglais)",
+          "note": "Comment un sable gorgé d'eau perd sa solidité ; explique aussi les tsunamis."
+        }
+      ]
+    },
+    {
+      "id": "flood-fire",
+      "label": "Inondation, glissement de terrain ou feu : suis-je exposé ?",
+      "hint": "Zone inondable, vallée de la Seine, coteau, marnière, effondrement, lande",
+      "read": [
+        {
+          "doc": "dee61b224a1299",
+          "page": 2,
+          "label": "Connaître son risque d'inondation (en anglais)",
+          "note": "Avant, pendant et après. Les cartes citées sont américaines ; ici, demandez à la mairie le plan des zones inondables."
+        },
+        {
+          "doc": "2aadecc420798e",
+          "page": 1,
+          "label": "Glissements et coulées de boue (en anglais)",
+          "note": "Ce que c'est, leur vitesse, leurs causes et les signes."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 32,
+          "label": "Feux de végétation (en anglais)",
+          "note": "Quand le risque monte, et dégager autour de la maison (2024)."
+        }
+      ]
+    },
+    {
+      "id": "water-source",
+      "label": "Y a-t-il de l'eau utilisable sur ce terrain ?",
+      "hint": "Source, puits, ruisseau, mare, eau de pluie du toit",
+      "read": [
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 12,
+          "label": "Eau de surface ou eau souterraine (en anglais)",
+          "note": "L'eau de surface se traite toujours avant de boire ; l'eau souterraine peut aussi être polluée."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 21,
+          "label": "Avant de faire confiance à une source (en anglais)",
+          "note": "Trouver d'où elle vient vraiment et chercher une pollution proche."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 23,
+          "label": "Récupérer l'eau du toit (en anglais)",
+          "note": "Quels toits conviennent ou sont toxiques, récipients propres."
+        }
+      ]
+    },
+    {
+      "id": "wild-plants",
+      "label": "Peut-on manger des plantes sauvages ou des champignons ?",
+      "hint": "Cueillette, baies, champignon inconnu, coquillages, plante toxique : jamais sans un expert qui les a en main",
+      "read": [
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 42,
+          "label": "Les idées fausses sur les plantes toxiques (en anglais)",
+          "note": "Pourquoi des plantes mortelles ressemblent à des plantes bonnes, comme la ciguë et la carotte sauvage (2018)."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 78,
+          "label": "Pourquoi éviter les champignons sauvages (en anglais)",
+          "note": "Aucun test simple n'existe, et même des experts se trompent."
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "label": "Lire une carte et se servir d'une boussole",
+      "hint": "Carte IGN, courbes de niveau, échelle, direction, nord",
+      "read": [
+        {
+          "doc": "bf9e99715ecdde",
+          "page": 1,
+          "label": "Symboles, échelle et direction (en anglais)",
+          "note": "Deux pages sur les couleurs, l'échelle et la prise de direction. Cartes américaines ; l'IGN a ses propres symboles."
+        },
+        {
+          "doc": "78a5c135618251",
+          "label": "Boussole et carte topographique (en anglais)",
+          "note": "Orienter la carte, écart du nord magnétique, trouver une direction."
+        },
+        {
+          "doc": "11c57afd0384b8",
+          "page": 1,
+          "label": "Que veulent dire les symboles (en anglais)",
+          "note": "Courbes de niveau et signes des cartes américaines ; pour une carte IGN, lisez sa légende."
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "label": "Y a-t-il un risque de séisme ici ?",
+      "hint": "Tremblement de terre, maison ancienne, sismicité faible en Normandie",
+      "read": [
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 95,
+          "label": "Les failles de Californie (en anglais)",
+          "note": "Ne concerne pas la Normandie, où les séismes sont faibles et peu nombreux."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 29,
+          "label": "Les points faibles d'une maison (en anglais)",
+          "note": "Contrôles rapides, travaux simples et travaux de professionnels."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 13,
+          "label": "Ce qu'un séisme peut casser ou déclencher (en anglais)",
+          "note": "Feux, glissements de terrain et autres suites."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Champignon ou plante sauvage : ne mangez rien identifié seulement avec une photo, une application ou un livre. En Normandie, l'œnanthe safranée (fossés, marais) et la ciguë sont mortelles et ressemblent à des légumes. Un pharmacien ou une société mycologique peut aider pour les champignons."
+    },
+    {
+      "text": "Malaise, vomissements ou doute après une cueillette : n'attendez pas. Centre antipoison d'Angers 02 41 48 21 21 ; signes graves : 15. Gardez un morceau de la plante."
+    },
+    {
+      "text": "Falaises : ne marchez ni au bord, ni au pied, ni sous une fissure, surtout après la pluie ou le gel. Sur la plage, vérifiez l'heure de la marée. Danger en mer : 196 ou 112."
+    },
+    {
+      "text": "Obus, grenade ou munition de guerre, fréquents en Normandie : ne touchez pas, ne déplacez pas, repérez le lieu, éloignez-vous et appelez le 17 ou le 112."
+    },
+    {
+      "text": "Coquillages et pêche à pied : demandez à la mairie si la zone est autorisée. La cuisson n'enlève pas toutes les toxines."
+    },
+    {
+      "text": "Trou qui s'ouvre dans un champ ou un jardin (marnière, surtout en Seine-Maritime et dans l'Eure) : éloignez-vous et prévenez la mairie."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "page": 12,
+      "text": "L'eau des rivières, ruisseaux, lacs et étangs est souvent polluée : ne la buvez pas sans la traiter."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "page": 23,
+      "text": "Un toit en plomb, en amiante ou goudronné contient des produits toxiques : son eau n'est pas bonne à boire."
+    },
+    {
+      "doc": "5b0efa0b70cb98",
+      "page": 78,
+      "text": "Aucun test simple ne dit si un champignon inconnu est comestible ; certains trompent même les experts."
+    },
+    {
+      "doc": "5b0efa0b70cb98",
+      "page": 42,
+      "text": "Beaucoup de plantes toxiques ressemblent à des plantes comestibles. Faire bouillir enlève certains poisons, pas tous."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 29,
+      "text": "Certains travaux contre les séismes se font soi-même, d'autres demandent un artisan, un architecte ou un ingénieur."
+    },
+    {
+      "doc": "a7a60dbbb26052",
+      "page": 1,
+      "text": "Alerte au tsunami : allez en hauteur, le plus loin possible de la mer, sans attendre."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 5,
+      "text": "Un ancien site d'usine ou de station-service doit être vu par un spécialiste avant d'utiliser sa terre."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "d0fbb2e051cd46",
+      "label": "Une fiche par danger (en anglais)",
+      "note": "Série américaine de 2024 : inondation, glissement, feu, chaleur, coupure de courant. En France, demandez aussi le document sur les risques de votre commune (DICRIM)."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 23,
+      "label": "Faire un plan en cas de séisme (en anglais)",
+      "note": "Se protéger, plan de la maison, trousse de secours."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 3,
+      "label": "Chercher l'ancien usage d'un terrain (en anglais)",
+      "note": "Indices et registres. Les bases citées sont américaines ; en France, demandez à la mairie."
+    },
+    {
+      "doc": "506033947edccf",
+      "label": "Évaluer ensemble le risque de feu (en anglais)",
+      "note": "Plan de protection d'une commune américaine : fumée, inondation après feu, évacuation."
+    },
+    {
+      "doc": "d571edf1e80fbf",
+      "label": "Courants et dangers de la plage (en anglais)",
+      "note": "Page américaine sur les courants qui emportent vers le large."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "5cd0b4e41cc479",
+      "label": "La sécurité chez soi en cas de séisme (2020) (en anglais)",
+      "note": "Sols, maison, travaux, après la secousse. Risque faible ici."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "label": "Dangers en détail, pour équipes de voisins (2019) (en anglais)",
+      "note": "Inondation, feu, séisme et autres."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "label": "Protéger l'eau du village (en anglais)",
+      "note": "Juger une eau, protéger puits et sources, pluie, stockage (2012)."
+    },
+    {
+      "doc": "eng-5a131eb5010e45d7",
+      "page": 374,
+      "label": "Mon sol est-il en bonne santé ? (en anglais)",
+      "note": "Observer sur place et faire analyser."
+    },
+    {
+      "doc": "8bb952fd2f238b",
+      "page": 109,
+      "label": "Plantes toxiques (manuel militaire ancien) (en anglais)",
+      "note": "Comment elles empoisonnent : en mangeant, en touchant, par la peau. Plantes surtout américaines."
+    },
+    {
+      "doc": "c15a248ad9ae45",
+      "label": "Leçon d'orientation en nature (en anglais)",
+      "note": "Carte et boussole, cours en groupe pour élèves."
+    },
+    {
+      "doc": "732be4c2e3848d",
+      "label": "Carte et boussole (1965) (en anglais)",
+      "note": "Livret ancien des forestiers américains ; qualité d'image inégale."
+    },
+    {
+      "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Soil_liquefaction",
+      "title": "Soil liquefaction",
+      "label": "Encyclopédie : quand un sol devient liquide (en anglais)",
+      "note": "Comment un sol mou et mouillé perd sa force pendant une secousse."
+    }
+  ],
+  "route": [
+    {
+      "title": "Connaître les risques de chez soi",
+      "goal": "Avoir une vue simple des dangers, puis demander à la mairie ceux de votre commune.",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 1,
+          "label": "Vue d'ensemble des dangers (en anglais)",
+          "note": "Début de la série américaine de 2024, une fiche par danger."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 13,
+          "label": "Ce que provoque un séisme (en anglais)",
+          "note": "Introduction ; risque faible en Normandie."
+        }
+      ]
+    },
+    {
+      "title": "Comprendre les sols de la côte",
+      "goal": "Pourquoi un terrain bas, mou et mouillé est plus fragile, et pourquoi distance et hauteur comptent.",
+      "read": [
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 16,
+          "label": "Sols mous, sable mouillé et tsunamis (en anglais)",
+          "note": "Explication simple avec l'exemple du sable de plage."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 97,
+          "label": "Quelles côtes sont les plus exposées (en anglais)",
+          "note": "Terrain bas et embouchures."
+        },
+        {
+          "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Soil_liquefaction",
+          "title": "Soil liquefaction",
+          "label": "Pour aller plus loin sur les sols (en anglais)",
+          "note": "Article plus technique."
+        }
+      ]
+    },
+    {
+      "title": "Vérifier la terre avant de s'en servir",
+      "goal": "Lire les traces d'une ancienne pollution et juger la santé du sol.",
+      "read": [
+        {
+          "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+          "page": 3,
+          "label": "Histoire du terrain et trous d'essai (en anglais)",
+          "note": "Anciens usages, creuser pour voir les débris."
+        },
+        {
+          "doc": "eng-5a131eb5010e45d7",
+          "page": 374,
+          "label": "Juger la santé du sol (en anglais)",
+          "note": "Observations sur place et analyses."
+        }
+      ]
+    },
+    {
+      "title": "Juger une source d'eau",
+      "goal": "Distinguer eau de surface et eau souterraine, et savoir quoi traiter.",
+      "read": [
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 12,
+          "label": "Protéger les sources d'eau (en anglais)",
+          "note": "Eau de surface, eau souterraine et bassin versant."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 14,
+          "label": "Ce qui rend un puits dangereux (en anglais)",
+          "note": "Où ne pas creuser, et comment un puits peu profond se pollue."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 23,
+          "label": "Récupérer l'eau de pluie (en anglais)",
+          "note": "Toits adaptés et récipients propres."
+        }
+      ]
+    },
+    {
+      "title": "Se méfier des plantes sauvages",
+      "goal": "Comprendre pourquoi en manger est risqué sans expert, et pourquoi éviter les champignons.",
+      "read": [
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 42,
+          "label": "Idées fausses et plantes qui se ressemblent (en anglais)",
+          "note": "Toxicité et erreurs d'identification (2018)."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 78,
+          "label": "Champignons et poisons des plantes (en anglais)",
+          "note": "Pourquoi aucun test simple n'existe."
+        }
+      ]
+    },
+    {
+      "title": "Lire une carte et une boussole",
+      "goal": "Symboles, échelle, courbes de niveau et direction.",
+      "read": [
+        {
+          "doc": "bf9e99715ecdde",
+          "page": 1,
+          "label": "Carte et boussole : l'essentiel (en anglais)",
+          "note": "Deux pages."
+        },
+        {
+          "doc": "78a5c135618251",
+          "label": "Boussole avec une carte topographique (en anglais)",
+          "note": "Méthodes et écart du nord magnétique."
+        },
+        {
+          "doc": "11c57afd0384b8",
+          "page": 1,
+          "label": "Les symboles des cartes (en anglais)",
+          "note": "Courbes et signes américains."
+        }
+      ]
+    },
+    {
+      "title": "Utiliser des listes de lieux et des données (avancé)",
+      "goal": "Savoir que ces données américaines demandent un logiciel et ne couvrent pas la France.",
+      "read": [
+        {
+          "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Geographic_Names_Information_System",
+          "title": "Geographic Names Information System",
+          "label": "La base américaine des noms de lieux (en anglais)",
+          "note": "Ce que c'est. Pour la France, servez-vous de la page Cartes de l'application."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "grow",
+    "repair",
+    "water"
+  ]
+}

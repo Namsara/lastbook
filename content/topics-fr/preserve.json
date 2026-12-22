@@ -1,0 +1,402 @@
+{
+  "id": "preserve",
+  "mode": "learn",
+  "title": "Faire des conserves et stocker la nourriture",
+  "short": "Conserves, bocaux, séchage, congélation, vinaigre et fermentation sans danger",
+  "intro": "Un parcours pour conserver ses aliments chez soi sans s'empoisonner. Il explique le botulisme et l'acidité, qui décident de la méthode, puis les bocaux, le séchage, la congélation, le vinaigre et la fermentation. Les guides cités sont américains, en anglais, avec des mesures en pouces, livres et degrés Fahrenheit.",
+  "keywords": [
+    "conserver",
+    "conservation",
+    "conserver la nourriture",
+    "conserves",
+    "conserve maison",
+    "bocal",
+    "bocaux",
+    "stérilisation",
+    "stériliser",
+    "stérilisateur",
+    "autocuiseur",
+    "cocotte-minute",
+    "botulisme",
+    "acidité",
+    "séchage",
+    "sécher",
+    "déshydrateur",
+    "congeler",
+    "congélation",
+    "vinaigre",
+    "cornichons",
+    "confiture",
+    "fermentation",
+    "lactofermentation",
+    "choucroute",
+    "saumure",
+    "sel",
+    "fumage",
+    "salaison",
+    "cave",
+    "légumes",
+    "fruits",
+    "viande",
+    "haricots",
+    "tomates",
+    "pommes",
+    "joint",
+    "couvercle",
+    "canning",
+    "drying",
+    "freezing",
+    "botulism"
+  ],
+  "choices": [
+    {
+      "id": "method",
+      "label": "Quelle méthode pour quel aliment ?",
+      "hint": "Conserver fruits, légumes, viande, tomates, pommes ; bocaux, séchage, congélation",
+      "read": [
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 8,
+          "label": "L'acidité décide de la méthode (en anglais)",
+          "note": "Aliments acides ou peu acides, tomates et figues, et pourquoi les moins acides demandent une chaleur plus forte (2015)."
+        }
+      ]
+    },
+    {
+      "id": "lowacid",
+      "label": "Conserves de légumes, de viande, de haricots ou de soupe",
+      "hint": "Bocaux d'aliments peu acides, autocuiseur à conserves, stérilisation",
+      "read": [
+        {
+          "doc": "a8defaa10a263bba",
+          "page": 5,
+          "label": "Pourquoi il faut un appareil sous pression (en anglais)",
+          "note": "Risque de botulisme, faire bouillir un aliment douteux, et la liste pour savoir quand un bocal est sûr (2015)."
+        },
+        {
+          "doc": "7b1d42bb203e3a2f",
+          "page": 3,
+          "label": "Avant d'utiliser un appareil sous pression (en anglais)",
+          "note": "Appareils dépassés, purge de l'air pendant 10 minutes, contrôle du cadran, effet de l'altitude."
+        },
+        {
+          "doc": "video-qoFj2Gxy3LA",
+          "label": "Vidéo : les bases des conserves sous pression (8 min) (en anglais)",
+          "note": "Les étapes, et pourquoi une cocotte-minute ordinaire n'est pas conseillée."
+        }
+      ]
+    },
+    {
+      "id": "jarcheck",
+      "label": "Ce bocal est-il bon à manger ?",
+      "hint": "Couvercle bombé, bocal qui fuit, odeur bizarre, joint ouvert, moisissure",
+      "read": [
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 26,
+          "label": "Ranger les bocaux et repérer un problème (en anglais)",
+          "note": "Température, endroits à éviter, contrôle du couvercle, signes d'altération ; suite à la page suivante."
+        },
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 27,
+          "label": "Manipuler un bocal suspect (en anglais)",
+          "note": "Le traiter comme un poison : comment l'emballer ou le détruire, nettoyer avec des gants. Doses de Javel américaines."
+        },
+        {
+          "doc": "99dd5e2cc78a16a0",
+          "label": "Botulisme : dans le doute, jeter (en anglais)",
+          "note": "Conseil officiel américain pour les conserves maison."
+        }
+      ]
+    },
+    {
+      "id": "nopower",
+      "label": "Conserver sans électricité",
+      "hint": "Séchage, soleil, fermentation, choucroute, cave, garder au sec",
+      "read": [
+        {
+          "doc": "d34b594740923db4",
+          "label": "Sécher au soleil : quels aliments (en anglais)",
+          "note": "Les fruits, par temps chaud, sec et venteux ; pas la viande ni la plupart des légumes. Rarement possible en Normandie."
+        },
+        {
+          "doc": "563dd6789e6214f2",
+          "label": "Récipients pour fermenter (en anglais)",
+          "note": "Pots et tailles, garder les légumes sous la saumure, pas de sac poubelle."
+        },
+        {
+          "doc": "f8cf7fa69fd15ac1",
+          "label": "Emballer et garder les aliments secs (en anglais)",
+          "note": "Laisser refroidir, récipients fermés aux insectes, petites portions, lieu frais et sec."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Le bain-marie bouillant à 100 °C ne détruit pas les spores du botulisme. Pour légumes, viande, poisson et plats cuisinés, il faut un appareil sous pression fait pour les conserves et une recette testée, même si l'habitude familiale est différente."
+    },
+    {
+      "text": "Signes de botulisme : vue double, paupières qui tombent, bouche sèche, difficulté à parler ou à avaler, faiblesse. Appelez le 15 tout de suite et gardez le bocal pour l'analyse."
+    },
+    {
+      "text": "Les temps et pressions américains valent pour leurs bocaux et leurs appareils. Avec du matériel français, suivez la notice du fabricant du bocal et de l'appareil."
+    },
+    {
+      "text": "L'air humide de Normandie sèche mal les aliments dehors : préférez un déshydrateur ou un four, porte entrouverte et pièce aérée."
+    },
+    {
+      "doc": "a8defaa10a263bba",
+      "page": 5,
+      "text": "Pour la viande, la volaille, le poisson et les légumes, seule la conserve sous pression est conseillée ; l'eau bouillante seule expose au botulisme."
+    },
+    {
+      "doc": "a8defaa10a263bba",
+      "page": 5,
+      "text": "Même goûter un aliment qui contient la toxine du botulisme peut tuer."
+    },
+    {
+      "doc": "99dd5e2cc78a16a0",
+      "text": "Jetez toute conserve maison qui pourrait contenir cette toxine."
+    },
+    {
+      "doc": "31a7235cab119ccb",
+      "page": 27,
+      "text": "Traitez un bocal suspect de légumes ou de viande comme un poison : le contact, même par la peau, peut être mortel."
+    },
+    {
+      "doc": "f6fb003a0c35d70b",
+      "text": "Ne changez pas les quantités de vinaigre, d'eau ou de légumes d'une recette au vinaigre ; prenez un vinaigre dont l'acidité est indiquée et une recette testée."
+    },
+    {
+      "doc": "eee926a5f91df0aa",
+      "text": "Remplir des bocaux chauds sans les traiter, ou les chauffer au four, au micro-ondes ou au lave-vaisselle, n'est pas conseillé."
+    },
+    {
+      "doc": "d34b594740923db4",
+      "text": "Ne séchez pas dehors la viande ni la plupart des légumes : séchez-les à l'intérieur, avec une chaleur réglée."
+    },
+    {
+      "doc": "7b1d42bb203e3a2f",
+      "page": 3,
+      "text": "N'utilisez pas un vieil appareil sous pression ; faites contrôler son cadran, surtout s'il est tombé ou a pris l'eau."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "b7eddc925dc2b7c5",
+      "label": "Quels bocaux et couvercles choisir (en anglais)",
+      "note": "Conseils américains ; en France, changez les joints à chaque usage selon la notice."
+    },
+    {
+      "doc": "31a7235cab119ccb",
+      "page": 17,
+      "label": "Bain-marie ou appareil sous pression ? (en anglais)",
+      "note": "Types et tailles, pourquoi une petite cocotte ne convient pas, durées habituelles."
+    },
+    {
+      "doc": "video-K0NjS_cJdFY",
+      "label": "Vidéo : faire contrôler un cadran de pression (4 min) (en anglais)",
+      "note": "Comparaison avec un cadran de référence dans un service américain."
+    },
+    {
+      "doc": "3bc114d3d8a89fc9",
+      "label": "Choisir un déshydrateur (en anglais)",
+      "note": "Comment il marche, thermostat réglable, résistance protégée."
+    },
+    {
+      "doc": "4d6322e80565247b",
+      "label": "Bien gérer son congélateur (en anglais)",
+      "note": "Le remplir, le vider dans l'ordre, tenir une liste, le garder à −18 °C avec un thermomètre."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "31a7235cab119ccb",
+      "label": "Guide complet des conserves, partie 1 : les principes (en anglais)",
+      "note": "Quarante pages (2015) : sécurité, acidité, bocaux, appareils, stockage, mots expliqués."
+    },
+    {
+      "doc": "2018b3d9c821d6a7",
+      "label": "Guide complet, partie 6 : fermentation et vinaigre (en anglais)",
+      "note": "Recettes testées de choucroute, cornichons et condiments (2015)."
+    },
+    {
+      "doc": "a8defaa10a263bba",
+      "label": "Guide complet : introduction et table (en anglais)",
+      "note": "Précautions, altitude et liste de toutes les recettes (2015)."
+    },
+    {
+      "doc": "video-XGNrYnGc3PU",
+      "label": "Vidéo : conserves sous pression (1 h) (en anglais)",
+      "note": "Cours d'une université américaine, sous-titres."
+    },
+    {
+      "doc": "video-XmB_WEdU1kU",
+      "label": "Vidéo : conserves à l'eau bouillante (53 min) (en anglais)",
+      "note": "Cours sur les aliments acides."
+    },
+    {
+      "doc": "video-7hB5oXYsTuQ",
+      "label": "Vidéo : questions fréquentes sur les conserves (66 min) (en anglais)",
+      "note": "Des formateurs répondent, toutes méthodes."
+    },
+    {
+      "doc": "3f96a831fbf09a59",
+      "label": "Faire du kombucha à la maison (en anglais)",
+      "note": "Quatre pages de questions et réponses : matériel et sécurité."
+    },
+    {
+      "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Home_canning",
+      "title": "Home canning",
+      "label": "Encyclopédie : la conserve maison (en anglais)",
+      "note": "Histoire et méthodes."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Botulism",
+      "title": "Botulism",
+      "label": "Encyclopédie : le botulisme (en anglais)",
+      "note": "Cas liés aux aliments, signes et traitement."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Fermentation_in_food_processing",
+      "title": "Fermentation in food processing",
+      "label": "Encyclopédie : la fermentation des aliments (en anglais)",
+      "note": "Comment des microbes conservent et transforment, comme pour la choucroute."
+    }
+  ],
+  "route": [
+    {
+      "title": "Pourquoi suivre une méthode testée",
+      "goal": "Comprendre que de vieilles recettes, de famille ou d'internet, peuvent être dangereuses.",
+      "read": [
+        {
+          "doc": "video-NU8nal9D2QI",
+          "label": "Vidéo : les anciennes méthodes dangereuses (5 min) (en anglais)",
+          "note": "Pourquoi une recette transmise n'est pas toujours sûre, avec des exemples."
+        },
+        {
+          "doc": "video-Webb6LKRKNo",
+          "label": "Vidéo : conserver sans danger (8 min) (en anglais)",
+          "note": "Cinq règles, dont prendre une recette testée et récente."
+        }
+      ]
+    },
+    {
+      "title": "Comprendre botulisme et acidité",
+      "goal": "Savoir comment le botulisme se développe dans un bocal et pourquoi l'acidité change tout.",
+      "read": [
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 6,
+          "label": "Comment le botulisme se développe (en anglais)",
+          "note": "Les spores, les conditions qui créent le poison, l'importance de la durée."
+        },
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 8,
+          "label": "L'acidité et la méthode (en anglais)",
+          "note": "La limite de pH 4,6, quels aliments sont de chaque côté, acidifier tomates et figues."
+        },
+        {
+          "doc": "video-ON8FEyVHE30",
+          "label": "Vidéo : une survivante témoigne (10 min) (en anglais)",
+          "note": "Les erreurs qui ont mené à son botulisme avec des légumes en bocal."
+        }
+      ]
+    },
+    {
+      "title": "Conserves à l'eau bouillante pour aliments acides",
+      "goal": "Fruits, confitures, vinaigre et tomates acidifiées : matériel et étapes.",
+      "read": [
+        {
+          "doc": "b5b429f9de6c9f77",
+          "page": 2,
+          "label": "Se servir d'un stérilisateur à eau bouillante (en anglais)",
+          "note": "Ce que c'est, la taille par rapport au feu, les étapes aux pages suivantes."
+        },
+        {
+          "doc": "video-OHT0N0mXUD8",
+          "label": "Vidéo : la méthode à l'eau bouillante (8 min) (en anglais)",
+          "note": "Pour quels aliments, et chaque étape."
+        }
+      ]
+    },
+    {
+      "title": "Conserves sous pression pour aliments peu acides",
+      "goal": "Bien se servir d'un appareil sous pression pour légumes, viandes, haricots et soupes.",
+      "read": [
+        {
+          "doc": "7b1d42bb203e3a2f",
+          "page": 3,
+          "label": "Avant de commencer (en anglais)",
+          "note": "Vieux appareils, altitude, purge de l'air, contrôle du cadran ; étapes en page 4."
+        },
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 21,
+          "label": "Les étapes une par une (en anglais)",
+          "note": "Niveau d'eau, purge, montée en pression, durée, refroidissement."
+        },
+        {
+          "doc": "video-qoFj2Gxy3LA",
+          "label": "Vidéo : les bases (8 min) (en anglais)",
+          "note": "Usage sûr d'un appareil moderne, et pourquoi pas une cocotte-minute."
+        },
+        {
+          "doc": "video-5XLcDKpv9r0",
+          "label": "Vidéo : dix erreurs à éviter (6 min) (en anglais)",
+          "note": "Comme inventer une recette, avec l'explication du risque."
+        }
+      ]
+    },
+    {
+      "title": "Ranger, vérifier, juger un bocal",
+      "goal": "Bien garder les bocaux et savoir quand jeter.",
+      "read": [
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 26,
+          "label": "Bocal mal fermé et rangement (en anglais)",
+          "note": "Que faire d'un bocal qui n'a pas pris, où ranger, quoi regarder avant d'ouvrir."
+        },
+        {
+          "doc": "31a7235cab119ccb",
+          "page": 27,
+          "label": "Manipuler un bocal suspect (en anglais)",
+          "note": "L'emballer ou le détruire, nettoyer les surfaces touchées."
+        }
+      ]
+    },
+    {
+      "title": "Congeler, sécher, mettre au vinaigre, fermenter",
+      "goal": "Des méthodes qui demandent moins de matériel.",
+      "read": [
+        {
+          "doc": "1c6c08a60992fb80",
+          "label": "Blanchir les légumes avant de congeler (en anglais)",
+          "note": "Pourquoi, et combien d'eau pour combien de légumes."
+        },
+        {
+          "doc": "67c78e9ae6862f0e",
+          "label": "Durée de garde des surgelés (en anglais)",
+          "note": "Tableau par aliment, à −18 °C."
+        },
+        {
+          "doc": "d34b594740923db4",
+          "label": "Sécher des fruits au soleil (en anglais)",
+          "note": "Conditions, aliments possibles dehors, et ceux à sécher à l'intérieur."
+        },
+        {
+          "doc": "f6fb003a0c35d70b",
+          "label": "Vinaigre : règles et acidité (en anglais)",
+          "note": "Types de préparations, et pourquoi les quantités testées comptent."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "food"
+  ]
+}

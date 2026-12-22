@@ -1,0 +1,126 @@
+{
+  "water": {
+    "missing": [
+      "Les PDF et vidéos du pack Small sont en anglais. Ils sont complétés par le kit Kiwix en français et par les PDF officiels français, quand ils sont installés.",
+      "Aucune dose de Javel pour l'eau à boire n'est donnée ici pour la Javel française (environ 2,6 %, ou 9,6 % en berlingot à diluer). Les doses des manuels supposent une Javel américaine de 5 à 6 % : ne les recopiez pas. Faites bouillir, ou utilisez des pastilles selon leur notice.",
+      "Pas de consigne de votre distributeur d'eau, de votre mairie ni de l'agence régionale de santé de Normandie : écoutez la radio et suivez la mairie.",
+      "Pas de source sur la pollution de la Seine, de l'Orne ou des ports normands, ni sur la durée pendant laquelle l'eau coule encore dans les étages sans électricité."
+    ],
+    "disagree": [
+      "Les sources ne donnent pas le même nombre de gouttes de Javel, car chacune suppose un taux différent. Aucune ne correspond à la Javel française ordinaire.",
+      "Durée d'ébullition : les sources vont de 1 à 5 minutes. Ce guide dit 1 à 3 minutes à gros bouillons, ou plus si les autorités le demandent.",
+      "Eau du chauffe-eau : une brochure américaine (2004) l'accepte comme eau à boire ; le guide norvégien (2024) dit de ne pas la boire."
+    ]
+  },
+  "sanitation": {
+    "missing": [
+      "Pas de guide français sur les toilettes de secours ni sur le nettoyage après un refoulement d'égout. Les textes les plus proches sont un guide norvégien, des fiches de l'OMS pour les camps et un livre de 1987, en anglais.",
+      "Rien sur les fosses septiques françaises : demandez à la mairie ou au service d'assainissement.",
+      "Presque pas de vidéos sur l'hygiène."
+    ]
+  },
+  "food": {
+    "missing": [
+      "Pas de fiche officielle française sur les durées du frigo et du congélateur pendant une coupure. Les durées données viennent de fiches américaines.",
+      "Pas de guide récent pour stocker longtemps des céréales ou de la farine.",
+      "Pas de consigne française dans la bibliothèque sur le lait des bébés quand l'eau est douteuse : demandez à un pharmacien ou à un médecin."
+    ],
+    "disagree": [
+      "Aliments restés au-dessus de 4 °C : une fiche américaine dit de jeter après 2 heures, une autre après 4 heures. Dans le doute, jetez."
+    ]
+  },
+  "preserve": {
+    "missing": [
+      "Les recettes et durées testées sont américaines : bocaux, appareils et mesures sont différents. Avec du matériel français, suivez la notice du fabricant.",
+      "Pas de guide sur le séchage dans un climat humide comme celui de la Normandie, ni sur le cidre, la salaison ou le fumage du poisson."
+    ]
+  },
+  "hurt": {
+    "missing": [
+      "Les manuels et vidéos cités sont en anglais et citent parfois des numéros américains ou britanniques. En France : 15, 18, 112, 114 par SMS, 196 en mer.",
+      "Le texte complet des recommandations françaises de premiers secours (PSC, juillet 2026) n'est pas dans le pack Small. Ce guide en reprend l'essentiel ; ajoutez le PDF officiel.",
+      "Pas de fiche française sur l'hypothermie, les tiques ou la vipère : ces parties s'appuient sur la Croix-Rouge internationale et sur des conseils d'agences de santé.",
+      "Pas de méthode simple, écrite pour le public, pour trier de nombreux blessés."
+    ],
+    "disagree": [
+      "Garrot : le manuel anglais en fait un tout dernier recours. La consigne française de 2026 demande d'appuyer d'abord, puis de poser un garrot si cela ne suffit pas ou n'est pas possible, en notant l'heure. Suivez la consigne française.",
+      "Massage cardiaque de l'enfant et du bébé : la consigne française est de 15 appuis pour 2 insufflations ; des manuels étrangers donnent 30 pour 2.",
+      "Pouls : un manuel dit de le chercher ; les recommandations de 2025 disent que ce n'est pas fiable pour le public. Regardez si la personne respire normalement.",
+      "Empoisonnement : un manuel conseille eau et charbon. Ce guide suit les recommandations de 2025 : ne pas faire vomir, ne rien donner sans l'avis du centre antipoison ou du 15.",
+      "Coup de chaleur : un manuel dit de ne pas donner à boire, un autre de le faire si la personne est bien réveillée. Appelez le 15 et suivez ses consignes."
+    ]
+  },
+  "health": {
+    "missing": [
+      "Les noms et doses de médicaments des livres viennent d'autres pays. Aucune notice française n'est dans le pack Small : gardez les notices papier de vos médicaments.",
+      "Pas de liste à jour des pharmacies et médecins de garde en Normandie. Les numéros donnés peuvent changer : vérifiez-les tant que le réseau marche.",
+      "Le guide complet de l'OMS sur la santé mentale n'est présent qu'en arabe."
+    ]
+  },
+  "shelter": {
+    "missing": [
+      "Pas de fiche française sur le monoxyde de carbone, le grand froid ou la canicule dans le pack Small : l'essentiel est repris dans les avertissements.",
+      "Pas de liste des salles d'accueil ou des lieux frais de votre commune : demandez à la mairie et notez-les.",
+      "Les vidéos d'abri dehors sont faites pour le camping, sans conseils pour la pluie et le vent normands."
+    ],
+    "disagree": [
+      "Coup de chaleur : un manuel dit de ne pas donner à boire, un autre de le faire si la personne est bien réveillée. Appelez le 15."
+    ]
+  },
+  "power": {
+    "missing": [
+      "Les manuels d'appareils sont américains (120 V, 60 Hz). La France est en 230 V et 50 Hz : suivez le manuel et l'étiquette de votre appareil.",
+      "Pas de document d'Enedis ou de GRDF : compteur Linky, délestages, vannes de gaz françaises.",
+      "Pas de manuel des stations électriques sur batterie vendues dans le commerce.",
+      "Rien d'assez précis sur les appareils médicaux à la maison (oxygène, respirateur) : voyez à l'avance avec le prestataire et le médecin.",
+      "Rien d'officiel pour une personne coincée dans un ascenseur : bouton d'alarme, puis 18 ou 112."
+    ]
+  },
+  "energy": {
+    "missing": [
+      "Aucun texte des règles électriques françaises. Les schémas, couleurs de fils et protections des guides sont américains ou donnés par un fabricant.",
+      "Les textes sur l'eau et le vent sont anciens ou prévus pour de grandes installations.",
+      "Pas de guide officiel pour débutants sur le vélo générateur ; les deux guides cités ne parlent pas du gaz des batteries."
+    ]
+  },
+  "comms": {
+    "missing": [
+      "Les guides radio sont américains : la radio d'alerte NOAA n'existe pas en France et les postes FRS et GMRS y sont interdits. Utilisez une radio FM ou DAB+ à piles et des talkies-walkies PMR446.",
+      "Pas de liste officielle des fréquences d'ici Normandie et de France Inter. Celles du guide viennent de listes non officielles : vérifiez-les et notez-les sur votre poste.",
+      "Pas de cours pour l'examen français de radioamateur, ni de guide de la VHF marine.",
+      "Pas de manuel moderne d'orientation avec une carte IGN."
+    ]
+  },
+  "disaster": {
+    "missing": [
+      "Les plans d'urgence (PPI) de Flamanville, Paluel, Penly, La Hague et des usines Seveso ne sont pas dans le pack Small. Demandez à l'avance la brochure de votre commune et notez si vous êtes dans une zone.",
+      "Pas de carte des zones de submersion, de crue ou de falaise : la mairie a le document sur les risques de la commune (DICRIM).",
+      "Le guide officiel français « Tous responsables » (SGDSN) est à ajouter en PDF ; les fiches citées ici sont américaines et en anglais.",
+      "Pas de consigne pour quitter un train, un tunnel ou un bac de Seine en cas d'urgence."
+    ],
+    "disagree": [
+      "Incendie d'immeuble : les fiches américaines disent surtout de sortir. En France, si la fumée est dans l'escalier ou le couloir, restez chez vous, porte fermée et mouillée, et appelez le 18 ou le 112.",
+      "Accident nucléaire : les seuils et les zones des manuels américains sont différents. En France, l'abri, l'iode et l'évacuation se décident sur ordre du préfet."
+    ]
+  },
+  "grow": {
+    "missing": [
+      "Pas de calendrier de semis pour la Normandie. Les calendriers cités sont californiens et leurs dates sont fausses ici ; le guide donne seulement quelques repères généraux.",
+      "Pas de guide sur les cultures normandes : pommiers, poireaux, choux, lin, blé, ni sur le mildiou en climat humide."
+    ]
+  },
+  "land": {
+    "missing": [
+      "Pas de cartes officielles des risques en Normandie : zones inondables, falaises, marnières, submersion.",
+      "Pas de guide régional des plantes sauvages, des champignons ou des coquillages. N'identifiez jamais une espèce à manger avec un écran seulement.",
+      "Pas de document français sur les munitions de guerre trouvées au sol : ne touchez pas, éloignez-vous, 17 ou 112."
+    ]
+  },
+  "repair": {
+    "missing": [
+      "Pas de guide français de réparation de la maison. La plomberie vient d'un manuel de la marine américaine, avec des tailles en pouces.",
+      "Pas de norme récente sur la sécurité en soudure ; le manuel cité est ancien.",
+      "Rien sur l'amiante dans les maisons construites avant 1997 : demandez un professionnel avant de percer ou de casser."
+    ]
+  }
+}

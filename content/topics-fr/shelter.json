@@ -1,0 +1,476 @@
+{
+  "id": "shelter",
+  "mode": "now",
+  "title": "Rester au chaud, au frais et à l'abri",
+  "short": "Chauffage coupé, canicule, monoxyde de carbone, fumée, maison abîmée, abri dehors",
+  "intro": "Pour garder tout le monde à bonne température et à l'abri quand le courant est coupé, que l'air est mauvais ou que la maison est abîmée. Attention : chaque hiver, des appareils de chauffage et des groupes électrogènes tuent par le monoxyde de carbone. Pour soigner une personne déjà malade du froid ou de la chaleur, voyez le guide des premiers secours. Fiches citées en anglais.",
+  "keywords": [
+    "abri",
+    "s'abriter",
+    "chauffage",
+    "chauffer",
+    "se réchauffer",
+    "au chaud",
+    "hiver",
+    "gel",
+    "verglas",
+    "neige",
+    "poêle",
+    "cheminée",
+    "insert",
+    "chauffage d'appoint",
+    "poêle à pétrole",
+    "bougies",
+    "couverture",
+    "isolation",
+    "humidité",
+    "canicule",
+    "chaleur",
+    "vague de chaleur",
+    "au frais",
+    "ventilateur",
+    "climatisation",
+    "monoxyde de carbone",
+    "monoxyde",
+    "CO",
+    "détecteur",
+    "groupe électrogène",
+    "brasero",
+    "barbecue",
+    "fumée",
+    "qualité de l'air",
+    "pollution",
+    "masque FFP2",
+    "confinement",
+    "maison abîmée",
+    "toit arraché",
+    "fissures",
+    "fuite de gaz",
+    "bâche",
+    "tente",
+    "bivouac",
+    "camping",
+    "dehors",
+    "appartement",
+    "immeuble",
+    "hébergement",
+    "gymnase",
+    "115",
+    "shelter",
+    "heat",
+    "cold",
+    "carbon monoxide",
+    "generator",
+    "tarp"
+  ],
+  "choices": [
+    {
+      "id": "co",
+      "label": "Monoxyde de carbone (CO) : maux de tête, vertiges, nausées dans la maison",
+      "hint": "Intoxication au monoxyde, poêle, chaudière, chauffage d'appoint, brasero, barbecue ou moteur à l'intérieur, détecteur qui sonne : ouvrez, sortez, appelez le 15, le 18 ou le 112",
+      "read": [
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Éviter l'intoxication pendant une coupure (en anglais)",
+          "note": "Moteur, réchaud et charbon seulement dehors, loin des ouvertures ; jamais de four ni de cuisinière pour chauffer ; installer un détecteur."
+        },
+        {
+          "doc": "f6becaef71ffd5",
+          "label": "Groupe électrogène sans danger (en anglais)",
+          "note": "Où le placer, détecteur, le garder au sec, rallonges, faire le plein seulement quand il a refroidi."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 60,
+          "label": "Le détecteur sonne ou ça sent le gaz (en anglais)",
+          "note": "Sortir à l'air libre et appeler de là ; jamais de moteur dans une maison ou un garage (2019)."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 353,
+          "label": "Reconnaître l'intoxication (en anglais)",
+          "note": "Le CO ne se voit pas et ne sent rien ; d'où il vient et ses signes habituels (2025)."
+        }
+      ],
+      "urgent": [
+        "monoxyde de carbone",
+        "monoxyde",
+        "intoxication au CO",
+        "détecteur de CO",
+        "détecteur CO",
+        "carbon monoxide"
+      ]
+    },
+    {
+      "id": "cold",
+      "label": "Il fait froid et le chauffage est coupé",
+      "hint": "Rester au chaud, chauffage sans électricité, maison froide, plus de chauffage, neige, verglas, nuit glaciale, bébé ou personne âgée",
+      "read": [
+        {
+          "doc": "f6becaef71ffd5",
+          "label": "Traverser le froid sans danger (en anglais)",
+          "note": "Préparer la maison, éviter le monoxyde, jamais de four ou de cuisinière pour chauffer, signes de gelure et d'hypothermie."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 121,
+          "label": "Se réchauffer sans danger (en anglais)",
+          "note": "Fermer les pièces inutiles, jamais d'appareil prévu pour l'extérieur dedans, aérer avec un poêle à pétrole (2019)."
+        },
+        {
+          "doc": "4c096c3377a13d",
+          "page": 2,
+          "label": "Tempête d'hiver : préparer, tenir, reconnaître (en anglais)",
+          "note": "Préparer la maison, monoxyde de carbone, voisins à visiter, signes de gelure et d'hypothermie."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 461,
+          "label": "Secourir une personne qui a trop froid (en anglais)",
+          "note": "Réchauffer doucement et éviter les brûlures (2025). Suite dans le guide des premiers secours."
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "label": "Canicule, plus de ventilateur ni de climatisation",
+      "hint": "Forte chaleur, vague de chaleur, garder la maison au frais, personne âgée ou bébé à la maison",
+      "read": [
+        {
+          "doc": "1c0d7a149286b5",
+          "page": 2,
+          "label": "Se protéger d'une forte chaleur (en anglais)",
+          "note": "Garder la maison fraîche, trouver un lieu frais, limites du ventilateur, signes de crampes, d'épuisement et de coup de chaleur."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 26,
+          "label": "Que faire pendant une canicule (en anglais)",
+          "note": "Volets et rideaux, lieux publics frais, ventilateurs, vêtements, voisins à visiter, boire (2019)."
+        },
+        {
+          "doc": "475720b524a372",
+          "page": 1,
+          "label": "Conseils contre la chaleur (en anglais)",
+          "note": "Ralentir, vêtements légers, boire. Les niveaux d'alerte cités sont américains ; ici, suivez la vigilance Météo-France."
+        },
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Rester au frais sans électricité (en anglais)",
+          "note": "Fiche sur les coupures de courant : lutter contre la chaleur, trouver un lieu frais."
+        }
+      ]
+    },
+    {
+      "id": "heat-city",
+      "label": "Appartement brûlant sous les toits",
+      "hint": "Chaleur en ville, dernier étage, nuits étouffantes, personne seule",
+      "read": [
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 25,
+          "label": "Pourquoi les étages élevés sont plus dangereux (en anglais)",
+          "note": "Étage haut et personne alitée : risque de mort plus grand ; la ville garde la chaleur la nuit (2019)."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 26,
+          "label": "Trouver du frais et visiter ses voisins (en anglais)",
+          "note": "Lieux climatisés, ventilateur insuffisant quand il fait très chaud, voisins isolés (2019)."
+        },
+        {
+          "doc": "8a228a96ebfa42",
+          "label": "Qui risque le plus (en anglais)",
+          "note": "Bébés, personnes âgées seules, malades chroniques, femmes enceintes : passer les voir."
+        }
+      ]
+    },
+    {
+      "id": "damaged",
+      "label": "Maison abîmée : peut-on y rester ?",
+      "hint": "Toit arraché, fissures, odeur de gaz, câble tombé, après une tempête, un incendie ou une inondation",
+      "read": [
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 31,
+          "label": "Avant de rentrer dans une maison abîmée (en anglais)",
+          "note": "Signes de danger, odeur de gaz, appareils mouillés, fils électriques, contrôle par un professionnel."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 18,
+          "label": "Vérifier, protéger, inspecter (en anglais)",
+          "note": "Vêtements de protection, petits feux, produits renversés, quand faire sortir tout le monde (2019)."
+        },
+        {
+          "doc": "af57f977ae75ec",
+          "page": 2,
+          "label": "Revenir après un feu de forêt (en anglais)",
+          "note": "Attendre l'accord des autorités, chercher dégâts et gaz, lampe plutôt que bougie."
+        },
+        {
+          "doc": "5e162f84b8d790",
+          "label": "Aller dans un hébergement d'urgence (en anglais)",
+          "note": "Ce qu'on y trouve, ce qu'il faut apporter, animaux. En France, la mairie ouvre un gymnase ou une salle ; sans-abri : 115."
+        }
+      ]
+    },
+    {
+      "id": "inplace",
+      "label": "On me dit de rester enfermé",
+      "hint": "Mise à l'abri, confinement, air dangereux, nuage chimique, boucher les fenêtres",
+      "read": [
+        {
+          "doc": "5e162f84b8d790",
+          "label": "Comment se mettre à l'abri (en anglais)",
+          "note": "Faire entrer tout le monde, fermer fenêtres et aérations, couper la ventilation, pièce intérieure, plastique et adhésif."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 33,
+          "label": "Les différentes façons de s'abriter (en anglais)",
+          "note": "S'enfermer, rester chez soi jusqu'à deux semaines, hébergement collectif (2019)."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 9,
+          "label": "Juger la situation, puis rester ou partir (en anglais)",
+          "note": "Prendre quelques secondes pour évaluer le danger (2020)."
+        },
+        {
+          "doc": "5cf2ec3dc27738",
+          "label": "S'abriter dans un immeuble (en anglais)",
+          "note": "Demander au gardien ou au syndic les alarmes et consignes ; rester, s'enfermer ou partir."
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "label": "Fumée ou air pollué dehors",
+      "hint": "Pollution, poussière, cendres, asthme, qualité de l'air, masque",
+      "read": [
+        {
+          "doc": "a90ff7e6f3cf01",
+          "label": "Se protéger de la fumée (en anglais)",
+          "note": "Masque filtrant (N95, proche du FFP2), pièce fermée à air propre, quand partir."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 32,
+          "label": "Trouver de l'air propre (en anglais)",
+          "note": "Rester ou partir, couvrir bouche et nez, boucher une pièce intérieure jusqu'à ce que l'air soit propre (2019)."
+        },
+        {
+          "doc": "8e7f6a8861354c",
+          "label": "Pourquoi fumée et poussières sont dangereuses (en anglais)",
+          "note": "Problèmes de respiration et de cœur causés par les particules et l'ozone."
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "label": "Construire un abri dehors",
+      "hint": "Dormir dehors, bâche, tente, poncho, bivouac, forêt",
+      "read": [
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 137,
+          "label": "Choisir un bon endroit (en anglais)",
+          "note": "À l'abri du vent et de la pluie, pas sous un arbre mort, loin des crues. En Normandie : jamais au pied d'une falaise."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 138,
+          "label": "Un abri rapide avec ce qu'on a (en anglais)",
+          "note": "Mur, véhicule, bâche, plastique, couverture de survie, abri naturel."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 139,
+          "label": "Monter une bâche en pente (en anglais)",
+          "note": "Étapes avec bâche ou poncho, corde et piquets, dos au vent ; tentes à la suite."
+        },
+        {
+          "doc": "video-4M-f61tbWH4",
+          "label": "Vidéo : quatre façons de tendre une bâche (en anglais)",
+          "note": "Démonstration d'un magasin de camping (environ 5 minutes, sous-titres)."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Monoxyde de carbone : maux de tête, nausées, vertiges, plusieurs personnes malades en même temps. Ouvrez, arrêtez les appareils, sortez tout le monde, puis appelez le 15, le 18 ou le 112 du dehors. Il ne se voit pas et ne sent rien. (Source : Santé publique France.)"
+    },
+    {
+      "text": "Jamais de brasero, de barbecue, de réchaud de camping ni de groupe électrogène à l'intérieur, même dans un garage ouvert. Chauffage d'appoint à combustible : 2 heures de suite au plus, et aérez chaque jour au moins 10 minutes. (Source : Santé publique France.)"
+    },
+    {
+      "text": "Grand froid : regroupez-vous dans une seule pièce, fermez les autres, isolez les fenêtres, superposez les vêtements, bougies loin des tissus. Ne bouchez jamais les aérations tant qu'un appareil brûle du bois, du gaz ou du pétrole."
+    },
+    {
+      "text": "Ordre de s'enfermer (nuage toxique ou radioactif) : là, au contraire, bouchez les aérations, et éteignez tout appareil à flamme avant."
+    },
+    {
+      "text": "Besoin d'un toit ce soir : appelez la mairie, ou le 115 (gratuit, jour et nuit)."
+    },
+    {
+      "doc": "f6becaef71ffd5",
+      "text": "Groupe électrogène et moteurs : seulement dehors, à 6 m au moins des fenêtres, des portes et du garage. Le monoxyde de carbone tue sans odeur."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "text": "N'utilisez jamais la cuisinière à gaz, le four ou un barbecue pour chauffer la maison, et ne laissez jamais tourner une voiture dans un garage, même ouvert."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 60,
+      "text": "Si le détecteur de monoxyde sonne ou si ça sent le gaz : sortez tout de suite, appelez du dehors et attendez les secours."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 121,
+      "text": "Pas d'appareil prévu pour l'extérieur dedans. Poêle à pétrole : aérez, remplissez-le dehors, à 1 m au moins de tout ce qui brûle."
+    },
+    {
+      "doc": "1c0d7a149286b5",
+      "page": 2,
+      "text": "Au-delà de 35 °C, ne comptez pas sur un ventilateur seul : il peut aggraver le risque. Mouillez la peau."
+    },
+    {
+      "doc": "1c0d7a149286b5",
+      "page": 2,
+      "text": "Coup de chaleur (très forte température, peau rouge et chaude, confusion, perte de connaissance) : appelez le 15 ou le 112 tout de suite."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 27,
+      "text": "Une personne qui doit limiter ses boissons (maladie des reins ou du cœur) demande un avis médical avant de boire plus."
+    },
+    {
+      "doc": "f6becaef71ffd5",
+      "text": "Une température du corps sous 35 °C est une urgence : 15 ou 112."
+    },
+    {
+      "doc": "a90ff7e6f3cf01",
+      "text": "Si les autorités disent d'évacuer, partez. Bloqué par un feu : 18 ou 112 en disant où vous êtes ; l'aide peut tarder."
+    },
+    {
+      "doc": "a90ff7e6f3cf01",
+      "text": "Asthme ou maladie des poumons : restez à l'intérieur quand l'air est mauvais et gardez votre traitement à portée de main."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 31,
+      "text": "N'entrez pas dans un bâtiment fissuré, qui sent le gaz, entouré d'eau ou brûlé avant le contrôle d'un professionnel."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 18,
+      "text": "Grosses fissures dans la cheminée ou les fondations, ou maison qui a bougé : faites sortir tout le monde."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 32,
+      "text": "Si on vous dit d'évacuer, partez. Les personnes âgées ou handicapées ont besoin de partir plus tôt."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 25,
+      "text": "Habiter un étage élevé ou être alité augmente le risque de mourir pendant une canicule."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "e629b2983d95e4",
+      "page": 6,
+      "label": "Détecteurs de fumée et de monoxyde, courant pour appareils médicaux (en anglais)",
+      "note": "Un détecteur par étage et près des chambres, solution de secours, savoir couper les arrivées (2020)."
+    },
+    {
+      "doc": "1c0d7a149286b5",
+      "page": 2,
+      "label": "Préparer la maison à la chaleur (en anglais)",
+      "note": "Rideaux, joints, isolation, aération, et repérer à l'avance les lieux frais."
+    },
+    {
+      "doc": "a90ff7e6f3cf01",
+      "label": "Préparer une pièce à air propre (en anglais)",
+      "note": "Pièce que l'on peut fermer, purificateur, masques, trajets de départ, sac prêt."
+    },
+    {
+      "doc": "db4d9783fca34b",
+      "page": 2,
+      "label": "De quoi s'enfermer : masque, bâche, ruban adhésif (en anglais)",
+      "note": "Liste américaine, avec radio, lampe et trousse de secours ; la première page ajoute couvertures et vêtements."
+    },
+    {
+      "doc": "4c096c3377a13d",
+      "page": 2,
+      "label": "Se préparer au froid (en anglais)",
+      "note": "Isolation, joints, tuyaux protégés du gel, détecteurs vérifiés, réserves pour plusieurs jours sans courant."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 23,
+      "label": "Chaussures et lampe près de chaque lit (en anglais)",
+      "note": "Liste de préparation d'un guide sur les séismes (2020), utile pour toute alerte de nuit."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "cecc1671ae4d02",
+      "label": "Êtes-vous prêt ? (guide américain, 2020) (en anglais)",
+      "note": "Dangers, abri, départ, réserves et retour à la normale."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "label": "Dangers en détail, pour équipes de voisins (2019) (en anglais)",
+      "note": "Séisme, chaleur, feu, inondation, tempête d'hiver : avant, pendant, après."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "label": "La sécurité chez soi en cas de séisme (2020) (en anglais)",
+      "note": "Fixer, repérer les points faibles, réparer. Risque faible en Normandie."
+    },
+    {
+      "doc": "5b0efa0b70cb98",
+      "label": "Manuel de survie de l'armée américaine (2018) (en anglais)",
+      "note": "Le chapitre 6 traite vêtements, choix du lieu, abris de bâche ou naturels, isolation."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Carbon_monoxide_poisoning",
+      "title": "Carbon monoxide poisoning",
+      "label": "Encyclopédie : intoxication au monoxyde de carbone (MDWiki) (en anglais)",
+      "note": "Sources, signes et prévention."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Heat_stroke",
+      "title": "Heat stroke",
+      "label": "Encyclopédie : coup de chaleur (MDWiki) (en anglais)",
+      "note": "Ce que c'est, qui risque, comment l'éviter."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Hypothermia",
+      "title": "Hypothermia",
+      "label": "Encyclopédie : hypothermie (MDWiki) (en anglais)",
+      "note": "Causes, étapes et prévention du froid dangereux."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Air_quality_index",
+      "title": "Air quality index",
+      "label": "Encyclopédie : indice de qualité de l'air (MDWiki) (en anglais)",
+      "note": "Sens des chiffres et des couleurs selon les pays, et conseils pour les plus fragiles."
+    }
+  ],
+  "related": [
+    "hurt",
+    "health",
+    "water",
+    "power",
+    "food"
+  ]
+}

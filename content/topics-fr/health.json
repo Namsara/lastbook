@@ -1,0 +1,625 @@
+{
+  "id": "health",
+  "mode": "learn",
+  "title": "Se soigner dans la durée quand le médecin est loin",
+  "short": "Fièvre, médicaments, maladies chroniques, dents, grossesse, moral, handicap",
+  "intro": "Pour veiller sur la santé de la maison pendant des semaines quand médecins et pharmacies sont difficiles à joindre. Urgence : le 15 ou le 112. Médecin le soir, la nuit ou le week-end : le 116 117 ou le 15. Pharmacie de garde : le 32 37. Les livres cités sont en anglais ; savoir quand demander de l'aide fait partie de chaque étape.",
+  "keywords": [
+    "santé",
+    "médecin",
+    "docteur",
+    "malade",
+    "maladie",
+    "douleur",
+    "mal",
+    "fièvre",
+    "température",
+    "thermomètre",
+    "grippe",
+    "toux",
+    "rhume",
+    "pouls",
+    "médicament",
+    "médicaments",
+    "pharmacie",
+    "ordonnance",
+    "paracétamol",
+    "Doliprane",
+    "Dafalgan",
+    "acétaminophène",
+    "ibuprofène",
+    "aspirine",
+    "antibiotique",
+    "antibiotiques",
+    "dose",
+    "posologie",
+    "notice",
+    "trousse à pharmacie",
+    "diabète",
+    "diabétique",
+    "insuline",
+    "glycémie",
+    "tension",
+    "hypertension",
+    "coeur",
+    "asthme",
+    "dent",
+    "dents",
+    "mal de dents",
+    "dentiste",
+    "dentifrice",
+    "abcès",
+    "rage de dents",
+    "grossesse",
+    "enceinte",
+    "accouchement",
+    "accoucher",
+    "naissance",
+    "sage-femme",
+    "contractions",
+    "bébé",
+    "nourrisson",
+    "enfant",
+    "santé mentale",
+    "moral",
+    "stress",
+    "angoisse",
+    "dépression",
+    "suicide",
+    "traumatisme",
+    "deuil",
+    "handicap",
+    "personne âgée",
+    "aidant",
+    "escarres",
+    "démence",
+    "Alzheimer",
+    "116 117",
+    "3114",
+    "15",
+    "health",
+    "medicine",
+    "fever",
+    "antibiotics",
+    "pregnancy",
+    "Where There Is No Doctor",
+    "Hesperian"
+  ],
+  "choices": [
+    {
+      "id": "start",
+      "label": "Un malade à la maison : par où commencer ?",
+      "hint": "Fièvre d'un bébé, d'un enfant ou d'un adulte, forte grippe, douleur, ne mange plus, s'affaiblit. Bébé de moins de 3 mois avec 38 °C ou plus : appelez le 15",
+      "read": [
+        {
+          "doc": "clinical-e11235e28035e4ac",
+          "page": 1,
+          "label": "Les questions à poser à un malade (en anglais)",
+          "note": "Demander ce qui gêne, comment cela a commencé, et noter les réponses pour le soignant. Livre « Là où il n'y a pas de docteur » (2025)."
+        },
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 4,
+          "label": "Les signes d'une maladie dangereuse (en anglais)",
+          "note": "Liste numérotée des signes trop graves pour être soignés à la maison, avec les pages qui disent quoi faire en attendant."
+        },
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 5,
+          "label": "Quand et comment aller chercher un soignant (en anglais)",
+          "note": "Demander de l'aide au premier signe grave, faire venir le soignant, envoyer un rapport écrit sur le malade."
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "label": "Faut-il donner un médicament ou un antibiotique ?",
+      "hint": "Paracétamol, Doliprane, ibuprofène, reste de comprimés, marque inconnue, antibiotiques, médicament périmé",
+      "read": [
+        {
+          "doc": "clinical-ec4fa543bb6ce0c8",
+          "page": 1,
+          "label": "Un médicament peut tuer : les règles d'usage (en anglais)",
+          "note": "N'en donner que si c'est nécessaire, connaître les précautions, donner la bonne dose, demander à un soignant en cas de doute."
+        },
+        {
+          "doc": "clinical-ec4fa543bb6ce0c8",
+          "page": 2,
+          "label": "Les erreurs les plus dangereuses (en anglais)",
+          "note": "Médicaments souvent mal utilisés au point de tuer, dont les piqûres et les antibiotiques donnés pour rien."
+        },
+        {
+          "doc": "clinical-96bc1472fc13d771",
+          "page": 1,
+          "label": "Ce que sont les antibiotiques et comment les distinguer (en anglais)",
+          "note": "Les grandes familles, leurs noms (les marques citées sont étrangères) et les dangers de chacune."
+        }
+      ]
+    },
+    {
+      "id": "chronic",
+      "label": "Diabète, tension ou maladie du cœur",
+      "hint": "Plus de médicaments, ordonnance presque finie, plus d'insuline, insuline sans frigo, traitement interrompu, diabétique",
+      "read": [
+        {
+          "doc": "med-a840a35b017c5748",
+          "page": 3,
+          "label": "Diabète : signes de danger et dégâts à long terme (en anglais)",
+          "note": "Reconnaître un sucre dangereusement haut, et ce que provoque un diabète mal suivi."
+        },
+        {
+          "doc": "med-f0d080c42e81de5f",
+          "page": 7,
+          "label": "Quand la tension est trop haute ou devient une urgence (en anglais)",
+          "note": "Lire les chiffres, reconnaître les signes d'alerte, et pourquoi il faut la faire baisser peu à peu avec un soignant."
+        },
+        {
+          "doc": "med-f0d080c42e81de5f",
+          "page": 13,
+          "label": "Tension : prendre ses médicaments tous les jours (en anglais)",
+          "note": "Pourquoi ils n'agissent que pris chaque jour, effets gênants courants, et demander un avis avant d'arrêter."
+        },
+        {
+          "doc": "e629b2983d95e4",
+          "page": 6,
+          "label": "Appareils et médicaments qui ont besoin d'électricité (en anglais)",
+          "note": "Croix-Rouge américaine (2020) : prévoir du courant pour un appareil ou le froid. Les registres cités sont américains ; en France, prévenez votre mairie."
+        }
+      ]
+    },
+    {
+      "id": "teeth",
+      "label": "Mal de dents, joue gonflée ou dent cassée",
+      "hint": "Rage de dents, carie, abcès, dent arrachée par un choc, gencives qui saignent, dentiste de garde",
+      "read": [
+        {
+          "doc": "clinical-8743f84f6741a54e",
+          "page": 9,
+          "label": "Abcès : signes et soins (en anglais)",
+          "note": "Reconnaître un abcès et comment un soignant le traite ; l'ouvrir demande du matériel stérile et du savoir-faire."
+        },
+        {
+          "doc": "clinical-8743f84f6741a54e",
+          "page": 13,
+          "label": "Une dent est sortie de la bouche (en anglais)",
+          "note": "Que faire quand un choc a fait tomber une dent entière."
+        },
+        {
+          "doc": "clinical-8743f84f6741a54e",
+          "page": 24,
+          "label": "Les problèmes trop graves pour s'en occuper soi-même (en anglais)",
+          "note": "Problèmes sérieux de la bouche et de la mâchoire à confier à un dentiste, à commencer par la mâchoire cassée."
+        }
+      ]
+    },
+    {
+      "id": "pregnant",
+      "label": "Grossesse ou accouchement",
+      "hint": "Enceinte sans suivi, femme qui accouche, perte des eaux, contractions, bébé qui arrive, saignement après la naissance : appelez le 15",
+      "read": [
+        {
+          "doc": "med-c8a380e07e30f3e3",
+          "page": 19,
+          "label": "Signes de danger pendant l'accouchement (en anglais)",
+          "note": "Liste des signes qui exigent une aide médicale, et matériel à préparer pour une naissance plus sûre."
+        },
+        {
+          "doc": "clinical-8dc56ea4c7868623",
+          "page": 2,
+          "label": "Ce qui ne peut pas être soigné à la maison (en anglais)",
+          "note": "Hémorragie grave, éclampsie, cordon sorti en premier : il faut un hôpital. Ne pas apprendre ces gestes seulement en lisant (2026)."
+        },
+        {
+          "doc": "clinical-8dc56ea4c7868623",
+          "page": 7,
+          "label": "Emmener vite la femme à l'hôpital (en anglais)",
+          "note": "Pourquoi décider vite, et préparer le transport à l'avance avec la famille et les voisins."
+        }
+      ],
+      "urgent": [
+        "accouche",
+        "accouchement",
+        "perdu les eaux",
+        "perd les eaux",
+        "perte des eaux",
+        "contractions",
+        "bébé arrive",
+        "bébé qui arrive",
+        "bébé va naître"
+      ]
+    },
+    {
+      "id": "mind",
+      "label": "Stress, peur, deuil ou personne en détresse",
+      "hint": "Ne dort plus, panique, angoisse, désespoir, idées noires, parle de suicide : appelez le 3114, gratuit jour et nuit",
+      "read": [
+        {
+          "doc": "med-0faf49d8c0bd8eb2",
+          "page": 8,
+          "label": "Soutenir quelqu'un moralement (en anglais)",
+          "note": "Poser des questions, écouter plus que parler, montrer que l'on comprend (2025)."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 486,
+          "label": "Aider après un événement traumatisant (en anglais)",
+          "note": "Écouter, être attentif, garder le contact, orienter vers d'autres aides. Courte introduction, pas une formation."
+        },
+        {
+          "doc": "med-323535ddfa576a04",
+          "page": 7,
+          "label": "Si quelqu'un pense peut-être au suicide (en anglais)",
+          "note": "Le prendre au sérieux, demander clairement, rester calme, ne pas rester seul à aider. En France : 3114, ou 15 si danger immédiat."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 144,
+          "label": "Les réactions normales après une catastrophe (en anglais)",
+          "note": "Réactions courantes chez les victimes et ceux qui aident, y compris l'épuisement (2019)."
+        }
+      ],
+      "urgent": [
+        "suicide",
+        "suicider",
+        "se tuer",
+        "idées noires",
+        "envie de mourir"
+      ]
+    },
+    {
+      "id": "care",
+      "label": "S'occuper d'une personne âgée ou handicapée",
+      "hint": "Alitée, fauteuil roulant, démence, Alzheimer, escarres, aidant épuisé",
+      "read": [
+        {
+          "doc": "med-f65faa1b8cb4c8f9",
+          "page": 1,
+          "label": "Éviter les escarres (en anglais)",
+          "note": "Ce que sont ces plaies causées par l'appui et qui risque d'en avoir ; prévention et soins aux pages suivantes."
+        },
+        {
+          "doc": "clinical-5312980049ba6680",
+          "page": 1,
+          "label": "Problèmes de santé des personnes âgées (en anglais)",
+          "note": "Résumé des problèmes courants avec renvois : vue, faiblesse, alimentation, pieds gonflés (2025)."
+        },
+        {
+          "doc": "med-d60d65e8fbbab512",
+          "page": 1,
+          "label": "Soutenir les aidants (en anglais)",
+          "note": "Chapitre pour la famille et les proches qui aident, y compris leur fatigue (2007)."
+        },
+        {
+          "doc": "e629b2983d95e4",
+          "page": 5,
+          "label": "Organiser un réseau d'aide autour d'une personne âgée (en anglais)",
+          "note": "Trouver des aides, prévoir deux semaines à la maison ou un départ, et quoi faire si l'aidant ne peut pas venir (2020)."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "En France : urgence vitale, 15 ou 112. Médecin de garde : 116 117 ou 15 selon le département. Pharmacie de garde : 32 37 (appel payant). Idées suicidaires : 3114, gratuit, jour et nuit. Enfant en danger : 119."
+    },
+    {
+      "text": "Fièvre d'un bébé de moins de 3 mois (38 °C ou plus), ou enfant très endormi, qui respire mal, refuse de boire ou a des taches violettes sur la peau : appelez le 15 sans attendre."
+    },
+    {
+      "text": "Noms des médicaments : « acetaminophen » dans un livre américain veut dire paracétamol (Doliprane, Dafalgan, Efferalgan) ; « ibuprofen » veut dire ibuprofène (Advil, Nurofen). Suivez la notice française, jamais une dose lue dans un livre étranger. Ne prenez pas deux boîtes qui contiennent la même substance."
+    },
+    {
+      "text": "Femme enceinte : ni ibuprofène ni aspirine sans avis médical. Enfant : pas d'aspirine sans avis médical. Enfant qui a la varicelle : pas d'ibuprofène."
+    },
+    {
+      "text": "Dentistes de garde (dimanches et jours fériés ; à vérifier) : Calvados 02 31 85 18 13, Eure 02 32 31 60 41, Manche 02 33 72 40 32, Orne 02 33 31 97 09, Seine-Maritime 02 35 15 81 27. (Source : sante.fr, 2026.)"
+    },
+    {
+      "doc": "clinical-e2b88f3bfc5cbf33",
+      "page": 8,
+      "text": "Bien se soigner, c'est aussi connaître ses limites : le livre indique quand voir un soignant ou un médecin."
+    },
+    {
+      "doc": "clinical-fe3d008bfe1dd1a2",
+      "page": 4,
+      "text": "Grosse perte de sang, crachats de sang, personne impossible à réveiller, pas d'urine depuis 12 heures, forte fièvre qui ne baisse pas : c'est trop grave pour être soigné à la maison. Cherchez un médecin au plus vite."
+    },
+    {
+      "doc": "clinical-ec4fa543bb6ce0c8",
+      "page": 1,
+      "text": "Pas de médicament dangereux pour une maladie légère. N'en prenez que si c'est nécessaire, à la bonne dose ; arrêtez s'il cause un problème et demandez un avis en cas de doute."
+    },
+    {
+      "doc": "clinical-660fbc63f3545bd0",
+      "page": 2,
+      "text": "Un médicament périmé peut être dangereux, surtout certains antibiotiques (tétracyclines). Gardez tous les médicaments hors de portée des enfants."
+    },
+    {
+      "doc": "med-903c9aef19e87be8",
+      "page": 6,
+      "text": "Le guide des médicaments essentiels de MSF est fait pour les médecins, pharmaciens et infirmiers, pas pour se soigner seul."
+    },
+    {
+      "doc": "med-fe020d4fcf31e31a",
+      "page": 5,
+      "text": "Les guides cliniques de MSF sont faits pour des professionnels de santé, en dispensaire ou à l'hôpital."
+    },
+    {
+      "doc": "med-f0d080c42e81de5f",
+      "page": 7,
+      "text": "Tension très haute avec mal de tête, vue trouble, douleur dans la poitrine, essoufflement ou convulsions : appelez le 15. La faire baisser trop vite est dangereux."
+    },
+    {
+      "doc": "med-f0d080c42e81de5f",
+      "page": 13,
+      "text": "N'arrêtez pas seul un traitement contre la tension à cause d'effets gênants : demandez un autre médicament. En cas de plaques ou de gonflement, arrêtez et appelez un soignant tout de suite."
+    },
+    {
+      "doc": "med-a840a35b017c5748",
+      "page": 3,
+      "text": "Très grande soif, faiblesse extrême, confusion, amaigrissement : le sucre est peut-être trop haut et peut tuer. Il faut un test et des soins rapides : 15."
+    },
+    {
+      "doc": "clinical-8743f84f6741a54e",
+      "page": 1,
+      "text": "Même un soignant formé aux dents ne fait que ce qu'il sait faire. Un problème grave doit aller chez un dentiste ou à l'hôpital."
+    },
+    {
+      "doc": "clinical-8dc56ea4c7868623",
+      "page": 2,
+      "text": "Hémorragie grave, éclampsie (convulsions) ou cordon sorti en premier ne se soignent pas à la maison : 15. Un geste de sage-femme s'apprend avec une sage-femme, pas en lisant."
+    },
+    {
+      "doc": "med-c8a380e07e30f3e3",
+      "page": 19,
+      "text": "Accouchement très long, tension de 160/110 ou plus, fièvre avec pouls rapide, bébé en travers, cordon en premier : il faut une aide médicale."
+    },
+    {
+      "doc": "med-323535ddfa576a04",
+      "page": 7,
+      "text": "Si quelqu'un parle de mourir, prenez-le au sérieux et demandez-lui clairement. Vous n'avez pas à l'aider seul : 3114."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 129,
+      "text": "Les premiers secours psychologiques sont donnés par des personnes formées ; il n'est pas nécessaire d'être psychologue."
+    },
+    {
+      "doc": "med-323535ddfa576a04",
+      "page": 1,
+      "text": "Un comportement soudain très étrange ou agressif peut venir d'une urgence physique. Protégez-vous d'abord, puis appelez le 15."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "clinical-660fbc63f3545bd0",
+      "page": 1,
+      "label": "Préparer la pharmacie de la maison (en anglais)",
+      "note": "Pourquoi en avoir une, quelles quantités, et comment l'entretenir (page suivante) ; livre de 2025."
+    },
+    {
+      "doc": "clinical-fe3d008bfe1dd1a2",
+      "page": 6,
+      "label": "Imprimer la fiche « état du malade » (en anglais)",
+      "note": "Fiche vierge pour noter les signes et l'envoyer au soignant avec un messager."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "label": "Médicaments et appareils pendant une coupure de courant (en anglais)",
+      "note": "Fiche américaine (2023) : prévoir avec son médecin les appareils électriques et les médicaments au froid, et quand remplacer ceux restés au chaud."
+    },
+    {
+      "doc": "e629b2983d95e4",
+      "page": 5,
+      "label": "Préparer une personne âgée et ses aidants (en anglais)",
+      "note": "Croix-Rouge américaine (2020) : réseau d'aide, rester ou partir, besoins en électricité, papiers importants."
+    },
+    {
+      "doc": "clinical-e43618811c630265",
+      "page": 9,
+      "label": "Bien se laver les dents sans dentifrice (en anglais)",
+      "note": "Une méthode simple à la maison ; le dentifrice n'est pas indispensable (2024)."
+    },
+    {
+      "doc": "med-a840a35b017c5748",
+      "page": 2,
+      "label": "Bien vivre avec un diabète (en anglais)",
+      "note": "Alimentation, mouvement, dents, pieds, stress et repos, et premiers signes de la maladie."
+    },
+    {
+      "doc": "med-323535ddfa576a04",
+      "page": 3,
+      "label": "Connaître les lignes d'écoute avant la crise (en anglais)",
+      "note": "Les numéros cités sont américains : en France, notez le 3114 (suicide), le 119 (enfance) et le 15."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "clinical-e2b88f3bfc5cbf33",
+      "label": "Là où il n'y a pas de docteur (2025) : sommaire et introduction (en anglais)",
+      "note": "À lire en premier : le sommaire et la façon de s'en servir. Tous les chapitres de cette édition sont dans la bibliothèque."
+    },
+    {
+      "doc": "clinical-d5fa69d5756dae1f",
+      "label": "Les pages vertes : les médicaments du livre (en anglais)",
+      "note": "Usages et précautions, par type de problème. Noms et doses peuvent différer en France : la notice française passe avant."
+    },
+    {
+      "doc": "med-27894636f99b2041",
+      "label": "Nouvelle édition de « Là où il n'y a pas de docteur » : sommaire (en anglais)",
+      "note": "Sommaire prévu (chapitres de 2015 à 2020). Seuls certains sont présents : premiers secours, cœur, ventre, diabète, grossesse, enfants."
+    },
+    {
+      "doc": "clinical-adf7e76078ea5681",
+      "label": "Là où il n'y a pas de dentiste (2024) (en anglais)",
+      "note": "La première partie parle de prévention ; la seconde, sur les soins, s'adresse surtout aux soignants."
+    },
+    {
+      "doc": "clinical-df8e3c124e75be2c",
+      "label": "Un livre pour les sages-femmes (2026) (en anglais)",
+      "note": "Écrit pour les sages-femmes et accoucheuses ; beaucoup de gestes demandent une formation et une pratique encadrée."
+    },
+    {
+      "doc": "med-38945e48ce6b835c",
+      "label": "Prendre soin de la santé mentale ensemble (2025) (en anglais)",
+      "note": "Guide pratique, pensé pour les États-Unis : stress, angoisse, traumatisme, deuil, crise, groupes de soutien."
+    },
+    {
+      "doc": "med-2883a38b5d8e0b34",
+      "label": "L'enfant handicapé au village (en anglais)",
+      "note": "Gros guide sur les handicaps de l'enfant, la rééducation, les aides à fabriquer ; utile aussi pour des adultes."
+    },
+    {
+      "doc": "med-fe020d4fcf31e31a",
+      "label": "Guides cliniques de MSF (décembre 2024) (en anglais)",
+      "note": "Diagnostic et traitement, pour professionnels de santé. Pas pour se soigner seul."
+    },
+    {
+      "doc": "med-e85fab191a13185e",
+      "label": "Guide de l'OMS sur la santé mentale (édition en arabe) (en anglais)",
+      "note": "Pour soignants non spécialistes. Attention : cet exemplaire est en arabe, l'édition anglaise n'est pas dans la bibliothèque."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Hypertension",
+      "title": "Hypertension",
+      "label": "Encyclopédie : la tension trop haute (MDWiki) (en anglais)",
+      "note": "Causes, risques et traitements de l'hypertension. Pour comprendre."
+    }
+  ],
+  "route": [
+    {
+      "title": "Apprendre à se servir du livre principal",
+      "goal": "Savoir ce qu'il contient, y trouver vite une réponse, et repérer quand il dit de demander de l'aide.",
+      "read": [
+        {
+          "doc": "clinical-e2b88f3bfc5cbf33",
+          "page": 8,
+          "label": "Introduction : se soigner et connaître ses limites (en anglais)",
+          "note": "Pourquoi et pour qui le livre est écrit, et sa promesse de dire quand demander de l'aide."
+        },
+        {
+          "doc": "clinical-e2b88f3bfc5cbf33",
+          "page": 1,
+          "label": "Sommaire (en anglais)",
+          "note": "Liste des sujets, chapitre par chapitre, sur plusieurs pages."
+        }
+      ]
+    },
+    {
+      "title": "Examiner un malade et reconnaître le danger",
+      "goal": "Poser les bonnes questions, bien regarder, et repérer les signes qui dépassent les soins à la maison.",
+      "read": [
+        {
+          "doc": "clinical-e11235e28035e4ac",
+          "page": 2,
+          "label": "Regarder l'état général avant de toucher (en anglais)",
+          "note": "Ce que disent la peau, le poids, la respiration et l'éveil, avec renvois vers déshydratation et état de choc."
+        },
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 4,
+          "label": "Les signes d'une maladie dangereuse (en anglais)",
+          "note": "La liste à connaître : ces signes demandent un soignant au plus vite."
+        }
+      ]
+    },
+    {
+      "title": "Utiliser les médicaments avec prudence",
+      "goal": "Comprendre les risques, le mauvais usage des antibiotiques et la façon de lire une dose.",
+      "read": [
+        {
+          "doc": "clinical-ec4fa543bb6ce0c8",
+          "page": 1,
+          "label": "Bon et mauvais usage des médicaments (en anglais)",
+          "note": "Cinq règles pour tout médicament, et ce rappel : un médicament peut tuer."
+        },
+        {
+          "doc": "clinical-d5fa69d5756dae1f",
+          "page": 2,
+          "label": "Comment lire les doses des pages vertes (en anglais)",
+          "note": "Fractions de comprimé, dose selon le poids. Toujours comparer avec la notice française."
+        }
+      ]
+    },
+    {
+      "title": "Vivre avec une maladie qui dure",
+      "goal": "Garder diabète et tension sous contrôle quand les soins et les livraisons sont perturbés.",
+      "read": [
+        {
+          "doc": "med-a840a35b017c5748",
+          "page": 2,
+          "label": "Peut-on être en bonne santé avec un diabète ? (en anglais)",
+          "note": "Les bases pour se suivre soi-même et les premiers signes de la maladie."
+        },
+        {
+          "doc": "med-f0d080c42e81de5f",
+          "page": 11,
+          "label": "Vivre avec une tension haute ou un problème de cœur (en anglais)",
+          "note": "Alimentation, mouvement, soutien de la famille ; les pages voisines expliquent comment faire baisser la tension."
+        }
+      ]
+    },
+    {
+      "title": "Dents, grossesse et naissance",
+      "goal": "Éviter les problèmes de dents et connaître les limites des soins à la maison pour une grossesse.",
+      "read": [
+        {
+          "doc": "clinical-b378b0f215a74866",
+          "page": 1,
+          "label": "Soigner ses dents et ses gencives (en anglais)",
+          "note": "Éviter caries et maladies des gencives ; la page suivante montre une brosse à dents faite avec une brindille."
+        },
+        {
+          "doc": "clinical-615238591a0cdeef",
+          "page": 7,
+          "label": "Aux sages-femmes : continuer d'apprendre sans danger (en anglais)",
+          "note": "Apprendre avec des sages-femmes expérimentées et par la pratique, pas seulement dans les livres (2026)."
+        }
+      ]
+    },
+    {
+      "title": "Moral et stress",
+      "goal": "Se soutenir et soutenir les autres, et savoir quand il faut plus d'aide.",
+      "read": [
+        {
+          "doc": "med-0faf49d8c0bd8eb2",
+          "page": 27,
+          "label": "Reconnaître une dépression (en anglais)",
+          "note": "Ce qui la distingue de la tristesse, ses signes, et prendre au sérieux toute parole de suicide (2025)."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 146,
+          "label": "Prendre soin de soi quand on aide les autres (en anglais)",
+          "note": "Moyens simples de réduire son stress, et comment les proches peuvent soutenir ceux qui aident (2019)."
+        }
+      ]
+    },
+    {
+      "title": "Aider une personne handicapée ou âgée",
+      "goal": "Garder en bonne santé une personne aidée chaque jour, et soutenir ses aidants.",
+      "read": [
+        {
+          "doc": "med-f65faa1b8cb4c8f9",
+          "page": 1,
+          "label": "Les escarres (en anglais)",
+          "note": "Pourquoi ces plaies se forment chez une personne qui ne peut pas bouger seule, et qui risque d'en avoir."
+        },
+        {
+          "doc": "med-d60d65e8fbbab512",
+          "page": 1,
+          "label": "Soutenir les aidants (en anglais)",
+          "note": "Chapitre pour la famille et les proches ; livre de 2007, toujours pratique."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "hurt",
+    "shelter",
+    "water",
+    "food",
+    "sanitation"
+  ]
+}

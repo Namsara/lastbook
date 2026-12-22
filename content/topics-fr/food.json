@@ -1,0 +1,357 @@
+{
+  "id": "food",
+  "mode": "now",
+  "title": "Manger : garder les aliments et cuisiner sans courant",
+  "short": "Frigo et congélateur en panne, cuisiner sans courant, réserves, bébé",
+  "intro": "Quand le courant ou le gaz est coupé : combien de temps le frigo et le congélateur protègent, quoi jeter, comment cuisiner sans feu ni intoxication, et comment faire durer les réserves. Les fiches citées sont américaines et en anglais ; les températures sont données ici en degrés Celsius.",
+  "keywords": [
+    "manger",
+    "nourriture",
+    "aliments",
+    "repas",
+    "cuisiner",
+    "cuisine",
+    "cuisson",
+    "réchaud",
+    "camping-gaz",
+    "barbecue",
+    "cheminée",
+    "plaque",
+    "frigo",
+    "réfrigérateur",
+    "congélateur",
+    "congelé",
+    "décongelé",
+    "recongeler",
+    "chaîne du froid",
+    "viande",
+    "poisson",
+    "lait",
+    "oeufs",
+    "jeter",
+    "périmé",
+    "date limite",
+    "intoxication alimentaire",
+    "boîte de conserve",
+    "conserves",
+    "ouvre-boîte",
+    "réserves",
+    "stock",
+    "provisions",
+    "rationner",
+    "faim",
+    "lait en poudre",
+    "biberon",
+    "bébé",
+    "régime",
+    "animaux",
+    "croquettes",
+    "food",
+    "fridge",
+    "freezer",
+    "cooking",
+    "camp stove",
+    "baby formula"
+  ],
+  "choices": [
+    {
+      "id": "outage",
+      "label": "Frigo ou congélateur en panne",
+      "hint": "Coupure de courant : gardez les portes fermées. Conserver la nourriture au frais, réfrigérateur arrêté, combien de temps, glace",
+      "read": [
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 1,
+          "label": "Combien de temps dure le froid (en anglais)",
+          "note": "Portes fermées, heures pour un frigo, un congélateur plein ou à moitié, et juger les aliments au retour du courant (2007)."
+        },
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Pendant et après la coupure (en anglais)",
+          "note": "Durées, règle « dans le doute, on jette », et médicaments au froid (2023)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 7,
+          "label": "Que manger en premier (en anglais)",
+          "note": "D'abord le frigo, puis le congélateur, puis le placard ; afficher la liste du congélateur pour moins l'ouvrir (2004)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 30,
+          "label": "Garder un congélateur froid avec de la glace carbonique (en anglais)",
+          "note": "Autres endroits froids, quantités, gants épais. Attention : cette glace dégage du gaz, aérez."
+        }
+      ]
+    },
+    {
+      "id": "throwout",
+      "label": "Que faut-il jeter ?",
+      "hint": "Viande tiède, aliment décongelé, recongeler, boîte gonflée ou cabossée, odeur bizarre, périmé",
+      "read": [
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 1,
+          "label": "Règles de température et de temps (en anglais)",
+          "note": "Quels aliments jeter après un moment au-dessus de 4 °C ; l'aspect et l'odeur ne suffisent pas (2007)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 29,
+          "label": "À faire et à ne pas faire avec les réserves (en anglais)",
+          "note": "Boîtes abîmées, aliments bizarres ou restés à température de la pièce, recongélation. Guide ancien."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 5,
+          "label": "Ranger, et jeter les boîtes gonflées (en anglais)",
+          "note": "Repérer un aliment abîmé, jeter les boîtes gonflées, enfoncées ou rouillées (2004)."
+        },
+        {
+          "doc": "99dd5e2cc78a16a0",
+          "label": "Un bocal maison dont on doute (en anglais)",
+          "note": "Risque de botulisme : jeter tout bocal suspect, et quand il est sûr."
+        }
+      ]
+    },
+    {
+      "id": "cook",
+      "label": "Cuisiner sans électricité ni gaz",
+      "hint": "Réchaud de camping, barbecue, cheminée, chauffer une boîte de conserve, ouvre-boîte : réchaud et barbecue toujours dehors",
+      "read": [
+        {
+          "doc": "18bf4604bf28c4",
+          "page": 2,
+          "label": "Où mettre réchaud, barbecue et groupe électrogène (en anglais)",
+          "note": "Dehors, loin des ouvertures ; ne jamais chauffer la maison avec le four ou la cuisinière (2023)."
+        },
+        {
+          "doc": "1f738924576334",
+          "page": 7,
+          "label": "Jamais de réchaud ni de barbecue à l'intérieur (en anglais)",
+          "note": "Y compris dans un endroit à moitié fermé, et à quelle distance des portes et fenêtres (2020)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 8,
+          "label": "Comment cuisiner pendant une coupure (en anglais)",
+          "note": "Cheminée dedans, barbecue et réchaud dehors, garder au chaud, manger ou chauffer une conserve (2004)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 30,
+          "label": "Chauffer un aliment dans sa boîte (en anglais)",
+          "note": "Enlever l'étiquette, nettoyer et ouvrir la boîte avant de chauffer. Guide ancien."
+        }
+      ]
+    },
+    {
+      "id": "lowfood",
+      "label": "Il reste peu à manger",
+      "hint": "Faire durer les réserves, rationner, provisions, garder des forces",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 8,
+          "label": "Quand les réserves baissent (en anglais)",
+          "note": "Qui ne doit pas être rationné, éviter le salé si l'eau manque, conseils par jour (2004)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 6,
+          "label": "Combien de temps se gardent les réserves (en anglais)",
+          "note": "Liste : à manger en six mois, en un an, ou presque sans limite."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 5,
+          "label": "Préparer et garder sans tomber malade (en anglais)",
+          "note": "Mains, cuisson, couvrir, réchauffer les restes, et un pot en argile qui garde au frais sans courant (2017)."
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "label": "Nourrir un bébé ou une personne au régime",
+      "hint": "Lait en poudre, biberon, plus de lait, personne âgée, malade, intolérance, animaux",
+      "read": [
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 1,
+          "label": "Le biberon quand l'eau est douteuse (en anglais)",
+          "note": "Lait prêt à l'emploi, sinon eau en bouteille pour la poudre (2007)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 5,
+          "label": "Régimes, bébés, personnes âgées et animaux (en anglais)",
+          "note": "Prévoir allergies, malades, ouvre-boîte et nourriture pour animaux (2004)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 29,
+          "label": "Lait de bébé et hygiène en urgence (en anglais)",
+          "note": "Préférer le lait liquide prêt à l'emploi à la poudre avec une eau traitée. Guide ancien."
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "label": "Aliments touchés par une inondation",
+      "hint": "Placard, boîtes ou potager mouillés par l'eau de crue",
+      "read": [
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 2,
+          "label": "Quoi jeter, quoi sauver (en anglais)",
+          "note": "Récipients à jeter, nettoyer et désinfecter les boîtes intactes et la vaisselle (2007). Doses de Javel américaines : ne pas recopier."
+        },
+        {
+          "doc": "1f738924576334",
+          "page": 9,
+          "label": "Après l'inondation : nourriture et potager (en anglais)",
+          "note": "Jeter ce qui n'est pas resté froid ou a touché l'eau, y compris les légumes d'un jardin inondé (2020)."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Durées habituelles, portes fermées : frigo environ 4 heures ; congélateur plein environ 48 heures, à moitié plein environ 24 heures. Ouvrez le moins possible. (Source : fiches officielles américaines.)"
+    },
+    {
+      "text": "Réchaud, barbecue et brasero : dehors, jamais dans la maison, le garage, la tente ou sur un balcon fermé. Le monoxyde de carbone tue sans odeur. Maux de tête ou vertiges : sortez, 15, 18 ou 112."
+    },
+    {
+      "text": "Bébé : préparez le biberon avec de l'eau en bouteille qui convient aux nourrissons. Pas d'eau traitée à la Javel ou aux pastilles sans avis d'un médecin ou d'un pharmacien."
+    },
+    {
+      "text": "Boîte ou bocal gonflé, qui fuit ou gicle à l'ouverture : ne goûtez pas, jetez. Vue double, bouche sèche ou difficulté à avaler après un repas : appelez le 15 (botulisme)."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "text": "Jetez un aliment du frigo resté à 4 °C ou plus pendant plus de 4 heures, ou qui a une odeur, une couleur ou un aspect bizarre."
+    },
+    {
+      "doc": "e4bfed4b6afd6d",
+      "page": 1,
+      "text": "Une autre fiche américaine est plus stricte : jeter viande, poisson, lait et plats cuisinés après 2 heures au-dessus de 4 °C. Ni l'odeur ni l'aspect ne suffisent. Dans le doute, jetez."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "text": "Groupe électrogène, réchaud et barbecue : dehors, à 6 m au moins des ouvertures. Ne chauffez jamais la maison avec le four ou la cuisinière."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "text": "Médicaments au froid : après un jour ou plus sans courant, il faut souvent les remplacer. Appelez votre pharmacien ou votre médecin."
+    },
+    {
+      "doc": "e4bfed4b6afd6d",
+      "page": 2,
+      "text": "Ne mangez rien qui a pu toucher l'eau d'une inondation, sauf un récipient étanche que l'on peut nettoyer."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 8,
+      "text": "Un adulte en bonne santé peut manger moins. Pas les enfants ni les femmes enceintes. L'eau ne se rationne pas."
+    },
+    {
+      "doc": "99dd5e2cc78a16a0",
+      "text": "Tout bocal maison qui pourrait contenir la toxine du botulisme doit être jeté."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 4,
+      "label": "Faire ses réserves avec ce qu'on mange déjà (en anglais)",
+      "note": "But de deux semaines, aliments connus, sans froid ni eau ni cuisson (2004)."
+    },
+    {
+      "doc": "e4bfed4b6afd6d",
+      "page": 1,
+      "label": "Avant la coupure : thermomètre, glace, glacière (en anglais)",
+      "note": "Congeler des bouteilles d'eau, regrouper les surgelés, prévoir une glacière (2007)."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 20,
+      "label": "Le kit de base : nourriture et ouvre-boîte (en anglais)",
+      "note": "Guide américain (2020) ; la page 22 parle de rotation des stocks et des boîtes abîmées."
+    },
+    {
+      "doc": "18bf4604bf28c4",
+      "page": 2,
+      "label": "Détecteurs et réserves (en anglais)",
+      "note": "Détecteurs de fumée et de monoxyde à piles, plan pour les médicaments, réserves pour plusieurs jours (2023)."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 27,
+      "label": "Choisir des aliments sans cuisson (en anglais)",
+      "note": "Ni froid ni beaucoup d'eau, éviter le salé, vérifier les dates deux fois par an (2019)."
+    },
+    {
+      "doc": "db4d9783fca34b",
+      "page": 1,
+      "label": "Liste à imprimer (en anglais)",
+      "note": "Liste américaine (2024) : vaisselle, lait de bébé, nourriture pour animaux."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "f7ff53bcaae9cc",
+      "label": "Nourriture et eau en urgence (brochure complète) (en anglais)",
+      "note": "Seize pages de 2004 : réserves, coupures, cuisson, traitement de l'eau."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "label": "Êtes-vous prêt ? (guide américain, 2020) (en anglais)",
+      "note": "Guide général : kits, plans, dangers, retour à la normale."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "label": "Fiches américaines sur chaque danger (2024) (en anglais)",
+      "note": "Dont coupure de courant et inondation : préparer, tenir, après."
+    },
+    {
+      "doc": "e4bfed4b6afd6d",
+      "label": "Eau et nourriture pendant tempêtes, coupures et inondations (en anglais)",
+      "note": "Fiche de deux pages de l'agence américaine des aliments (2007)."
+    },
+    {
+      "doc": "ec27c9c3c6b74c",
+      "page": 81,
+      "label": "Vivre sur des céréales stockées (en anglais)",
+      "note": "Chapitre d'un livre de 1987 : besoins minimums, préparer blé et maïs. Ancien."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Carbon_monoxide_poisoning",
+      "title": "Carbon monoxide poisoning",
+      "label": "Encyclopédie : intoxication au monoxyde de carbone (en anglais)",
+      "note": "Signes, causes comme un feu à l'intérieur, traitement."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Food_safety",
+      "title": "Food safety",
+      "label": "Encyclopédie : sécurité des aliments (en anglais)",
+      "note": "Dangers, bons gestes et stockage."
+    },
+    {
+      "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Foodborne_illness",
+      "title": "Foodborne illness",
+      "label": "Encyclopédie : intoxication alimentaire (en anglais)",
+      "note": "Causes, signes et prévention."
+    }
+  ],
+  "related": [
+    "power",
+    "water",
+    "preserve",
+    "sanitation"
+  ]
+}
