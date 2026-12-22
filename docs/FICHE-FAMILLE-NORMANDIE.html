@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche famille d’urgence — Normandie</title>
+<style>
+/* Fichier autonome : aucun lien web, aucune police externe. Une <section> = une page A4.
+   Lisible en noir et blanc, sans dépendre des couleurs de fond (souvent non imprimées). */
+@page { size: A4; margin: 10mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 8.9pt/1.28 Arial, Helvetica, "Liberation Sans", sans-serif; color: #000; background: #fff; }
+section { width: 190mm; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.6pt solid #000; padding-bottom: 1mm; }
+h1 { font-size: 14.5pt; line-height: 1.1; }
+h2 { font-size: 10.4pt; line-height: 1.15; margin: 2.6mm 0 1mm; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: .6pt solid #555; padding: .65mm 1.4mm; text-align: left; vertical-align: middle; }
+th { font-size: 8.2pt; border-bottom-width: 1.2pt; }
+.num { font-size: 11.5pt; font-weight: bold; white-space: nowrap; }
+.nb { white-space: nowrap; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3mm; }
+.box { border: .6pt solid #555; padding: 1.1mm 1.8mm; margin-top: 1.4mm; }
+.key { border: 1.8pt solid #000; }
+.box h3 { font-size: 9.3pt; }
+li { margin-left: 3.6mm; }
+.verso td { height: 6.7mm; }
+.verso .lines p { margin-top: 2.6mm; }
+.fill { display: inline-block; border-bottom: .6pt solid #000; min-width: 16mm; }
+.bar { text-align: center; padding: 4mm; }
+.bar button { font: inherit; font-size: 12pt; padding: 2mm 6mm; }
+@media screen {
+  body { background: #ddd; }
+  section { background: #fff; width: 210mm; min-height: 297mm; padding: 10mm; margin-bottom: 6mm; }
+}
+@media print {
+  .bar { display: none; }
+  section { width: auto; break-inside: avoid; }
+  section + section { break-before: page; }
+}
+</style>
+</head>
+<body>
+<p class="bar"><button type="button" onclick="print()">Imprimer</button><br>A4, recto-verso (retourner sur le bord long), échelle 100 %, sans en-têtes ni pieds de page</p>
+
+<section class="recto">
+<header><h1>Urgence — Normandie</h1><span>Recto · numéros, radio, réflexes</span></header>
+
+<h2>1. Qui appeler</h2>
+<table>
+<tr><td class="num">112</td><td><b>Toute urgence</b>, partout en Europe</td><td class="num">114</td><td><b>Par SMS</b> si vous ne pouvez pas parler ou entendre</td></tr>
+<tr><td class="num">15</td><td><b>SAMU</b> : malaise, blessure ou intoxication grave</td><td class="num">196</td><td><b>Secours en mer</b> depuis la côte (en mer : VHF canal 16)</td></tr>
+<tr><td class="num">18</td><td><b>Pompiers</b> : feu, accident, gaz, noyade</td><td class="num">116 117</td><td><b>Médecin de garde</b> (soir, week-end, jours fériés), hors urgence vitale</td></tr>
+<tr><td class="num">17</td><td><b>Police, gendarmerie</b> : agression, danger</td><td class="num">3114</td><td><b>Prévention du suicide</b> · <b>115</b> sans-abri · <b>119</b> enfance en danger</td></tr>
+</table>
+<table style="margin-top:1.4mm">
+<tr><td style="width:34mm"><b>Centre antipoison</b></td><td><b class="num">02 41 48 21 21</b> Angers, pour <b>toute la Normandie</b>. En secours seulement : Lille <span class="nb">0800 59 59 59</span>, Paris <span class="nb">01 40 05 48 48</span>. Personne inconsciente ou qui ne respire pas : <b>15</b>.</td></tr>
+<tr><td><b>Urgence gaz</b></td><td><b class="num">0 800 47 33 33</b> Odeur de gaz : ni flamme ni interrupteur, sortez, puis appelez <b>de dehors</b>.</td></tr>
+<tr><td><b>Dépannage Enedis</b></td><td><b class="num">09 72 67 50 XX</b> XX = département : <b>14, 27, 50, 61</b> ou <b>76</b>. Câble à terre : n’approchez pas.</td></tr>
+</table>
+
+<h2>2. Radio à piles (FM, en MHz)</h2>
+<table>
+<tr><th>Dép.</th><th>ici Normandie / ici Cotentin</th><th>France Inter</th><th style="width:25mm">Reçue chez nous</th></tr>
+<tr><td><b>14</b></td><td>Caen <b>102.6</b> · Lisieux <b>100.4</b> · Côte fleurie <b>102.2</b></td><td>Caen <b>99.6</b> · Lisieux <b>89.8</b></td><td></td></tr>
+<tr><td><b>27</b></td><td>Évreux <b>89.5</b> · Bernay <b>103.1</b></td><td>Évreux <b>88.5</b> · Bernay <b>92.6</b> · Vernon <b>96.5</b> (Rouen)</td><td></td></tr>
+<tr><td><b>50</b></td><td>Cherbourg <b>100.7</b> / <b>95.0</b> · La Hague <b>99.8</b> · Saint-Lô <b>98.6</b> · Granville <b>92.2</b></td><td>Cherbourg <b>89.8</b> / <b>94.1</b> · Saint-Lô <b>99.9</b> · Granville <b>93.5</b> (à tester à l’oreille)</td><td></td></tr>
+<tr><td><b>61</b></td><td>Alençon <b>101.8</b> · Flers <b>104.6</b> · Bagnoles <b>90.3</b></td><td>Alençon <b>93.0</b> · Flers <b>99.6</b> (Caen)</td><td></td></tr>
+<tr><td><b>76</b></td><td>Rouen <b>100.1</b> · Le Havre <b>95.1</b> · Dieppe <b>102.2</b> · Fécamp <b>96.3</b></td><td>Rouen <b>96.5</b> · Le Havre <b>88.9</b> · Dieppe <b>91.0</b></td><td></td></tr>
+</table>
+<p style="margin-top:.8mm"><b>Testez chaque fréquence à l’oreille chez vous avant de plastifier</b> et notez celle qui passe le mieux.</p>
+
+<h2>3. Bons réflexes</h2>
+<div class="box key"><h3>Sirène ou FR-Alert : à l’abri tout de suite</h3>
+<p><b>Alerte</b> = son qui monte et descend, 3 fois 1 min 41 s. <b>Fin d’alerte</b> = <b>son continu de 30 secondes</b>.
+Entrez dans un bâtiment en dur, fermez tout, coupez VMC, ventilation et climatisation, écoutez la radio. Laissez les enfants à l’école : elle les met à l’abri. Téléphonez seulement en cas d’urgence.</p></div>
+<div class="cols">
+<div class="box"><h3>Nucléaire (Flamanville, La Hague, Paluel, Penly)</h3>
+<p>À l’abri comme ci-dessus. <b>Iode : jamais sans ordre du préfet.</b> Comprimés de 65 mg, sur ordre : plus de 12 ans et femmes enceintes <b>2</b> · 3 à 12 ans <b>1</b> · 1 mois à 3 ans <b>½</b> · moins de 1 mois <b>¼</b>. L’iode ne protège que la thyroïde. N’évacuez que sur ordre.</p></div>
+<div class="box"><h3>Usine, nuage ou odeur suspecte (vallée de la Seine)</h3>
+<p>À l’abri dans une pièce fermée, linge humide en bas des portes. Ni flamme ni étincelle. Ne restez pas en voiture et n’allez pas voir. Ressortez à la fin d’alerte ou sur consigne de la radio.</p></div>
+<div class="box"><h3>Tempête, inondation, submersion</h3>
+<p>Restez loin des arbres, digues et fronts de mer. L’eau monte : coupez gaz et électricité <b>si l’accès est sec</b>, puis montez à l’étage. <b>Jamais à pied ni en voiture sur une route inondée.</b></p></div>
+<div class="box"><h3>Panne de courant, chauffage de secours</h3>
+<p><b>Monoxyde de carbone :</b> groupe électrogène, barbecue et brasero toujours dehors. Maux de tête, nausées : sortez tous et appelez le <b>15</b>, le <b>18</b> ou le <b>112</b>.</p></div>
+</div>
+<div class="box key"><h3>Eau à boire si le réseau n’est plus sûr</h3>
+<p>Eau trouble : filtrez-la d’abord (linge propre, filtre à café). <b>Faites bouillir 3 minutes à gros bouillons ou utilisez des pastilles selon leur notice. Pas de dose de Javel improvisée</b> (les doses US à 5–6 % sous-dosent la Javel française à 2,6 %).<br>
+<b>Bouillir, pastilles et Javel n’enlèvent ni radioactivité, ni carburant, ni produits chimiques.</b> Dans ce cas : eau en bouteille.</p></div>
+</section>
+
+<section class="verso">
+<header><h1>Notre famille</h1><span>Verso · à remplir au stylo, en toutes lettres</span></header>
+
+<h2>4. Contacts</h2>
+<table>
+<tr><th style="width:43mm">Nom et prénom</th><th style="width:29mm">Lien</th><th style="width:45mm">Téléphones</th><th>Adresse</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td><b>Voisin proche</b></td><td></td><td></td></tr>
+<tr><td></td><td><b>Relais hors région</b></td><td></td><td></td></tr>
+</table>
+
+<h2>5. Où se retrouver</h2>
+<table>
+<tr><th style="width:62mm">Quand</th><th>Lieu précis (adresse et repère)</th></tr>
+<tr><td><b>Tout près</b> : il faut quitter le logement</td><td></td></tr>
+<tr><td><b>Dans la commune</b> : quartier inaccessible</td><td></td></tr>
+<tr><td><b>Hors du département</b> : évacuation</td><td></td></tr>
+</table>
+<div class="lines"><p>Talkies-walkies : canal <span class="fill"></span> secours <span class="fill"></span> · écoute 5 minutes à chaque heure pile, ou : <span class="fill" style="min-width:45mm"></span></p></div>
+
+<h2>6. Coupures et matériel</h2>
+<table>
+<tr><th style="width:62mm">Quoi</th><th>Où, et avec quel outil</th></tr>
+<tr><td><b>Eau</b> : vanne générale</td><td></td></tr>
+<tr><td><b>Gaz</b> : vanne (ne pas rouvrir soi-même)</td><td></td></tr>
+<tr><td><b>Électricité</b> : disjoncteur général</td><td></td></tr>
+<tr><td><b>VMC</b>, ventilation, climatisation</td><td></td></tr>
+<tr><td><b>Sac d’urgence</b>, Lastbook, doubles des clés</td><td></td></tr>
+<tr><td><b>Radio</b>, piles, lampes</td><td></td></tr>
+<tr><td><b>Trousse de secours</b>, iode</td><td>Date de péremption de l’iode :</td></tr>
+</table>
+
+<h2>7. Santé</h2>
+<table>
+<tr><th style="width:43mm">Nom et prénom</th><th style="width:24mm">Né(e) le</th><th style="width:40mm">Allergies, maladies</th><th>Traitements et doses</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</table>
+<div class="lines">
+<p>Médecin : <span class="fill" style="min-width:72mm"></span> Tél. : <span class="fill" style="min-width:45mm"></span></p>
+<p>Pharmacie : <span class="fill" style="min-width:69mm"></span> Tél. : <span class="fill" style="min-width:45mm"></span></p>
+<p>Assurance et n° de contrat : <span class="fill" style="min-width:88mm"></span></p>
+<p>Fiche mise à jour le : <span class="fill" style="min-width:32mm"></span> à relire chaque année, au changement d’heure d’automne.</p>
+</div>
+</section>
+</body>
+</html>

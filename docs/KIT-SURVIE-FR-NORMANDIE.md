@@ -4,7 +4,7 @@ Ce guide complète votre **Lastbook Small + carte Normandie (`FR-NOR`)** sur Mac
 - des **encyclopédies hors-ligne Kiwix** en français (WikiMed FR, iFixit FR, Wikipédia FR Mini optionnel),
 - une sélection **Stack Exchange survie & résilience** (bricolage, plein air, potager, radio, cuisine, électronique, mécanique, autonomie),
 - les **PDF officiels français** (guide *Tous responsables* du SGDSN, référentiel et logigrammes *Premiers secours citoyen* de la DGSCGC, fiche risque nucléaire / iode ASNR, consignes PPI Seine-Maritime, guides médicaux Médecins Sans Frontières en français),
-- la **[fiche famille Normandie imprimable](FICHE-FAMILLE-NORMANDIE.md)**,
+- la **[fiche famille Normandie](FICHE-FAMILLE-NORMANDIE.md)**, avec sa [version à imprimer en 2 pages A4](FICHE-FAMILLE-NORMANDIE.html),
 - un **export léger pour iPhone** (hors iCloud) et une copie de secours sur **clé USB-C EvaKit**.
 
 Tout se télécharge et s’installe en une commande via [`tools/fetch_fr_kit.py`](../tools/fetch_fr_kit.py) (bibliothèque standard Python uniquement, zéro dépendance externe).
@@ -54,8 +54,8 @@ Les URLs et tailles ci-dessous ont été vérifiées en direct en HTTP 200 (octo
 | Identifiant | Document | Profils | Taille mesurée | Source vérifiée |
 | --- | --- | --- | ---: | --- |
 | `pdf-tous-responsables` | Guide de l’État « Tous responsables » | `essentiel`, `complet`, `iphone` | 14,0 Mo | SGDSN (`sgdsn.gouv.fr`) |
-| `pdf-psc-rtn` | Références techniques nationales — Premiers secours citoyen (PSC, juil. 2026) | `essentiel`, `complet`, `iphone` | 1,2 Mo | DGSCGC *(miroir fiable `secourisme.net`, voir note ci-dessous)* |
-| `pdf-psc-logigrammes` | Logigrammes Premiers secours citoyen (PSC) | `essentiel`, `complet`, `iphone` | 1,2 Mo | DGSCGC *(miroir fiable `secourisme.net`)* |
+| `pdf-psc-rtn` | Références techniques nationales — Premiers secours citoyen (PSC, juil. 2026) | `essentiel`, `complet`, `iphone` | 1,2 Mo | DGSCGC *(`secourisme.net`, miroir non officiel (empreinte SHA-256 vérifiée), voir note ci-dessous)* |
+| `pdf-psc-logigrammes` | Logigrammes Premiers secours citoyen (PSC) | `essentiel`, `complet`, `iphone` | 1,2 Mo | DGSCGC *(`secourisme.net`, miroir non officiel (empreinte SHA-256 vérifiée))* |
 | `pdf-asnr-iode` | La prise d’iode stable en cas d’accident nucléaire (sept. 2024) | `essentiel`, `complet`, `iphone` | 506 Ko | ASNR (`recherche-expertise.asnr.fr`) |
 | `pdf-ppi-rouen` | Consignes de sécurité PPI Vallée de la Seine / Rouen 2025 | `essentiel`, `complet`, `iphone` | 166 Ko | Préfecture de la Seine-Maritime (`seine-maritime.gouv.fr`) |
 | `pdf-msf-clinique` | MSF — Guide clinique et thérapeutique (FR) | `essentiel`, `complet`, `iphone` | 6,9 Mo | Médecins Sans Frontières (`medicalguidelines.msf.org`) |
@@ -63,7 +63,7 @@ Les URLs et tailles ci-dessous ont été vérifiées en direct en HTTP 200 (octo
 | `pdf-asnr-medical-nucleaire` | Guide national d’intervention médicale en situation d’urgence nucléaire (2023) | `complet` | 8,2 Mo | ASNR (`reglementation-controle.asnr.fr`) |
 
 > **Note sur les PDF PSC et MSF :**
-> - Le portail officiel `securite-civile.interieur.gouv.fr/documentation/secourisme-et-associations/secourisme-references-techniques-nationales.html` protège ses téléchargements par un filtre Cloudflare qui renvoie HTTP 403 aux scripts en ligne de commande. `fetch_fr_kit.py` utilise donc le miroir fiable `secourisme.net` (qui héberge le PDF officiel DGSCGC issu de l’arrêté du 7 juillet 2026). Vous pouvez aussi ouvrir la page `securite-civile.interieur.gouv.fr` dans votre navigateur sur Mac si vous préférez vérifier la source manuellement.
+> - Le portail officiel `securite-civile.interieur.gouv.fr/documentation/secourisme-et-associations/secourisme-references-techniques-nationales.html` protège ses téléchargements par un filtre Cloudflare qui renvoie HTTP 403 aux scripts en ligne de commande. `fetch_fr_kit.py` utilise donc `secourisme.net`, un miroir non officiel (empreinte SHA-256 vérifiée), pour le document DGSCGC issu de l’arrêté du 7 juillet 2026. L’empreinte garantit que vous recevez le fichier relevé le 22 décembre 2026, pas qu’il a été comparé à l’original du ministère. Si le miroir change ce fichier, l’outil le refuse. Vous pouvez aussi ouvrir la page `securite-civile.interieur.gouv.fr` dans votre navigateur sur Mac si vous préférez vérifier la source manuellement.
 > - Les deux guides MSF français sont téléchargés directement en PDF depuis `medicalguidelines.msf.org` (résolution automatique de la dernière version française avec repli sur l’URL vérifiée). MSF propose aussi l’app iOS gratuite **MSF Medical Guidelines** en mode hors-ligne.
 > - **Avertissement médical :** WikiMed FR, les guides MSF et *Medical Sciences Stack Exchange* sont des outils d’information hors-ligne. Ils **ne remplacent jamais** un médecin ni les secours (`15` / `112`).
 
@@ -99,7 +99,9 @@ Pour préparer aussi le fichier léger **iPhone (`wikimed-fr-nopic`, ~321 Mo)** 
 python3 tools/fetch_fr_kit.py fetch --profile iphone
 ```
 
-Si la connexion coupe, relancez exactement la même commande : les fichiers `.part` reprennent là où ils se sont arrêtés. Chaque fichier est vérifié (en-tête `ZIM\x04` ou `%PDF-` et empreinte SHA-256 enregistrée dans `derived/fr-kit/fr-kit-receipt.json`).
+Si la connexion coupe, relancez exactement la même commande : les `.zim` reprennent là où ils se sont arrêtés, les PDF (petits) repartent de zéro. Si un document échoue, les autres sont quand même téléchargés et l’outil affiche `INCOMPLET` avec la liste à reprendre. Cela arrive parfois avec le guide médical nucléaire de l’ASNR, dont le serveur coupe certaines connexions.
+
+Un fichier n’est accepté que si sa taille et son en-tête (`ZIM\x04` ou `%PDF-`) sont corrects. Son empreinte SHA-256 est notée dans `derived/fr-kit/fr-kit-receipt.json`, puis revérifiée à chaque nouveau lancement et pendant l’installation.
 
 ### Étape C — Installer dans `LastbookData`
 
@@ -107,16 +109,20 @@ Si la connexion coupe, relancez exactement la même commande : les fichiers `.pa
 
 ```sh
 DATA="$HOME/Library/Application Support/Lastbook/LastbookData"
-test -f "$DATA/library-data/catalog.json" && echo "Bibliothèque trouvée"
+test -f "$DATA/library-data/catalog.json" &&
 python3 tools/fetch_fr_kit.py install --into "$DATA"
 ```
 
-Ce que fait `install` (en toute sécurité) :
+Si rien ne s’affiche, `DATA` ne désigne pas votre bibliothèque : corrigez le chemin et recommencez. `install` refuse aussi tout dossier sans `library-data/catalog.json`.
+
+Ce que fait `install` :
 - copie tous les `.zim` téléchargés dans `$DATA/library-data/collections/` **sans jamais supprimer ni modifier** les encyclopédies existantes de Small (`mdwiki`, `appropedia`, etc.) ;
-- copie tous les PDF officiels français, `FICHE-FAMILLE-NORMANDIE.md` et le reçu `fr-kit-receipt.json` dans `$DATA/Survie-FR/` ;
+- si un `.zim` du même nom est déjà là, le laisse en place s’il est identique et **s’arrête sans rien copier** s’il est différent ;
+- refuse les liens symboliques (raccourcis vers un autre dossier) : indiquez toujours le vrai dossier ;
+- copie tous les PDF officiels français, la fiche famille (`.html` et `.md`) et le reçu `fr-kit-receipt.json` dans `$DATA/Survie-FR/`. Une fiche que vous auriez modifiée est gardée à côté sous le nom `FICHE-FAMILLE-NORMANDIE-sauvegarde-…` ;
 - **ne touche jamais** à `library-data/catalog.json`, `derived/geo/`, `map-set.json` ni `pack.json`.
 
-Au prochain lancement de Lastbook, toutes les nouvelles encyclopédies `.zim` apparaissent automatiquement dans la recherche et la page **Encyclopedias**.
+Au prochain lancement de Lastbook, toutes les nouvelles encyclopédies `.zim` apparaissent automatiquement dans la recherche et la page **Encyclopédies**.
 
 ---
 
@@ -132,7 +138,7 @@ python3 tools/fetch_fr_kit.py export-iphone --to "$HOME/Desktop"
 Cela crée sur le Bureau un dossier propre `URGENCE-iPhone/` (~348 Mo) contenant :
 - `wikipedia_fr_medicine_nopic_*.zim` (WikiMed FR léger),
 - les 7 PDF officiels FR & MSF,
-- `FICHE-FAMILLE-NORMANDIE.md`,
+- `FICHE-FAMILLE-NORMANDIE.html` et `.md`,
 - `LISEZMOI-IPHONE.txt`.
 
 ### Étape B — Transférer dans **Fichiers → « Sur mon iPhone »** (jamais sur iCloud)
@@ -159,7 +165,15 @@ EVAKIT-NORMANDIE/
 └── Kiwix-ZIM/               <- copie des fichiers .zim de derived/fr-kit/zim/
 ```
 
-Glissez également dans la pochette de l’EvaKit la **fiche famille imprimée en 2 pages A4 recto-verso et plastifiée** (`docs/FICHE-FAMILLE-NORMANDIE.md`).
+### Imprimer la fiche famille (1 feuille A4 recto-verso)
+
+```sh
+open docs/FICHE-FAMILLE-NORMANDIE.html
+```
+
+La fiche s’ouvre dans le navigateur. Faites `Cmd+P` (ou cliquez sur **Imprimer**), choisissez **A4**, **recto-verso** (bord long) et l’échelle **100 %**, sans en-têtes ni pieds de page. L’aperçu doit montrer **exactement 2 pages** : les urgences au recto, votre famille au verso.
+
+Testez les radios, remplissez le verso au stylo, puis plastifiez la feuille et glissez-la dans la pochette de l’EvaKit.
 
 ---
 

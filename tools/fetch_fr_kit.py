@@ -7,10 +7,13 @@ Voir docs/KIT-SURVIE-FR-NORMANDIE.md pour le guide complet Mac, iPhone et clé U
 import argparse
 import datetime
 import hashlib
+import http.client
 import json
 import os
 import re
+import secrets
 import shutil
+import stat
 import sys
 import urllib.error
 import urllib.parse
@@ -20,8 +23,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / 'derived' / 'fr-kit'
 RECEIPT_NAME = 'fr-kit-receipt.json'
-FICHE_FAMILLE_SRC = ROOT / 'docs' / 'FICHE-FAMILLE-NORMANDIE.md'
+FICHES_FAMILLE = (
+    ROOT / 'docs' / 'FICHE-FAMILLE-NORMANDIE.html',  # à imprimer : 2 pages A4 recto-verso
+    ROOT / 'docs' / 'FICHE-FAMILLE-NORMANDIE.md',
+)
 USER_AGENT = 'lastbook-fr-kit/1.0'
+# Erreurs attendues (réseau, disque, fichier refusé) : message clair, sans trace Python.
+EXPECTED_ERRORS = (OSError, http.client.HTTPException, ValueError)
+OPEN_FLAGS = getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_BINARY', 0)
 
 MAGIC_BYTES = {
     'pdf': b'%PDF-',
@@ -258,12 +267,14 @@ CATALOG = (
         'index_url': None,
         'pattern': None,
         'bytes': 1175262,
+        'sha256': '4d5401cdaafe94aa8cdc521ce54174b39f4c00dabb0d0483096e4e86d0a6076b',
         'title': 'Référentiel national Premiers secours citoyen (PSC, juil. 2026)',
         'description': (
             'Références techniques nationales PSC (arrêté du 7 juillet 2026, DGSCGC). '
-            'Miroir secourisme.net (le portail securite-civile.interieur.gouv.fr bloque les scripts HTTP).'
+            'Miroir non officiel secourisme.net, empreinte SHA-256 vérifiée '
+            '(le portail securite-civile.interieur.gouv.fr bloque les scripts HTTP).'
         ),
-        'source': 'Ministère de l’Intérieur / DGSCGC (miroir secourisme.net)',
+        'source': 'Ministère de l’Intérieur / DGSCGC (miroir non officiel secourisme.net)',
         'licence': 'Document public officiel DGSCGC',
     },
     {
@@ -275,9 +286,13 @@ CATALOG = (
         'index_url': None,
         'pattern': None,
         'bytes': 1210545,
+        'sha256': '07c30a32672d1571ddd201479cae6e8920301aa61e913cda1924b382cfda9231',
         'title': 'Logigrammes Premiers secours citoyen (PSC)',
-        'description': 'Arbres de décision visuels rapides pour les gestes de premiers secours (DGSCGC).',
-        'source': 'Ministère de l’Intérieur / DGSCGC (miroir secourisme.net)',
+        'description': (
+            'Arbres de décision visuels rapides pour les gestes de premiers secours (DGSCGC). '
+            'Miroir non officiel secourisme.net, empreinte SHA-256 vérifiée.'
+        ),
+        'source': 'Ministère de l’Intérieur / DGSCGC (miroir non officiel secourisme.net)',
         'licence': 'Document public officiel DGSCGC',
     },
     {
@@ -388,6 +403,56 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def resolve_root(path):
+    """Dossier racine donné par l’utilisateur ; un lien symbolique est refusé au profit du vrai dossier."""
+    path = Path(path).expanduser()
+    if path.is_symlink():
+        raise ValueError(f'{path} est un lien symbolique, refusé. Indiquez le vrai dossier : {path.resolve()}')
+    return path.resolve()
+
+
+def safe_path(root, *parts):
+    """Chemin sous <root>, en refusant les liens symboliques et toute sortie de la racine."""
+    path = Path(root)
+    for part in parts:
+        if part in ('', '.', '..') or '/' in part or '\\' in part:
+            raise ValueError(f'Nom de fichier refusé : {part!r}')
+        path = path / part
+        if path.is_symlink():
+            raise ValueError(f'Lien symbolique refusé : {path}')
+    if not path.resolve().is_relative_to(Path(root).resolve()):
+        raise ValueError(f'Chemin hors du dossier attendu : {path}')
+    return path
+
+
+def create_exclusive(path):
+    """Crée un fichier neuf ; échoue s’il existe déjà, même sous forme de lien symbolique."""
+    return os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | OPEN_FLAGS, 0o666), 'wb')
+
+
+def temp_path(dst):
+    return dst.with_name(f'.{dst.name}.{secrets.token_hex(6)}.tmp')
+
+
+def write_atomic(dst, text):
+    dst = Path(dst)
+    tmp = temp_path(dst)
+    try:
+        with create_exclusive(tmp) as handle:
+            handle.write(text.encode('utf-8'))
+        tmp.replace(dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def verify_sha256(name, found, expected, origin):
+    if expected and found != expected:
+        raise ValueError(
+            f'{name} : empreinte SHA-256 différente de celle du {origin} '
+            f'(attendu {expected}, obtenu {found}). Fichier altéré ou remplacé par une autre édition.'
+        )
+
+
 def verify_magic(path, kind):
     """Vérifie l’en-tête binaire attendu (%PDF- pour les PDF, ZIM\\x04 pour les ZIM)."""
     expected = MAGIC_BYTES.get(kind)
@@ -471,16 +536,59 @@ def resolve_latest(item, index_cache=None):
             latest_url = parse_msf_index(html_text, pattern)
             if latest_url:
                 return latest_url, item['filename']
-    except (urllib.error.URLError, OSError, ValueError) as exc:
+    except EXPECTED_ERRORS as exc:
         log(f"avertissement : résolution dynamique impossible pour {item['id']} ({exc}), utilisation de l’URL vérifiée")
     return fallback
 
 
-def download_resumable(url, dest, kind, timeout=300):
-    """Télécharge vers un fichier .part (avec reprise HTTP Range), vérifie l’en-tête puis renomme atomiquement."""
+def promised_size(response, offset):
+    """Retourne (début, taille totale promise ou None) ; refuse une réponse qui ne suit pas la demande."""
+    status = getattr(response, 'status', 200)
+    length = response.headers.get('Content-Length')
+    length = int(length) if length is not None else None
+    if status == 200:
+        return 0, length  # Le serveur renvoie tout : on repart de zéro.
+    if status != 206 or offset == 0:
+        raise ValueError(f'Réponse HTTP {status} inattendue.')
+    content_range = response.headers.get('Content-Range', '')
+    found = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', content_range.strip())
+    if not found:
+        raise ValueError(f'Reprise refusée : Content-Range absent ou illisible ({content_range!r}).')
+    start, end, total = map(int, found.groups())
+    if start != offset or end != total - 1 or length not in (None, total - offset):
+        raise ValueError(
+            f'Reprise refusée : le serveur propose « {content_range} » alors que {offset} octets sont déjà reçus. '
+            f'Relancez plus tard, ou supprimez le fichier .part pour repartir de zéro.'
+        )
+    return start, total
+
+
+def open_part(part, start):
+    """Ouvre le .part sans suivre de lien symbolique : à la suite si start > 0, sinon un fichier neuf."""
+    if start == 0:
+        part.unlink(missing_ok=True)
+        return create_exclusive(part)
+    handle = os.fdopen(os.open(part, os.O_WRONLY | os.O_APPEND | OPEN_FLAGS), 'ab')
+    info = os.fstat(handle.fileno())
+    if not stat.S_ISREG(info.st_mode) or info.st_size != start:
+        handle.close()
+        raise ValueError(f'{part.name} : fichier de reprise modifié pendant le téléchargement.')
+    return handle
+
+
+def download_resumable(url, dest, kind, expected_sha256=None, timeout=300):
+    """Télécharge vers un .part, contrôle taille, en-tête et empreinte, puis remplace dest d’un seul coup.
+
+    dest n’est touché qu’une fois le nouveau fichier validé. Un .part incomplet est gardé pour la reprise,
+    un .part invalide est supprimé. Seuls les ZIM reprennent : leur nom est daté, alors qu’un PDF peut changer
+    sous la même adresse et mélangerait deux éditions. Retourne (url finale, Last-Modified, sha256).
+    """
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + '.part')
+    for path in (dest, part):
+        if path.is_symlink():
+            raise ValueError(f'Lien symbolique refusé : {path}')
 
     def fetch_once(offset):
         headers = {'User-Agent': USER_AGENT}
@@ -488,49 +596,83 @@ def download_resumable(url, dest, kind, timeout=300):
             headers['Range'] = f'bytes={offset}-'
         req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=timeout) as response:
-            status = getattr(response, 'status', 200)
-            if offset > 0 and status == 206:
-                mode = 'ab'
-            else:
-                mode = 'wb'
-            with open(part, mode) as handle:
-                shutil.copyfileobj(response, handle, 1 << 20)
-            return response.url, response.headers.get('Last-Modified', '')
+            size, total = promised_size(response, offset)
+            if total is None and kind == 'zim':
+                raise ValueError(f'{dest.name} : le serveur n’annonce pas la taille du fichier, téléchargement refusé.')
+            with open_part(part, size) as handle:
+                while chunk := response.read(1 << 20):
+                    size += len(chunk)
+                    if total is not None and size > total:
+                        break
+                    handle.write(chunk)
+            return size, total, response.url, response.headers.get('Last-Modified', '')
 
-    offset = part.stat().st_size if part.exists() else 0
+    offset = part.stat().st_size if kind == 'zim' and part.exists() else 0
     try:
-        final_url, last_modified = fetch_once(offset)
+        size, total, final_url, last_modified = fetch_once(offset)
     except urllib.error.HTTPError as err:
-        if err.code == 416 and offset > 0:
-            part.unlink(missing_ok=True)
-            final_url, last_modified = fetch_once(0)
-        else:
+        if err.code != 416 or offset == 0:
             raise
+        size, total, final_url, last_modified = fetch_once(0)
 
+    if total is not None and size < total:
+        raise ValueError(
+            f'{dest.name} : téléchargement incomplet ({size} octets reçus sur {total}). Relancez la même commande.'
+        )
     try:
+        if total is not None and size > total:
+            raise ValueError(f'{dest.name} : le serveur a envoyé plus que les {total} octets annoncés.')
         verify_magic(part, kind)
+        if total is None:
+            verify_pdf_end(part)
+        digest = sha256_file(part)
+        verify_sha256(dest.name, digest, expected_sha256, 'catalogue')
     except ValueError:
         part.unlink(missing_ok=True)
         raise
 
     part.replace(dest)
-    return final_url, last_modified
+    return final_url, last_modified, digest
+
+
+def verify_pdf_end(path):
+    """Sans taille annoncée, la marque de fin %%EOF est le seul signe qu’un PDF est complet."""
+    with open(path, 'rb') as handle:
+        handle.seek(max(0, os.fstat(handle.fileno()).st_size - 2048))
+        if b'%%EOF' not in handle.read():
+            raise ValueError(f'{path.name} : PDF incomplet (marque de fin absente). Relancez la même commande.')
+
+
+def check_existing(path, item, entry):
+    """Retourne l’empreinte d’un fichier déjà présent s’il est prouvé intact, sinon lève ValueError."""
+    verify_magic(path, item['kind'])
+    known = entry if entry.get('filename') == path.name and entry.get('sha256') else None
+    if not known and not item.get('sha256'):
+        raise ValueError(f'{path.name} : absent du reçu, impossible de vérifier son intégrité.')
+    if known and path.stat().st_size != known.get('bytes'):
+        raise ValueError(f"{path.name} : taille différente de celle du reçu ({known.get('bytes')} octets attendus).")
+    digest = sha256_file(path)
+    verify_sha256(path.name, digest, item.get('sha256'), 'catalogue')
+    if known:
+        verify_sha256(path.name, digest, known['sha256'], 'reçu')
+    return digest
 
 
 def read_receipt(folder):
-    path = Path(folder) / RECEIPT_NAME
+    path = safe_path(folder, RECEIPT_NAME)
     if not path.exists():
         return {}
-    return json.loads(path.read_text(encoding='utf-8'))
+    try:
+        receipt = json.loads(path.read_text(encoding='utf-8'))
+        if all(isinstance(entry, dict) for entry in receipt.get('items', {}).values()):
+            return receipt
+    except (ValueError, AttributeError):
+        pass
+    raise ValueError(f'Reçu illisible : {path}. Déplacez-le ailleurs puis relancez `fetch`.')
 
 
 def write_receipt(folder, receipt):
-    folder = Path(folder)
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / RECEIPT_NAME
-    tmp = path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    tmp.replace(path)
+    write_atomic(safe_path(folder, RECEIPT_NAME), json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
 
 
 def cmd_list(args):
@@ -560,6 +702,8 @@ def cmd_list(args):
         print(f"    {item['title']}")
         print(f"    {item['description']}")
         print(f"    URL : {item['url']}")
+        if item.get('sha256'):
+            print(f"    SHA-256 imposé : {item['sha256']}")
 
     print('\nTotaux estimés par profil :')
     for name in PROFILES:
@@ -573,7 +717,7 @@ def cmd_list(args):
 
 
 def cmd_fetch(args):
-    out_dir = Path(args.out).expanduser().resolve()
+    out_dir = resolve_root(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     items = select_items(
         profile=args.profile,
@@ -585,48 +729,17 @@ def cmd_fetch(args):
     index_cache = {}
     now_iso = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
 
+    failures = []
+
     for item in items:
-        if args.no_resolve:
-            url, filename = item['url'], item['filename']
-        else:
-            url, filename = resolve_latest(item, index_cache=index_cache)
-        subdir = 'zim' if item['kind'] == 'zim' else 'pdf'
-        dest = out_dir / subdir / filename
-
-        if dest.exists():
-            try:
-                verify_magic(dest, item['kind'])
-                log(f"conservé : {dest.name} ({format_size(dest.stat().st_size)})")
-                existing = entries.get(item['id'], {})
-                final_url = existing.get('url', url)
-                last_modified = existing.get('last_modified', '')
-                fetched_at = existing.get('fetched_at', now_iso)
-            except ValueError:
-                log(f"fichier existant invalide, re-téléchargement : {dest.name}")
-                dest.unlink()
-                final_url, last_modified = download_resumable(url, dest, item['kind'])
-                fetched_at = now_iso
-        else:
-            log(f"téléchargement : {filename} ({format_size(item['bytes'])} estimés)")
-            final_url, last_modified = download_resumable(url, dest, item['kind'])
-            fetched_at = now_iso
-
-        size = dest.stat().st_size
-        digest = sha256_file(dest)
-        entries[item['id']] = {
-            'id': item['id'],
-            'kind': item['kind'],
-            'filename': dest.name,
-            'relpath': f'{subdir}/{dest.name}',
-            'url': final_url,
-            'bytes': size,
-            'sha256': digest,
-            'last_modified': last_modified,
-            'fetched_at': fetched_at,
-            'title': item['title'],
-            'source': item['source'],
-            'licence': item['licence'],
-        }
+        try:
+            entries[item['id']] = _fetch_item(item, out_dir, entries.get(item['id'], {}), args.no_resolve,
+                                              index_cache, now_iso)
+        except EXPECTED_ERRORS as exc:
+            # Un document indisponible ne doit pas priver du reste du kit.
+            failures.append(item['id'])
+            log(f"ÉCHEC {item['id']} : {describe_error(exc)}")
+            continue
         write_receipt(out_dir, {
             'version': 1,
             'profile': args.profile if not args.only else 'custom',
@@ -634,84 +747,179 @@ def cmd_fetch(args):
             'items': entries,
         })
 
-    total_bytes = sum(entries[it['id']]['bytes'] for it in items if it['id'] in entries)
+    if failures:
+        log(f"INCOMPLET : {len(failures)} élément(s) sur {len(items)} en échec ({', '.join(failures)}). "
+            f"Relancez la même commande : les fichiers déjà validés sont conservés.")
+        return 1
+    total_bytes = sum(entries[it['id']]['bytes'] for it in items)
     log(f"terminé : {len(items)} élément(s), {format_size(total_bytes)} dans {out_dir}")
     log(f"reçu écrit : {out_dir / RECEIPT_NAME}")
     return 0
 
 
+def _fetch_item(item, out_dir, entry, no_resolve, index_cache, now_iso):
+    """Conserve le fichier présent s’il est intact, sinon le télécharge ; retourne son entrée de reçu."""
+    if no_resolve:
+        url, filename = item['url'], item['filename']
+    else:
+        url, filename = resolve_latest(item, index_cache=index_cache)
+    subdir = item['kind']
+    dest = safe_path(out_dir, subdir, filename)
+
+    digest = None
+    if dest.exists():
+        try:
+            digest = check_existing(dest, item, entry)
+            log(f"conservé : {dest.name} ({format_size(dest.stat().st_size)})")
+            final_url = entry.get('url', url)
+            last_modified = entry.get('last_modified', '')
+            fetched_at = entry.get('fetched_at', now_iso)
+        except ValueError as exc:
+            log(f"nouveau téléchargement nécessaire : {exc}")
+    if digest is None:
+        log(f"téléchargement : {filename} ({format_size(item['bytes'])} estimés)")
+        final_url, last_modified, digest = download_resumable(url, dest, item['kind'], item.get('sha256'))
+        fetched_at = now_iso
+
+    return {
+        'id': item['id'],
+        'kind': item['kind'],
+        'filename': dest.name,
+        'relpath': f'{subdir}/{dest.name}',
+        'url': final_url,
+        'bytes': dest.stat().st_size,
+        'sha256': digest,
+        'last_modified': last_modified,
+        'fetched_at': fetched_at,
+        'title': item['title'],
+        'source': item['source'],
+        'licence': item['licence'],
+    }
+
+
 def _collect_files(src_dir, kind):
     """Trouve les fichiers .zim ou .pdf dans <src>/<kind>/ (ou à la racine de <src>)."""
-    ext = '.zim' if kind == 'zim' else '.pdf'
-    sub = Path(src_dir) / kind
-    candidates = []
-    if sub.is_dir():
-        candidates.extend(sorted(p for p in sub.iterdir() if p.is_file() and p.suffix.lower() == ext))
-    if not candidates and Path(src_dir).is_dir():
-        candidates.extend(sorted(p for p in Path(src_dir).iterdir() if p.is_file() and p.suffix.lower() == ext))
-    return candidates
+    for folder in (safe_path(src_dir, kind), src_dir):
+        if folder.is_dir():
+            names = sorted(p.name for p in folder.iterdir()
+                           if p.suffix.lower() == f'.{kind}' and not p.name.startswith('.')
+                           and (p.is_symlink() or p.is_file()))
+            if names:
+                parts = folder.relative_to(src_dir).parts
+                return [safe_path(src_dir, *parts, name) for name in names]
+    return []
 
 
-def _atomic_copy(src, dst):
-    dst = Path(dst)
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dst.with_name(dst.name + '.tmp')
-    shutil.copy2(src, tmp)
-    tmp.replace(dst)
+def _expected_hashes(src_dir):
+    """Empreintes connues par nom de fichier : celles du reçu, puis celles imposées par le catalogue."""
+    known = {entry['filename']: entry['sha256'] for entry in read_receipt(src_dir).get('items', {}).values()
+             if entry.get('filename') and entry.get('sha256')}
+    known.update({item['filename']: item['sha256'] for item in CATALOG if item.get('sha256')})
+    return known
+
+
+def _atomic_copy(src, dst, expected_sha256=None):
+    """Copie vers un fichier temporaire neuf, contrôle l’empreinte si elle est connue, puis remplace dst."""
+    tmp = temp_path(dst)
+    digest = hashlib.sha256()
+    try:
+        with open(src, 'rb') as source, create_exclusive(tmp) as target:
+            while chunk := source.read(1 << 20):
+                digest.update(chunk)
+                target.write(chunk)
+        verify_sha256(src.name, digest.hexdigest(), expected_sha256, 'reçu ou du catalogue')
+        shutil.copystat(src, tmp)
+        tmp.replace(dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _copy_fiches(folder):
+    """Copie la fiche familiale ; une version déjà présente et différente (remplie ?) est mise de côté."""
+    copied = []
+    for src in FICHES_FAMILLE:
+        if not src.is_file():
+            continue
+        dst = safe_path(folder, src.name)
+        if dst.exists() and sha256_file(dst) != sha256_file(src):
+            stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+            backup = safe_path(folder, f'{src.stem}-sauvegarde-{stamp}{src.suffix}')
+            if backup.exists():
+                raise ValueError(f'Sauvegarde déjà présente : {backup}. Relancez dans une seconde.')
+            dst.rename(backup)
+            log(f"Votre ancienne fiche est gardée ici : {backup} "
+                f"(recopiez vos informations dans la nouvelle : ses consignes sont à jour)")
+        _atomic_copy(src, dst)
+        copied.append(src.name)
+        log(f"Fiche familiale copiée : {dst}")
+    return copied
 
 
 def cmd_install(args):
-    src_dir = Path(args.source).expanduser().resolve()
-    target = Path(args.into).expanduser().resolve()
-    if not target.exists():
+    src_dir = resolve_root(args.source)
+    target = resolve_root(args.into)
+    if not target.is_dir():
         raise SystemExit(f"Dossier LastbookData introuvable : {target}")
-    if not src_dir.exists():
+    if not safe_path(target, 'library-data', 'catalog.json').is_file():
+        raise SystemExit(
+            f"{target} n’est pas une bibliothèque Lastbook : library-data/catalog.json est absent. Rien n’a été copié.\n"
+            f"Indiquez le vrai dossier LastbookData, par exemple :\n"
+            f'  --into "$HOME/Library/Application Support/Lastbook/LastbookData"'
+        )
+    if not src_dir.is_dir():
         raise SystemExit(f"Dossier source du kit introuvable : {src_dir}. Lancez d'abord `fetch`.")
 
     zims = _collect_files(src_dir, 'zim')
     pdfs = _collect_files(src_dir, 'pdf')
     if not zims and not pdfs:
         raise SystemExit(f"Aucun fichier .zim ni .pdf trouvé dans {src_dir}.")
+    hashes = _expected_hashes(src_dir)
 
-    collections_dir = target / 'library-data' / 'collections'
-    survie_dir = target / 'Survie-FR'
-    collections_dir.mkdir(parents=True, exist_ok=True)
-    survie_dir.mkdir(parents=True, exist_ok=True)
-
+    # Tout est contrôlé avant la première copie : un refus laisse LastbookData intact.
     has_wikimed_maxi = any(p.name.startswith('wikipedia_fr_medicine_maxi_') for p in zims)
-    copied_zims = []
+    zim_copies = []
     for zpath in zims:
         if has_wikimed_maxi and zpath.name.startswith('wikipedia_fr_medicine_nopic_'):
             log(f"ZIM ignoré sur Mac (version maxi déjà présente) : {zpath.name}")
             continue
         verify_magic(zpath, 'zim')
-        _atomic_copy(zpath, collections_dir / zpath.name)
-        copied_zims.append(zpath.name)
-        log(f"ZIM installé : {collections_dir / zpath.name}")
-
-    copied_pdfs = []
+        dst = safe_path(target, 'library-data', 'collections', zpath.name)
+        if dst.exists():
+            if not dst.is_file() or sha256_file(dst) != sha256_file(zpath):
+                raise ValueError(
+                    f"{dst} existe déjà avec un contenu différent. Rien n’a été copié et ce fichier n’a pas été modifié. "
+                    f"Déplacez-le ailleurs si vous voulez installer la version du kit, puis relancez."
+                )
+            log(f"ZIM déjà installé, identique : {zpath.name}")
+            continue
+        zim_copies.append((zpath, dst))
+    pdf_copies = []
     for ppath in pdfs:
         verify_magic(ppath, 'pdf')
-        _atomic_copy(ppath, survie_dir / ppath.name)
-        copied_pdfs.append(ppath.name)
-        log(f"PDF installé : {survie_dir / ppath.name}")
+        pdf_copies.append((ppath, safe_path(target, 'Survie-FR', ppath.name)))
+    receipt_dst = safe_path(target, 'Survie-FR', RECEIPT_NAME)
 
-    if FICHE_FAMILLE_SRC.is_file():
-        _atomic_copy(FICHE_FAMILLE_SRC, survie_dir / FICHE_FAMILLE_SRC.name)
-        log(f"Fiche familiale copiée : {survie_dir / FICHE_FAMILLE_SRC.name}")
+    survie_dir = safe_path(target, 'Survie-FR')
+    safe_path(target, 'library-data', 'collections').mkdir(exist_ok=True)
+    survie_dir.mkdir(exist_ok=True)
+    for label, copies in (('ZIM', zim_copies), ('PDF', pdf_copies)):
+        for src, dst in copies:
+            _atomic_copy(src, dst, hashes.get(src.name))
+            log(f"{label} installé : {dst}")
+    _copy_fiches(survie_dir)
 
-    receipt_path = src_dir / RECEIPT_NAME
+    receipt_path = safe_path(src_dir, RECEIPT_NAME)
     if receipt_path.is_file():
-        _atomic_copy(receipt_path, survie_dir / RECEIPT_NAME)
+        _atomic_copy(receipt_path, receipt_dst)
 
     log(
-        f"installation terminée : {len(copied_zims)} ZIM dans library-data/collections/, "
-        f"{len(copied_pdfs)} PDF dans Survie-FR/ (catalog.json, derived/geo/ et ZIM existants intacts)."
+        f"installation terminée : {len(zim_copies)} ZIM ajouté(s) dans library-data/collections/, "
+        f"{len(pdf_copies)} PDF dans Survie-FR/ (catalog.json, derived/geo/ et ZIM existants intacts)."
     )
     return 0
 
 
-def build_iphone_readme(zim_name, pdf_names):
+def build_iphone_readme(zim_name, pdf_names, fiches):
     lines = [
         'KIT D’URGENCE HORS-LIGNE — NORMANDIE (iPhone)',
         '=============================================',
@@ -733,9 +941,10 @@ def build_iphone_readme(zim_name, pdf_names):
         '   - Traduction hors-ligne : Apple Traduire -> télécharger Français et Anglais.',
         '',
         '4. DOCUMENTS PDF ET FICHE FAMILLE INCLUS',
-        '   - FICHE-FAMILLE-NORMANDIE.md (à compléter puis imprimer/plastifier en 2 pages A4)',
     ]
-    for name in pdf_names:
+    if fiches:
+        lines.append('   Fiche famille (la version .html s’imprime en 2 pages A4 recto-verso) :')
+    for name in [*fiches, *pdf_names]:
         lines.append(f'   - {name}')
     lines.extend([
         '',
@@ -761,41 +970,35 @@ def _pick_iphone_zim(zims):
 
 
 def cmd_export_iphone(args):
-    src_dir = Path(args.source).expanduser().resolve()
-    to_dir = Path(args.to).expanduser().resolve()
-    if not src_dir.exists():
+    src_dir = resolve_root(args.source)
+    to_dir = resolve_root(args.to)
+    if not src_dir.is_dir():
         raise SystemExit(f"Dossier source du kit introuvable : {src_dir}. Lancez d'abord `fetch --profile iphone`.")
 
-    bundle = to_dir if to_dir.name == 'URGENCE-iPhone' else to_dir / 'URGENCE-iPhone'
-    bundle.mkdir(parents=True, exist_ok=True)
-
+    bundle = to_dir if to_dir.name == 'URGENCE-iPhone' else safe_path(to_dir, 'URGENCE-iPhone')
     zims = _collect_files(src_dir, 'zim')
     pdfs = _collect_files(src_dir, 'pdf')
-    wikimed = _pick_iphone_zim(zims)
+    hashes = _expected_hashes(src_dir)
+    bundle.mkdir(parents=True, exist_ok=True)
 
+    wikimed = _pick_iphone_zim(zims)
     if wikimed is not None:
         verify_magic(wikimed, 'zim')
-        _atomic_copy(wikimed, bundle / wikimed.name)
-        log(f"WikiMed FR copié : {bundle / wikimed.name}")
+        dst = safe_path(bundle, wikimed.name)
+        _atomic_copy(wikimed, dst, hashes.get(wikimed.name))
+        log(f"WikiMed FR copié : {dst}")
     else:
         log("avertissement : aucun fichier WikiMed FR trouvé (lancez `fetch --profile iphone`).")
 
-    copied_pdfs = []
     for ppath in pdfs:
         verify_magic(ppath, 'pdf')
-        _atomic_copy(ppath, bundle / ppath.name)
-        copied_pdfs.append(ppath.name)
-        log(f"PDF copié : {bundle / ppath.name}")
+        dst = safe_path(bundle, ppath.name)
+        _atomic_copy(ppath, dst, hashes.get(ppath.name))
+        log(f"PDF copié : {dst}")
 
-    if FICHE_FAMILLE_SRC.is_file():
-        _atomic_copy(FICHE_FAMILLE_SRC, bundle / FICHE_FAMILLE_SRC.name)
-        log(f"Fiche familiale copiée : {bundle / FICHE_FAMILLE_SRC.name}")
-
-    readme_path = bundle / 'LISEZMOI-IPHONE.txt'
-    readme_text = build_iphone_readme(wikimed.name if wikimed else None, copied_pdfs)
-    tmp_readme = readme_path.with_suffix('.tmp')
-    tmp_readme.write_text(readme_text, encoding='utf-8')
-    tmp_readme.replace(readme_path)
+    fiches = _copy_fiches(bundle)
+    readme_text = build_iphone_readme(wikimed.name if wikimed else None, [p.name for p in pdfs], fiches)
+    write_atomic(safe_path(bundle, 'LISEZMOI-IPHONE.txt'), readme_text)
     log(f"export iPhone prêt : {bundle}")
     return 0
 
@@ -840,10 +1043,21 @@ def build_parser():
     return parser
 
 
+def describe_error(exc):
+    """Message lisible pour une erreur attendue (réseau, disque, fichier refusé)."""
+    if isinstance(exc, http.client.HTTPException):
+        return f'connexion interrompue ou réponse illisible ({type(exc).__name__}). Relancez la même commande.'
+    return str(exc) or type(exc).__name__
+
+
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except EXPECTED_ERRORS as exc:
+        print(f'Erreur : {describe_error(exc)}', file=sys.stderr)
+        return 1
 
 
 if __name__ == '__main__':
