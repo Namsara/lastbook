@@ -29,10 +29,20 @@ En ouvrant un autre Terminal, redéfinir cette variable. Les outils de carte acc
 
 Dans **Settings** puis **Library and local AI**, choisir **Français** et enregistrer avec **Save language**.
 Le français couvre le catalogue disponible, notamment la navigation et une partie des réglages.
-Le reste de l’interface et les documents gardent leur langue. Le serveur seul, lancé avec
-`.venv/bin/python server.py --data "$DATA" --no-index`, ouvre une version web en anglais sans ce sélecteur.
-Les numéros d’urgence français figurent dans `content/emergency/FR.json` et dans les ressources de l’application
-compilée. Cette version de Lastbook ne les affiche pas encore dans les guides.
+Le reste de l’interface et les documents gardent leur langue.
+
+Pour utiliser le serveur seul, sans l’application :
+
+```sh
+.venv/bin/python server.py --data "$DATA" --no-index
+```
+
+Ouvrir ensuite `http://127.0.0.1:8890/?lang=fr#/guides` dans le navigateur pour avoir l’interface en français.
+Sans `?lang=fr`, elle s’ouvre en anglais. Ce mode n’a pas de sélecteur de langue : garder cette adresse en favori.
+
+La page **Guides** affiche en haut le panneau **Numéros d’urgence — France** (112, 15, 18, 17, 114, 196 et autres
+services), en français ou dès qu’une carte française est installée. Il fonctionne hors ligne, à partir de
+`content/emergency/FR.json`.
 
 ## Construire la carte une fois pour les deux modes
 
@@ -46,6 +56,11 @@ df -h .
 .venv/bin/python tools/build_region_fr_nor.py build &&
 .venv/bin/python tools/build_region_fr_nor.py check
 ```
+
+Une carte construite maintenant contient les sources de l’IGN (BD TOPO, y compris les sources captées) ainsi que
+les puits, pompes à main et points d’eau potable d’OpenStreetMap. Une carte construite avec une version précédente
+n’a pas tous ces points d’eau : relancer `build`, `check` puis `install` ci-dessous pour les obtenir.
+La carte indique où se trouve l’eau, pas si elle est potable : la traiter avant de la boire.
 
 Pour explorer la carte séparément, `.venv/bin/python tools/build_region_fr_nor.py demo` crée une bibliothèque
 de démonstration et indique comment l’ouvrir. Le dossier de travail est `derived/regions/FR-NOR/`.
