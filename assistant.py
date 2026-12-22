@@ -109,7 +109,7 @@ def _allowed(kind):
     return lambda d: d in cat and cat[d]['kind'] != 'metadata' and (ok is None or cat[d]['kind'] in ok)
 
 
-def hybrid(q, k=8, kind='any', doc=None):
+def hybrid(q, k=8, kind='any', doc=None, lang='en'):
     """Best passages for q from keyword and meaning-based search, fused, with provenance."""
     cat = S.catalog()
     allowed = _allowed(kind)
@@ -173,7 +173,7 @@ def hybrid(q, k=8, kind='any', doc=None):
             if best:
                 t = best[0]['t']
                 info = dict(info, excerpt=best[0]['text'])
-        pub = S.public(r)
+        pub = S.public(r, lang=lang)
         res.append({'doc_id': d, 'title': pub['title'], 'publisher': pub['publisher'], 'year': pub['year'], 'kind': r['kind'],
                     'trust': pub['trust'], 'pages': pub['pages'], 'page': p, 't': t, 'duration': pub.get('duration'),
                     'thumb': pub.get('thumb'), 'excerpt': re.sub(r'\s+', ' ', info.get('excerpt') or '')[:900],
@@ -300,7 +300,8 @@ TOOLS = [
 class Session:
     """Citable sources gathered during one answer. Keys: S# for library passages, M# for map results."""
 
-    def __init__(self):
+    def __init__(self, lang='en'):
+        self.lang = lang
         self.sources, self.n, self.m = {}, 0, 0
 
     def add(self, d):
@@ -314,6 +315,8 @@ class Session:
             self.n += 1
             k = f'S{self.n}'
         self.sources[k] = dict(d, key=k)
+        if self.lang == 'fr' and d.get('trust'):
+            self.sources[k]['trust'] = S.TRUST_FR.get(d['trust'], d['trust'])
         return k
 
 
@@ -464,7 +467,18 @@ How to answer:
 Keep answers short and calm. Use simple markdown: **bold**, numbered or bulleted lists, and short headings. When a source gives a table that answers the question (such as temperatures, amounts or times), you may copy the rows needed as a markdown table, exactly as the source gives them, with the source key at the end of the line just before the table and no blank line between them."""
 
 
-def context_for(about, sess):
+FR_RULES = """
+
+Réponds en français simple. Utilise les titres « Absent de la bibliothèque », « Les sources divergent » et « Raisonnement de l’IA » pour les rubriques 4 à 6.
+Ne recopie jamais une dose américaine d’eau de Javel (5–6 %) ni le numéro américain 911, même dans un tableau.
+Si pertinent, rappelle les consignes françaises suivantes.
+- Urgences en France (15/18/112) — 15 pour le SAMU, 18 pour les pompiers, 112 pour toute urgence.
+- Eau à risque microbiologique uniquement — ébullition à gros bouillons pendant 3 minutes ou pastilles selon la notice. N’improvise jamais de dose de Javel.
+- Comprimé d’iode uniquement sur ordre du préfet.
+- Réseau électrique domestique en France — 230 V / 50 Hz."""
+
+
+def context_for(about, sess, lang='en'):
     """Text for 'ask about this' — the open page, video moment or guide — registered as citable sources."""
     if not about:
         return None
@@ -499,7 +513,7 @@ def context_for(about, sess):
         k = sess.add(src)
         return f"The person is watching this video (around {t // 60}:{t % 60:02d}):\n" + _src_block(k, src, txt[:3000]) + f"\nVideo id for tools: {v}"
     if kind == 'topic':
-        t = next((x for x in S.topics() if x['id'] == rest), None)
+        t = next((x for x in S.topics(lang) if x['id'] == rest), None)
         if not t:
             return None
         picks = []
@@ -617,12 +631,14 @@ def _fit_prompt(msgs, tools, llm_local):
         work[long]['content'] = work[long]['content'][:len(work[long]['content']) // 2] + '\n[…shortened to fit]'
 
 
-def chat(messages, about, emit, cancelled):
+def chat(messages, about, emit, cancelled, lang='en'):
     """Run one assistant turn. emit(event: dict) streams to the browser; cancelled() -> True stops early."""
     t0 = time.time()
-    sess = Session()
-    msgs = [{'role': 'system', 'content': SYSTEM}]
-    ctx = context_for(about, sess)
+    sess = Session(lang)
+    local = local_on()
+    system = SYSTEM_TEXT_ONLY if local or CHOSEN else SYSTEM
+    msgs = [{'role': 'system', 'content': system + (FR_RULES if lang == 'fr' else '')}]
+    ctx = context_for(about, sess, lang)
     if ctx:
         msgs.append({'role': 'system', 'content': ctx})
     for m in messages[-12:]:
@@ -661,10 +677,7 @@ def chat(messages, about, emit, cancelled):
         if s != state[0]:
             state[0] = s
             emit({'type': 'state', 'state': s})
-    local = local_on()
     tools = [t for t in TOOLS if t['function']['name'] != 'view_page'] if local or CHOSEN else TOOLS   # the local model reads text only
-    if local or CHOSEN:
-        msgs[0] = {'role': 'system', 'content': SYSTEM_TEXT_ONLY}
     if local:
         set_state('starting')
         shown = [None]
@@ -689,7 +702,9 @@ def chat(messages, about, emit, cancelled):
     for rnd in range(MAX_ROUNDS + 1):
         last = rnd == MAX_ROUNDS
         if last:
-            msgs.append({'role': 'system', 'content': 'Stop searching now. Write the answer using only the sources already retrieved, with their keys. If they are not enough, say what is missing under "Not found in the library:".'})
+            final = ('Arrête la recherche. Réponds en français simple en citant uniquement les sources trouvées avec leurs clés. Indique les manques sous « Absent de la bibliothèque ».' if lang == 'fr' else
+                     'Stop searching now. Write the answer using only the sources already retrieved, with their keys. If they are not enough, say what is missing under "Not found in the library:".')
+            msgs.append({'role': 'system', 'content': final})
         set_state('thinking' if rnd == 0 else 'reading')
         got = (_local_round if local else _http_round)(msgs, None if last else tools, cancelled, wrote, set_state)
         if got in ('stopped', None):

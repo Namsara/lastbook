@@ -109,6 +109,9 @@ const MapView = (() => {
     drinking_water: 'Robinet cartographié. Il peut être coupé en cas d’urgence.'
   };
   const FR_VALUE = {
+    north: 'nord', northeast: 'nord-est', east: 'est', southeast: 'sud-est',
+    south: 'sud', southwest: 'sud-ouest', west: 'ouest', northwest: 'nord-ouest',
+    W: 'O', NW: 'NO', SW: 'SO',
     'Street address': 'Adresse', 'Place names': 'Noms de lieux', 'Water and dams': 'Eau et barrages', Elevation: 'Altitude', Buildings: 'Bâtiments',
     'Orchards, vineyards and berry fields': 'Vergers, vignes et baies', 'Help points': 'Points de secours', 'Unnamed dam': 'Barrage sans nom',
     Spring: 'Source', 'Captured spring (public supply)': 'Source captée (réseau public)', 'Year-round': 'Toute l’année', 'Seasonal (may be dry)': 'Saisonnière (parfois à sec)',
@@ -982,7 +985,7 @@ const MapView = (() => {
       box.classList.remove('busy');
       if (!Array.isArray(r) || !r.length) { box.innerHTML = `<p class="muted small">${tr('Nothing from your layers within about ', 'Aucun lieu dans un rayon d’environ ')}${st.metric ? '160 km' : '100 miles'}${tr(' of the map center.', ' autour du centre de la carte.')}</p>`; return }
       const list = r.sort((a, b) => a.km - b.km).slice(0, 14);
-      box.innerHTML = list.map((p, i) => `<button data-i="${i}">${sym(layerOf(p.cls), 24)}<span><b>${escH(unnamed(p))}</b><small>${escH(layerOf(p.cls).label)} · ${dist(p.km)} ${escH(french() ? p.dir.replace('W', 'O') : p.dir)}</small>${p.detail ? `<small>${escH(summary(p.detail))}</small>` : ''}</span></button>`).join('');
+      box.innerHTML = list.map((p, i) => `<button data-i="${i}">${sym(layerOf(p.cls), 24)}<span><b>${escH(unnamed(p))}</b><small>${escH(layerOf(p.cls).label)} · ${dist(p.km)} ${escH(french() ? value(p.dir.replace('-', '')) : p.dir)}</small>${p.detail ? `<small>${escH(summary(p.detail))}</small>` : ''}</span></button>`).join('');
       box.querySelectorAll('button').forEach(b => b.onclick = () => {
         const p = list[+b.dataset.i]; box.querySelectorAll('button.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
         st.z = Math.max(st.z, 16); st.lat = p.lat; st.lon = p.lon; st.listAt = 1; showDetail({ ...p, summary: p.detail, detail: {} }); settle(true); b.classList.add('on');

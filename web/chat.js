@@ -9,7 +9,7 @@ const Chat = (() => {
     ['sanitation', 'Comment installer des toilettes de secours ?'],
     ['comms', 'Comment rester en contact sans téléphone ?'],
     ['grow', 'Quels légumes planter ce mois-ci ?'],
-    ['repair', 'Comment vidanger un groupe électrogène Honda EU2200i ?']
+    ['repair', 'Où placer mon groupe électrogène 230 V pour éviter une intoxication au monoxyde de carbone ?']
   ];
   const STARTERS = [
     ['water', 'The tap water is off. How do I make water safe to drink?'],
@@ -94,7 +94,7 @@ const Chat = (() => {
           <div class="comp-row">
             <label class="sr" for="chatIn">${tr('Your question', 'Votre question')}</label>
             <textarea id="chatIn" rows="1" placeholder="${tr('Ask a question…', 'Posez une question…')}" enterkeyhint="send"></textarea>
-            <button class="sendbtn" id="sendBtn" aria-label="${tr(tr('Send', 'Envoyer'), 'Envoyer')}">${ico("up")}</button>
+            <button class="sendbtn" id="sendBtn" aria-label="${tr('Send', 'Envoyer')}">${ico("up")}</button>
           </div>
           <p class="comp-note">${tr('Answers come from the library on this computer and can be wrong. Check the linked pages; get trained help for anything serious.', 'Les réponses issues de cette bibliothèque peuvent contenir des erreurs. Vérifiez les pages citées et demandez une aide qualifiée en cas de problème grave.')}</p>
         </form>
@@ -112,7 +112,7 @@ const Chat = (() => {
     $('#closeSide').onclick = () => side(false);
     $('#keepChats').onchange = e => {
       try { localStorage.setItem('sg.chatKeep', e.target.checked ? 'yes' : 'no') } catch { }
-      if (!e.target.checked) { try { localStorage.removeItem('sg.chats') } catch { } toast('Chats will be forgotten when you close this page') } else { persist(); toast('Chats will be kept on this device') }
+      if (!e.target.checked) { try { localStorage.removeItem('sg.chats') } catch { } toast(tr('Chats will be forgotten when you close this page', 'Les discussions seront effacées à la fermeture de cette page.')) } else { persist(); toast(tr('Chats will be kept on this device', 'Les discussions seront conservées sur cet appareil.')) }
     };
     $('#clearChats').onclick = () => { if (!confirm(tr('Delete all chats on this device?', 'Supprimer toutes les discussions sur cet appareil ?'))) return; Object.values(live).forEach(l => l.abort && l.abort()); chats = []; try { localStorage.removeItem('sg.chats') } catch { } location.hash = '#/ask' };
     // A link in the chats list (New chat on the new-chat screen, the chat already open) may not change the page: close the list
@@ -173,14 +173,14 @@ const Chat = (() => {
   async function statusLine() {
     const s = await getStatus(), el = $('#chatStatus'); if (!el) return;
     const ix = s.index || {}, l = s.local;
-    const still = ix.state === 'indexing' || ix.state === 'indexing (other process)' ? ` · <span class="muted">still indexing (${(ix.chunks || 0).toLocaleString()} passages so far)</span>` : '';
+    const still = ix.state === 'indexing' || ix.state === 'indexing (other process)' ? ` · <span class="muted">${tr('still indexing', 'indexation en cours')} (${(ix.chunks || 0).toLocaleString()} ${tr('passages so far', 'passages indexés')})</span>` : '';
     if (l && (/ready|stopped|loading/.test(l.state) || !s.online)) {
       const [ok, line] = localLine(l);
       el.innerHTML = `<span class="${ok ? 'dotok' : 'dotoff'}"></span><span>${esc(line)}${ok ? still : `<span class="long"> — ${tr('search and reading still work', 'la recherche et la lecture restent disponibles')}</span>`}</span>`;
     } else {
       const srv = s.server;   // a model server the person chose in Settings (#78)
-      el.innerHTML = s.online ? `<span class="dotok"></span>${srv ? esc(srv.model) + ' ready' : tr('Local assistant ready', 'Assistant local prêt')}${still}`
-        : `<span class="dotoff"></span><span>${srv ? `The model server at ${esc(srv.address)} is not answering` : tr('Assistant offline', 'Assistant hors ligne')}<span class="long">${tr(' — search and browsing still work', ' — la recherche et la consultation restent disponibles')}</span></span>`;
+      el.innerHTML = s.online ? `<span class="dotok"></span>${srv ? esc(srv.model) + tr(' ready', ' prêt') : tr('Local assistant ready', 'Assistant local prêt')}${still}`
+        : `<span class="dotoff"></span><span>${srv ? tr(`The model server at ${esc(srv.address)} is not answering`, `Le serveur du modèle à l’adresse ${esc(srv.address)} ne répond pas`) : tr('Assistant offline', 'Assistant hors ligne')}<span class="long">${tr(' — search and browsing still work', ' — la recherche et la consultation restent disponibles')}</span></span>`;
     }
     const sb = $('#sendBtn'); if (sb) sb.title = s.online ? tr('Send', 'Envoyer') : tr('The assistant is offline; you will get matching pages instead', 'Assistant hors ligne. Vous recevrez les pages correspondantes.');
     setupCard(s);
@@ -210,7 +210,7 @@ const Chat = (() => {
     try {
       if (kind === 'topic') { const t = (await topics()).find(x => x.id === id); return { about, label: t ? (SHORT[id] || t.title) : id, sub: 'Guide', kind } }
       const d = await api('/api/doc/' + encodeURIComponent(id));
-      return { about, kind, label: d.title, sub: kind === 'video' ? (n ? 'Video at ' + clock(+n) : 'Video') : 'Page ' + (n || 1), href: kind === 'video' ? `#/watch/${encodeURIComponent(id)}${n ? '?t=' + n : ''}` : `#/read/${encodeURIComponent(id)}?p=${n || 1}` };
+      return { about, kind, label: d.title, sub: kind === 'video' ? (n ? tr('Video at ', 'Vidéo à ') + clock(+n) : tr('Video', 'Vidéo')) : 'Page ' + (n || 1), href: kind === 'video' ? `#/watch/${encodeURIComponent(id)}${n ? '?t=' + n : ''}` : `#/read/${encodeURIComponent(id)}?p=${n || 1}` };
     } catch { return null }
   }
   function renderCtx() {
@@ -218,7 +218,7 @@ const Chat = (() => {
     const a = aboutCtx;
     if (!a) { el.hidden = true; return }
     el.hidden = false;
-    el.innerHTML = `${ico(a.kind === 'video' ? 'video' : a.kind === 'topic' ? 'book' : 'page')}<span>${tr('Asking about: ', 'Question sur ')}<b>${esc(a.label)}</b> <span class="muted">${esc(a.sub || '')}</span></span>${cur && cur.messages.length ? '' : '<button type="button" aria-label="Don’t use this as context" id="ctxX">×</button>'}`;
+    el.innerHTML = `${ico(a.kind === 'video' ? 'video' : a.kind === 'topic' ? 'book' : 'page')}<span>${tr('Asking about: ', 'Question sur ')}<b>${esc(a.label)}</b> <span class="muted">${esc(a.sub || '')}</span></span>${cur && cur.messages.length ? '' : `<button type="button" aria-label="${tr('Don’t use this as context', 'Retirer ce contexte')}" id="ctxX">×</button>`}`;
     const x = $('#ctxX'); if (x) x.onclick = () => { aboutCtx = null; renderCtx(); renderLog() };
   }
   function renderSide() {
@@ -264,7 +264,7 @@ const Chat = (() => {
   }
   function homeMore() {
     const q = Object.fromEntries(tr(STARTERS, STARTERS_FR)), title = id => esc(SHORT[id] || id);
-    return `<p class="ask-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.6"/></svg>Runs on this computer. Nothing you ask leaves it.</p>
+    return `<p class="ask-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.6"/></svg>${tr('Runs on this computer. Nothing you ask leaves it.', 'L’assistant fonctionne sur cet ordinateur. Vos questions restent ici.')}</p>
       <h2 class="ask-h">${tr('Start with what matters', 'Commencer par l’essentiel')}</h2>
       <div class="ask-cards">${HOME.map(([id, art]) => `<button class="ask-card" ${tcStyle(id)} data-start="${esc(q[id])}">
         <span class="ink-tile"><img src="/ui/ink-${art}.svg" alt="" width="44" height="44"></span><span class="ac-t"><b>${title(id)}</b><span>${esc(q[id])}</span></span>${ico('right', 'ac-go')}</button>`).join('')}</div>
@@ -391,13 +391,13 @@ const Chat = (() => {
     if (m.fallback) h += srcFilter(m.fallback, m.srcType, i) + srcCards(m.fallback, true, m.srcType);
     if (!running && m.content) {
       const cited = sourcesForFinish(m);
-      if ((m.invalid || []).length) h += `<p class="small" style="color:var(--stop)">The model referred to sources that don’t exist (${m.invalid.join(', ')}); those markers were removed.</p>`;
+      if ((m.invalid || []).length) h += `<p class="small" style="color:var(--stop)">${tr('The model referred to sources that don’t exist', 'L’IA a cité des sources inexistantes')} (${esc(m.invalid.join(', '))})${tr('; those markers were removed.', '. Ces renvois ont été supprimés.')}</p>`;
       h += `<div class="legend small"><span><span class="lg-c">1</span> ${tr('linked to a page or video', 'renvoi à une page ou une vidéo')}</span><span><span class="lg-u">${tr('dotted', 'pointillés')}</span> ${tr('the model’s own wording, not linked to a source', 'formulation de l’IA sans source associée')}</span></div>`;
       if (cited.length) h += `<h3 class="srch">Sources (${cited.length})</h3>${srcFilter(cited, m.srcType, i)}${srcCards(cited, false, m.srcType)}`;
       else h += `<p class="notice small">${tr('This answer has no linked sources. Treat it as unverified.', 'Cette réponse ne cite aucune source. Son contenu reste à vérifier.')}</p>`;
       const other = (m.consulted || []).filter(s => s.kind !== 'place');
-      if (other.length) h += `<details class="also"><summary>Also looked at (${other.length}, not used)</summary>${srcCards(other.slice(0, 10), true)}</details>`;
-      if ((m.steps || []).length) h += `<details class="also"><summary>How it searched (${m.steps.length} ${m.steps.length === 1 ? 'step' : 'steps'}${m.latency ? `, ${m.latency.total_s}s` : ''})</summary><ul class="steps">${steps}</ul></details>`;
+      if (other.length) h += `<details class="also"><summary>${tr('Also looked at', 'Autres sources consultées')} (${other.length}, ${tr('not used', 'non citées')})</summary>${srcCards(other.slice(0, 10), true)}</details>`;
+      if ((m.steps || []).length) h += `<details class="also"><summary>${tr('How it searched', 'Détail de la recherche')} (${m.steps.length} ${tr('step', 'étape')}${m.steps.length === 1 ? '' : 's'}${m.latency ? `, ${esc(m.latency.total_s)}${tr('s', ' s')}` : ''})</summary><ul class="steps">${steps}</ul></details>`;
       h += `<div class="ans-actions"><button class="btn plain" data-act="copy" data-i="${i}">${tr('Copy', 'Copier')}</button><button class="btn plain" data-act="save" data-i="${i}">${ico('save')}${tr('Save answer', 'Enregistrer la réponse')}</button><button class="btn plain" data-act="export">${tr('Export chat', 'Exporter la discussion')}</button>${i === cur.messages.length - 1 ? `<button class="btn plain" data-act="retry">${tr('Ask again', 'Reposer la question')}</button>` : ''}</div>`;
     }
     return h;
@@ -448,19 +448,20 @@ const Chat = (() => {
     return `#/read/${encodeURIComponent(s.doc_id)}?${s.page ? 'p=' + s.page + '&' : ''}from=${encodeURIComponent(here())}`;
   }
   // What a source is, for the filter above an answer's sources: a page (manuals, PDFs, saved pages), a video, an encyclopedia article or a place on the map.
-  const SRC_TYPES = [['page', 'Pages'], ['video', 'Videos'], ['wiki', 'Encyclopedias'], ['place', 'Places']];
+  const SRC_TYPES = [['page', 'Pages', 'Pages'], ['video', 'Videos', 'Vidéos'], ['wiki', 'Encyclopedias', 'Encyclopédies'], ['place', 'Places', 'Lieux']];
   const srcType = s => s.kind === 'video' ? 'video' : s.kind === 'zim' || s.zim ? 'wiki' : s.kind === 'place' ? 'place' : 'page';
   function srcCards(list, compact, type) {
+    const fr = globalThis.document?.documentElement?.lang === 'fr';
     return `<div class="srccards ${compact ? 'compact' : ''}">${list.map(s => {
       let pv;
-      if (s.kind === 'video') pv = `<span class="pv v">${s.thumb ? `<img loading="lazy" alt="" src="${fileUrl(s.thumb)}">` : ''}<span class="pg">${s.t != null ? clock(s.t) : 'video'}</span></span>`;
+      if (s.kind === 'video') pv = `<span class="pv v">${s.thumb ? `<img loading="lazy" alt="" src="${fileUrl(s.thumb)}">` : ''}<span class="pg">${s.t != null ? clock(s.t) : fr ? 'vidéo' : 'video'}</span></span>`;
       else if (s.kind === 'pdf' && s.page) pv = `<span class="pv"><img loading="lazy" alt="" src="/api/page/${encodeURIComponent(s.doc_id)}/${s.page}.png?w=300" onerror="this.remove()"><span class="pg">p. ${s.page}</span></span>`;
       else pv = `<span class="pv w">${ico(s.kind === 'zim' || s.zim ? 'wiki' : s.kind === 'place' ? 'pin' : 'page')}</span>`;
-      const where = s.kind === 'video' ? (s.t != null ? 'at ' + clock(s.t) : '') : s.page ? `page ${s.page}${s.pages ? ' of ' + s.pages : ''}` : '';
+      const where = s.kind === 'video' ? (s.t != null ? (fr ? 'à ' : 'at ') + clock(s.t) : '') : s.page ? `page ${s.page}${s.pages ? (fr ? ' sur ' : ' of ') + s.pages : ''}` : '';
       return `<a class="srccard" href="${esc(srcHref(s))}" id="src-${esc(s.key || '')}" data-type="${srcType(s)}"${type && srcType(s) !== type ? ' hidden' : ''}>${pv}<span class="sc-body">${s.key ? `<span class="sc-key">${esc(s.key.replace(/^S/, ''))}</span>` : ''}<b>${esc(s.title)}</b>
         <small>${esc(s.publisher || '')}${s.year ? ' · ' + esc(s.year) : ''}${where ? ' · ' + where : ''}${s.trust ? ' · ' + esc(s.trust) : ''}</small>
         ${!compact && s.excerpt ? `<span class="sc-ex">“${esc(s.excerpt.slice(0, 220))}${s.excerpt.length > 220 ? '…' : ''}”</span>` : ''}
-        ${s.image ? '<span class="sc-tag">diagram viewed</span>' : ''}</span></a>`;
+        ${s.image ? `<span class="sc-tag">${fr ? 'schéma consulté' : 'diagram viewed'}</span>` : ''}</span></a>`;
     }).join('')}</div>`;
   }
   // Buttons that show one type of source at a time, with how many of each. Only when the sources are of two types or more.
@@ -468,9 +469,10 @@ const Chat = (() => {
     const n = {}; for (const s of list) n[srcType(s)] = (n[srcType(s)] || 0) + 1;
     const types = SRC_TYPES.filter(([t]) => n[t]);
     if (types.length < 2) return '';
+    const fr = globalThis.document?.documentElement?.lang === 'fr';
     const on = type || '';
     const btn = (t, label, count) => `<button type="button" class="chip" data-type="${t}" aria-pressed="${t === on ? 'true' : 'false'}">${label} <small>${count}</small></button>`;
-    return `<div class="srcfilter" role="group" aria-label="Show sources by type"${i != null ? ` data-i="${i}"` : ''}>${btn('', 'All', list.length)}${types.map(([t, label]) => btn(t, label, n[t])).join('')}</div>`;
+    return `<div class="srcfilter" role="group" aria-label="${fr ? 'Afficher les sources par type' : 'Show sources by type'}"${i != null ? ` data-i="${i}"` : ''}>${btn('', fr ? 'Toutes' : 'All', list.length)}${types.map(([t, en, label]) => btn(t, fr ? label : en, n[t])).join('')}</div>`;
   }
   // Show only the cards of one type (or all of them, for ''), in the cards that follow this filter.
   function showType(filter, type) {
@@ -483,6 +485,17 @@ const Chat = (() => {
 
   /* markdown-lite with citation chips; sentences without a citation are marked as the model's own wording */
   function md(text, m) {
+    const fr = globalThis.document?.documentElement?.lang === 'fr';
+    const unlinked = fr ? 'Sans source associée' : 'Not linked to a source';
+    // Recognise both languages even when a saved conversation is reopened in another language.
+    const warnings = [
+      ['reasoning', /(?:my )?own reasoning(?: \(not from the library\))?|raisonnement de l['’]ia(?: \(hors bibliothèque\))?|à partir de ses connaissances/i,
+        'The model’s own reasoning — not from the library', 'Raisonnement de l’IA — hors bibliothèque'],
+      ['missing', /not found in the library|absent de la bibliothèque|hors bibliothèque/i,
+        'Not found in the library', 'Absent de la bibliothèque'],
+      ['disagree', /sources disagree|(?:les )?sources divergent/i,
+        'Sources disagree', 'Les sources divergent'],
+    ];
     const keys = new Set((m.cited || m.sources || []).map(s => s.key));
     const cite = k => keys.has(k) || !m.cited ? `<a class="cite" href="#src-${k}" data-key="${k}" title="Source ${k}">${k.replace(/^S/, '')}</a>` : '';
     const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|\W)\*(?!\s)(.+?)\*(?=\W|$)/g, '$1<em>$2</em>')
@@ -506,7 +519,7 @@ const Chat = (() => {
       if (!table) return;
       const head = table.length > 1 && SEP.test(table[1]) ? cells(table[0]) : null, rows = table.slice(head ? 2 : 0).filter(r => !SEP.test(r)).map(cells);
       const cited = section !== 'main' || m.running || /\[[SM]\d+\]/.test(table.join(' ') + ' ' + before);
-      const no = cited ? '' : ' title="Not linked to a source"', width = head ? head.length : (rows[0] || []).length;
+      const no = cited ? '' : ` title="${unlinked}"`, width = head ? head.length : (rows[0] || []).length;
       // A row with more or fewer cells than the header would put numbers under the wrong heading, so show the lines as written.
       if (rows.some(r => r.length !== width)) out += `<p class="ans-raw${cited ? '' : ' uncited'}"${no}>${table.map(inline).join('<br>')}</p>`;
       else out += `<div class="ans-table${cited ? '' : ' uncited'}"${no}><table>${head ? `<thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -514,7 +527,7 @@ const Chat = (() => {
     };
     const mark = raw => {  // wrap sentences that carry no citation (main sections only)
       if (section !== 'main' || m.running) return inline(raw);
-      return raw.split(/(?<=[.!?])\s+(?=[A-Z(“"])/).map(sn => /\[[SM]\d+\]/.test(sn) || sn.replace(/\*|_/g, '').trim().length < 28 || /:$/.test(sn.trim()) ? inline(sn) : `<span class="uncited" title="Not linked to a source">${inline(sn)}</span>`).join(' ');
+      return raw.split(/(?<=[.!?])\s+(?=[A-Z(“"])/).map(sn => /\[[SM]\d+\]/.test(sn) || sn.replace(/\*|_/g, '').trim().length < 28 || /:$/.test(sn.trim()) ? inline(sn) : `<span class="uncited" title="${unlinked}">${inline(sn)}</span>`).join(' ');
     };
     for (let ln of lines) {
       const t = ln.trim();
@@ -524,12 +537,19 @@ const Chat = (() => {
       before = t;
       const head = /^#{1,4}\s+(.*)$/.exec(t) || /^\*\*([^*]+:)\*\*$/.exec(t) || /^\*\*([^*]+)\*\*:?$/.exec(t);
       const hText = head ? head[1] : '';
-      const sec = /not found in the library/i.test(t) ? 'missing' : /sources disagree/i.test(t) ? 'disagree' : /own reasoning/i.test(t) ? 'reasoning' : null;
-      if (sec || head) {
+      const warning = warnings.find(([, pattern]) => pattern.test(t));
+      if (warning || head) {
         close();
-        if (out.includes('<div class="sec-')) out += '</div>';
-        section = sec || (head ? 'main' : section);
-        if (sec) { out += `<div class="sec-${sec}"><h4>${sec === 'missing' ? 'Not found in the library' : sec === 'disagree' ? 'Sources disagree' : 'The model’s own reasoning — not from the library'}</h4>`; const rest = t.replace(/^[#*\s]*(not found in the library|sources disagree|my own reasoning \(not from the library\)|my own reasoning)[:*\s]*/i, ''); if (rest) out += `<p>${inline(rest)}</p>`; continue }
+        if (section !== 'main') out += '</div>';
+        section = warning ? warning[0] : 'main';
+        if (warning) {
+          const [, pattern, en, translated] = warning;
+          out += `<div class="sec-${section}"><h4>${fr ? translated : en}</h4>`;
+          const title = t.replace(/^[#*\s]*/, ''), match = pattern.exec(title);
+          const rest = match.index === 0 ? title.slice(match[0].length).replace(/^[:*\s]*/, '') : t;
+          if (rest) out += `<p>${inline(rest)}</p>`;
+          continue;
+        }
         out += `<h4>${inline(hText.replace(/:$/, ''))}</h4>`; continue;
       }
       const ul = /^[-*•]\s+(.*)$/.exec(t), ol = /^(\d+)[.)]\s+(.*)$/.exec(t);
@@ -541,17 +561,17 @@ const Chat = (() => {
       close(); out += `<p>${mark(t)}</p>`;
     }
     flush(); close();
-    if (out.includes('<div class="sec-')) out += '</div>';
+    if (section !== 'main') out += '</div>';
     return out;
   }
 
   function wire(el) {
     $$('[data-act]', el).forEach(b => b.onclick = () => {
       const i = +b.dataset.i, m = cur.messages[i];
-      if (b.dataset.act === 'copy') { navigator.clipboard?.writeText(plain(m)).then(() => toast('Copied'), () => toast('Couldn’t copy')) }
+      if (b.dataset.act === 'copy') { navigator.clipboard?.writeText(plain(m)).then(() => toast(tr('Copied', 'Copié')), () => toast(tr('Couldn’t copy', 'Copie impossible'))) }
       if (b.dataset.act === 'save') {
         const q = cur.messages[i - 1]?.content || cur.title;
-        toggleSave({ key: `a:${cur.id}:${i}`, title: 'Answer: ' + q.slice(0, 80), href: '#/ask/' + cur.id, sub: `${(m.cited || []).length} sources · ${new Date().toLocaleDateString()}` }, null);
+        toggleSave({ key: `a:${cur.id}:${i}`, title: tr('Answer: ', 'Réponse — ') + q.slice(0, 80), href: '#/ask/' + cur.id, sub: `${(m.cited || []).length} sources · ${new Date().toLocaleDateString()}` }, null);
       }
       if (b.dataset.act === 'export') exportChat(cur);
       if (b.dataset.act === 'retry') { const q = cur.messages[cur.messages.length - 2]?.content; cur.messages.splice(-2, 2); send(q) }
@@ -564,17 +584,20 @@ const Chat = (() => {
   function plain(m) {
     const map = Object.fromEntries((m.cited || []).map(s => [s.key, s]));
     let t = m.content.replace(/\[([SM]\d+)\]/g, (_, k) => map[k] ? `[${k.replace(/^S/, '')}]` : '');
-    if ((m.cited || []).length) t += '\n\nSources:\n' + m.cited.map(s => `[${s.key.replace(/^S/, '')}] ${s.title} — ${s.publisher || ''}${s.year ? ', ' + s.year : ''}${s.page ? ', page ' + s.page : ''}${s.t != null ? ', at ' + clock(s.t) : ''}  ${location.origin}/${srcHref(s).replace(/&?from=[^&]*/, '')}`).join('\n');
+    if ((m.cited || []).length) t += '\n\nSources:\n' + m.cited.map(s => `[${s.key.replace(/^S/, '')}] ${s.title} — ${s.publisher || ''}${s.year ? ', ' + s.year : ''}${s.page ? ', page ' + s.page : ''}${s.t != null ? tr(', at ', ', à ') + clock(s.t) : ''}  ${location.origin}/${srcHref(s).replace(/&?from=[^&]*/, '')}`).join('\n');
     return t;
   }
   function exportChat(c) {
-    let md = `# ${c.title}\n\nExported from Lastbook (offline library) on ${new Date().toLocaleString()}.\nAnswers were written by a local AI model from the library's documents. Check the linked pages; get trained help for anything serious.\n`;
-    for (const m of c.messages) md += m.role === 'user' ? `\n## Question\n\n${m.content}\n` : `\n## Answer\n\n${m.content ? plain(m) : '(no answer: ' + (m.error || 'stopped') + ')'}\n`;
+    const date = new Date().toLocaleString(french() ? 'fr-FR' : undefined);
+    let md = `# ${c.title}\n\n` + tr(
+      `Exported from Lastbook (offline library) on ${date}.\nAnswers were written by a local AI model from the library's documents. Check the linked pages; get trained help for anything serious.\n`,
+      `Exporté de Lastbook (bibliothèque hors ligne) le ${date}.\nL’IA locale a rédigé ces réponses à partir des documents de la bibliothèque. Vérifiez les pages citées et demandez une aide qualifiée en cas de problème grave.\n`);
+    for (const m of c.messages) md += m.role === 'user' ? `\n## Question\n\n${m.content}\n` : `\n## ${tr('Answer', 'Réponse')}\n\n${m.content ? plain(m) : tr('(no answer: ', '(sans réponse — ') + (m.error || tr('stopped', 'arrêt')) + ')'}\n`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
     a.download = `survival-chat-${new Date().toISOString().slice(0, 10)}.md`;
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 500);
-    toast('Saved as a file on this device');
+    toast(tr('Saved as a file on this device', 'Fichier enregistré sur cet appareil.'));
   }
   // Earlier answers' [S#] keys only mean something inside their own turn; give the model readable references instead.
   function history_(c) {
@@ -626,9 +649,9 @@ const Chat = (() => {
     const redraw = throttle(() => { if (cur === c) { const was = look(); updateBot(idx); keep(was) } }, 80);
     try {
       const st = await getStatus();
-      if (!st.online) throw Object.assign(new Error('offline'), { offline: true, why: st.local ? localLine(st.local)[1] : st.server && `The model server at ${st.server.address} is not answering. Check that it is running.` });
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history_(c).slice(0, -1).concat([{ role: 'user', content: text }]), about: c.about }), signal: ctl.signal });
-      if (!r.ok || !r.body) throw new Error('The server refused the question (' + r.status + ').');
+      if (!st.online) throw Object.assign(new Error('offline'), { offline: true, why: st.local ? localLine(st.local)[1] : st.server && tr(`The model server at ${st.server.address} is not answering. Check that it is running.`, `Le serveur du modèle à l’adresse ${st.server.address} ne répond pas. Vérifiez qu’il est en marche.`) });
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history_(c).slice(0, -1).concat([{ role: 'user', content: text }]), about: c.about, lang: tr('en', 'fr') }), signal: ctl.signal });
+      if (!r.ok || !r.body) throw new Error(tr('The server refused the question (', 'Le serveur a refusé la question (') + r.status + ').');
       const rd = r.body.getReader(), dec = new TextDecoder();
       let buf = '';
       for (;;) {
@@ -644,16 +667,16 @@ const Chat = (() => {
           redraw();
         }
       }
-      if (m.running && !m.content && !m.error) m.error = 'The answer stopped unexpectedly.';
+      if (m.running && !m.content && !m.error) m.error = tr('The answer stopped unexpectedly.', 'La réponse s’est interrompue de façon inattendue.');
       if (m.offline && !m.fallback) await fallback(m, text);   // the model went away: the matching pages, before the answer is saved and drawn
     } catch (e) {
-      if (e.name === 'AbortError') { m.stopped = true; if (!m.content) m.error = 'Stopped.' }
+      if (e.name === 'AbortError') { m.stopped = true; if (!m.content) m.error = tr('Stopped.', 'Réponse arrêtée.') }
       else if (e.offline || /model_unavailable/.test(e.message)) { m.offline = true; m.error = e.why || tr('The local assistant model isn’t running right now.', 'Le modèle de l’assistant local est arrêté.'); await fallback(m, text) }
       else m.error = e instanceof TypeError ? tr('The connection was lost before the answer finished.', 'La connexion a été interrompue pendant la réponse.') : e.message || tr('Something went wrong.', 'Une erreur s’est produite.');   // the browser's own words ("network error") say nothing to the person
     }
     seen.forEach(t => removeEventListener(t, up, { passive: true }));
     m.running = false; delete m.state;
-    if (m.stopped && m.content) m.content += '\n\n(Stopped.)';
+    if (m.stopped && m.content) m.content += tr('\n\n(Stopped.)', '\n\n(Réponse arrêtée.)');
     // Stopped or cut off by an error, the `done` event never arrives, so `cited` would be empty and the finished view
     // would say the answer is unverified. Keep the sources already received.
     if (m.content && m.cited == null && (m.sources || []).length) m.cited = m.sources;
@@ -671,15 +694,18 @@ const Chat = (() => {
     else if (ev.type === 'reset') m.content = '';
     else if (ev.type === 'done') { m.content = ev.answer; m.cited = ev.sources; m.consulted = ev.consulted; m.invalid = ev.invalid; m.latency = ev.latency; m.content = m.content.replace(/\[([SM]\d+)\]/g, (x, k) => (ev.invalid || []).includes(k) ? '' : x) }
     else if (ev.type === 'error') {
-      if (ev.error === 'model_unavailable') { m.offline = true; m.error = ev.text }
-      else { m.error = ev.text; if (ev.sources) m.fallback = ev.sources.slice(0, 8) }
+      if (ev.error === 'model_unavailable') { m.offline = true; m.error = tr(ev.text, 'Le modèle de l’assistant local ne répond pas.') }
+      else {
+        m.error = tr(ev.text, ev.error === 'empty' ? 'L’IA n’a pas produit de réponse.' : 'Une erreur a interrompu la réponse de l’assistant.');
+        if (ev.sources) m.fallback = ev.sources.slice(0, 8);
+      }
     }
     else if (ev.type === 'stopped') m.stopped = true;
   }
   async function fallback(m, q) {
     // the server reads the first 200 characters only, and a whole long question would make the address too long to send
-    try { const d = await api('/api/retrieve?q=' + encodeURIComponent([...q].slice(0, 200).join('')) + '&k=8'); m.fallback = d.results.map((r, i) => ({ ...r, key: '' })); if (!m.fallback.length) m.error += ' The library search also found nothing for this question.' }
-    catch { m.fallback = []; m.error += ' The library search did not work either.' }
+    try { const d = await api('/api/retrieve?q=' + encodeURIComponent([...q].slice(0, 200).join('')) + '&k=8'); m.fallback = d.results.map((r, i) => ({ ...r, key: '' })); if (!m.fallback.length) m.error += tr(' The library search also found nothing for this question.', ' La recherche dans la bibliothèque n’a donné aucun résultat.') }
+    catch { m.fallback = []; m.error += tr(' The library search did not work either.', ' La recherche dans la bibliothèque a également échoué.') }
   }
   function stop() { if (cur && live[cur.id]) live[cur.id].abort() }
   function setBusy(on) {

@@ -151,6 +151,9 @@ QUESTIONS = [
     ('outils', 'repair/first-tools'),
     ('bricolage', 'repair/first-tools'),
     ('robinet qui goutte', 'repair/plumbing'),
+    ('15', 'hurt/numeros-urgence'),
+    ('17', 'hurt/numeros-urgence'),
+    ('18', 'hurt/numeros-urgence'),
     ('112', 'hurt/numeros-urgence'),
     ('114', 'hurt/numeros-urgence'),
     ('196', 'hurt/numeros-urgence'),
@@ -391,7 +394,7 @@ class FrenchSafety(unittest.TestCase):
 
     def test_emergency_numbers(self):
         first = self.first_limits('hurt')
-        for n in ('15', '18', '112', '114', '196'):
+        for n in ('15', '17', '18', '112', '114', '196'):
             self.assertRegex(first, rf'\b{n}\b')
         for n in ('02 41 48 21 21', '0800 59 59 59', '01 40 05 48 48'):
             self.assertIn(n, self.text['hurt'])
@@ -480,14 +483,6 @@ class FrenchSearch(unittest.TestCase):
             for (q, wrong), got in zip(NOT_FIRST, self.rank([q for q, _ in NOT_FIRST], setup)):
                 with self.subTest(setup=setup, q=q):
                     self.assertNotEqual(got[:1], [wrong])
-
-    def test_two_digit_numbers_alone_find_nothing_yet(self):
-        """web/words.js drops words of two letters or digits, so "15" alone finds nothing, whatever the guides say.
-
-        When words.js keeps them, this test fails: move the three numbers to QUESTIONS (hurt/numeros-urgence).
-        """
-        for setup in self.setups:
-            self.assertEqual(self.rank(['15', '17', '18'], setup), [[], [], []])
 
 
 if __name__ == '__main__':

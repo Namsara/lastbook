@@ -171,9 +171,18 @@ class Browser(unittest.TestCase):
         self.language_file.write_text('{"language":"fr"}', encoding='utf-8')
         self.configure_setup(current=DATA)
         with serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
-            page.goto(origin + '/#/guides')
+            page.goto(origin + '/')
             expect(page.locator('.emergency h2')).to_have_text('Numéros d’urgence — France')
             expect(page.locator('.emergency strong').first).to_have_text('112')
+            expect(page.locator('.emergency')).to_contain_text('Toutes urgences, partout en Europe')
+            expect(page.locator('.emergency')).to_contain_text('Par SMS, si vous ne pouvez pas parler ou entendre')
+            expect(page.locator('.emergency')).to_contain_text('02 41 48 21 21 Centre antipoison Angers (toute la Normandie)')
+            page.locator('.emergency summary').click()
+            expect(page.locator('.emergency')).to_contain_text('116 117 Médecin de garde (soir, week-end)')
+            for width in (360, 1280):
+                page.set_viewport_size(dict(width=width, height=850))
+                self.assertTrue(page.locator('.emergency strong').evaluate_all(
+                    'numbers => numbers.every(n => n.scrollWidth <= n.clientWidth && n.parentNode.scrollWidth <= n.parentNode.clientWidth)'))
             expect(page.locator('.emergency details')).to_contain_text('Enfance en danger')
             expect(page.locator('#bigQ')).to_have_attribute('placeholder', 'Ex. faire bouillir de l’eau, coupure, panne de courant')
             for path, heading in [('videos', 'Vidéos'), ('encyclopedias', 'Encyclopédies'),
@@ -183,6 +192,37 @@ class Browser(unittest.TestCase):
                 expect(page.locator('main h1')).to_have_text(heading)
             expect(page.locator('#layers-btn')).to_contain_text('Couches')
             expect(page.locator('#pq')).to_have_attribute('placeholder', 'Rechercher une adresse, ville ou code postal')
+
+    def test_english_home_still_opens_videos(self):
+        self.configure_setup(current=DATA)
+        with serve(server, self.language_file) as (origin, http), self.page(origin, http) as page:
+            page.goto(origin + '/')
+            expect(page.locator('main h1')).to_have_text('Videos')
+
+    def test_chat_language_and_warning_sections(self):
+        self.configure_setup(current=DATA)
+        answer = ("## Absent de la bibliothèque\nA\n**Raisonnement de l’IA :** B\n"
+                  "Hors bibliothèque : C\nÀ partir de ses connaissances : D\n"
+                  "Not found in the library: E\nMy own reasoning (not from the library): F\n"
+                  "Les sources divergent : G\nSources disagree: H")
+        event = dict(type='done', answer=answer, sources=[], consulted=[], invalid=[])
+        with serve() as (origin, http):
+            for lang in ('fr', 'en'):
+                with self.page(origin, http) as page:
+                    page.route('**/api/assistant/status', lambda r: r.fulfill(json={'online': True}))
+                    page.route('**/api/chat', lambda r: r.fulfill(content_type='text/event-stream',
+                                                               body='data: ' + json.dumps(event) + '\n\n'))
+                    page.goto(origin + '/?lang=' + lang + '#/ask')
+                    expect(page.locator('html')).to_have_attribute('lang', lang)
+                    page.fill('#chatIn', 'Question')
+                    with page.expect_request('**/api/chat') as request:
+                        page.press('#chatIn', 'Enter')
+                    self.assertEqual(request.value.post_data_json['lang'], lang)
+                    expect(page.locator('.sec-missing p')).to_have_text(['A', 'C', 'E'])
+                    expect(page.locator('.sec-reasoning p')).to_have_text(['B', 'D', 'F'])
+                    expect(page.locator('.sec-disagree p')).to_have_text(['G', 'H'])
+                    expect(page.locator('.sec-missing h4').first).to_have_text(
+                        'Absent de la bibliothèque' if lang == 'fr' else 'Not found in the library')
 
     def test_french_map_and_archives_in_both_languages(self):
         names = ['wikipedia_fr_medicine.zim', 'ifixit_fr_all.zim', 'diy.stackexchange.com_en.zim',

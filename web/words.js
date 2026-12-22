@@ -276,6 +276,12 @@
     return { hit, also: words.filter(w => !kept.includes(w) && !plain(w)) };
   }
   function rankTopics(q, topics, stop) {
+    // Two-digit words are normally dropped. Only the French guide has this choice.
+    if (['15', '17', '18'].includes(String(q).trim())) {
+      const t = topics?.find(t => t.id === 'hurt');
+      const c = t?.choices?.find(c => c.id === 'numeros-urgence');
+      if (c) return [{ t, c, s: 1 }];
+    }
     const words = queryWords(q, stop);
     if (!words.length || !topics) return [];
     const all = splitWords(q);

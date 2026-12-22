@@ -43,7 +43,7 @@ class Map(ux_harness.LibraryTest):
         if metric:
             detail.update(crop_ha=10, perennial_ha=15.01)
         area = '10 ha' if metric else '25 acres'
-        nearby = dict(apple, km=3.22, dir='N', detail=f'Apples · about {area} in this block')
+        nearby = dict(apple, km=3.22, dir='north-west', detail=f'Apples · about {area} in this block')
         page.route('**/api/map/info', lambda r: r.fulfill(json=info))
         page.route('**/api/map/tile/**', lambda r: r.fulfill(json={'layers': {}}))
         page.route('**/api/map/pins?*', lambda r: r.fulfill(json={'points': []}))
@@ -90,6 +90,7 @@ class Map(ux_harness.LibraryTest):
 
     def test_normandy_crop_cards(self):
         page = self.crop_map(True, 'https://geoservices.ign.fr/rpg', 'IGN/ASP, RPG 2025')
+        expect(page.locator('#near')).to_contain_text('north-west')
         self.check_crop_cards(page, 'IGN/ASP, RPG 2025. Farmers declared these parcels. Public access is unverified. '
                               'Private farmland — ask first.', 'Declaration year', 'Crop area in this block (ha)')
 
@@ -97,6 +98,7 @@ class Map(ux_harness.LibraryTest):
         page = self.crop_map(True, 'https://geoservices.ign.fr/rpg', 'IGN/ASP, RPG 2025', 'fr')
         expect(page.locator('.maphead')).to_contain_text('Carte routière hors ligne au 24/11/2026')
         expect(page.locator('#near')).to_contain_text('Pommes')
+        expect(page.locator('#near')).to_contain_text('nord-ouest')
         self.check_crop_cards(page, 'IGN/ASP, RPG 2025. Parcelles déclarées par les agriculteurs. '
                               'Accès public non vérifié. Terrain privé — demander avant.',
                               'Année de déclaration', 'Surface cultivée dans ce bloc (ha)', 'Pommes · environ 10 ha dans ce bloc')

@@ -1,7 +1,7 @@
 {
   "water": {
     "missing": [
-      "Les PDF et vidéos du pack Small sont en anglais. Ils sont complétés par le kit Kiwix en français et par les PDF officiels français, quand ils sont installés.",
+      "Les PDF et vidéos du pack Small sont en anglais. Le kit Kiwix les complète en français. Ouvrez le dossier Survie-FR dans le Finder pour consulter les PDF officiels français téléchargés par le kit.",
       "Aucune dose de Javel pour l'eau à boire n'est donnée ici pour la Javel française (environ 2,6 %, ou 9,6 % en berlingot à diluer). Les doses des manuels supposent une Javel américaine de 5 à 6 % : ne les recopiez pas. Faites bouillir, ou utilisez des pastilles selon leur notice.",
       "Pas de consigne de votre distributeur d'eau, de votre mairie ni de l'agence régionale de santé de Normandie : écoutez la radio et suivez la mairie.",
       "Pas de source sur la pollution de la Seine, de l'Orne ou des ports normands, ni sur la durée pendant laquelle l'eau coule encore dans les étages sans électricité."
@@ -37,8 +37,8 @@
   },
   "hurt": {
     "missing": [
-      "Les manuels et vidéos cités sont en anglais et citent parfois des numéros américains ou britanniques. En France : 15, 18, 112, 114 par SMS, 196 en mer.",
-      "Le texte complet des recommandations françaises de premiers secours (PSC, juillet 2026) n'est pas dans le pack Small. Ce guide en reprend l'essentiel ; ajoutez le PDF officiel.",
+      "Les manuels et vidéos cités sont en anglais et citent parfois des numéros américains ou britanniques. En France : 15, 17, 18, 112, 114 par SMS, 196 en mer.",
+      "Le pack Small ne contient pas les recommandations françaises de premiers secours complètes (PSC, juillet 2026). Ouvrez le dossier Survie-FR dans le Finder pour consulter les PDF officiels téléchargés par le kit.",
       "Pas de fiche française sur l'hypothermie, les tiques ou la vipère : ces parties s'appuient sur la Croix-Rouge internationale et sur des conseils d'agences de santé.",
       "Pas de méthode simple, écrite pour le public, pour trier de nombreux blessés."
     ],
@@ -95,7 +95,7 @@
     "missing": [
       "Les plans d'urgence (PPI) de Flamanville, Paluel, Penly, La Hague et des usines Seveso ne sont pas dans le pack Small. Demandez à l'avance la brochure de votre commune et notez si vous êtes dans une zone.",
       "Pas de carte des zones de submersion, de crue ou de falaise : la mairie a le document sur les risques de la commune (DICRIM).",
-      "Le guide officiel français « Tous responsables » (SGDSN) est à ajouter en PDF ; les fiches citées ici sont américaines et en anglais.",
+      "Les fiches citées ici sont américaines et en anglais. Ouvrez le dossier Survie-FR dans le Finder pour retrouver le guide français « Tous responsables » (SGDSN) si le kit l’a téléchargé.",
       "Pas de consigne pour quitter un train, un tunnel ou un bac de Seine en cas d'urgence."
     ],
     "disagree": [
