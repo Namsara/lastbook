@@ -1,0 +1,530 @@
+{
+  "id": "repair",
+  "mode": "learn",
+  "title": "Réparer et bricoler",
+  "short": "Outils, affûtage, plomberie, bois, petit moteur, soudure, petites constructions",
+  "intro": "Un parcours pour réparer et fabriquer avec un petit atelier : sécurité et outils à main, affûtage, petites réparations, bois, moteurs, métal et constructions simples. En France, les prises sont en 230 V et 50 Hz. Les manuels cités sont américains, en anglais, avec des mesures en pouces (1 pouce = 25,4 mm).",
+  "keywords": [
+    "réparer",
+    "réparation",
+    "bricolage",
+    "bricoler",
+    "outil",
+    "outils",
+    "outils à main",
+    "boîte à outils",
+    "atelier",
+    "garage",
+    "marteau",
+    "tournevis",
+    "clé",
+    "pince",
+    "perceuse",
+    "scie",
+    "hache",
+    "ciseau à bois",
+    "couteau",
+    "affûter",
+    "aiguiser",
+    "lame",
+    "plomberie",
+    "fuite d'eau",
+    "joint",
+    "chasse d'eau",
+    "chauffe-eau",
+    "menuiserie",
+    "bois",
+    "établi",
+    "planche",
+    "petit moteur",
+    "tondeuse",
+    "tronçonneuse",
+    "motoculteur",
+    "carburateur",
+    "bougie",
+    "soudure",
+    "souder",
+    "métal",
+    "construire",
+    "cabane",
+    "bac à compost",
+    "serre",
+    "plan",
+    "sécurité",
+    "gants",
+    "lunettes",
+    "230 V",
+    "amiante",
+    "repair",
+    "tools",
+    "plumbing",
+    "sharpen",
+    "welding"
+  ],
+  "choices": [
+    {
+      "id": "first-tools",
+      "label": "Quels outils avoir et comment s'en servir ?",
+      "hint": "Outils à main de base, boîte à outils, bricolage, débuter, réparer",
+      "read": [
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 13,
+          "label": "Choisir et utiliser les outils courants (en anglais)",
+          "note": "Manuel militaire américain ancien : un chapitre par outil, usage, soin et sécurité."
+        },
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 16,
+          "label": "Les bonnes habitudes (en anglais)",
+          "note": "Ranger, garder en bon état, ne pas utiliser un outil abîmé."
+        },
+        {
+          "doc": "mfg2-7e54a5d6ccd6e584",
+          "page": 11,
+          "label": "Outils à main dehors sans danger (en anglais)",
+          "note": "Outils tranchants, protections, contrôle des manches, transport."
+        }
+      ]
+    },
+    {
+      "id": "dull",
+      "label": "Affûter une lame qui ne coupe plus",
+      "hint": "Aiguiser couteau, ciseau à bois, hache, scie, binette",
+      "read": [
+        {
+          "doc": "mfg2-7e54a5d6ccd6e584",
+          "page": 49,
+          "label": "Comment marche l'affûtage (en anglais)",
+          "note": "Limer, enlever le fil, polir ; mettre des gants."
+        },
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 189,
+          "label": "Meules et pierres à aiguiser (en anglais)",
+          "note": "Types, usage et entretien."
+        },
+        {
+          "doc": "video-GN4yr7vp4I4",
+          "label": "Vidéo : préparer et affûter un ciseau à bois (en anglais)",
+          "note": "Un ébéniste montre comment le rendre vraiment tranchant ; sous-titres."
+        }
+      ]
+    },
+    {
+      "id": "plumbing",
+      "label": "Robinet qui goutte ou chasse d'eau qui coule",
+      "hint": "Plomberie, fuite sous l'évier, changer un joint, fermer l'arrivée",
+      "read": [
+        {
+          "doc": "eng-cc45c31a68f597a7",
+          "page": 354,
+          "label": "Changer le joint d'un robinet (en anglais)",
+          "note": "Couper l'eau, remplacer le joint, vérifier le siège (2014). Tailles américaines : prenez le vieux joint en modèle."
+        },
+        {
+          "doc": "eng-cc45c31a68f597a7",
+          "page": 350,
+          "label": "Réparer une chasse d'eau qui coule (en anglais)",
+          "note": "Pannes du robinet flotteur et du clapet, et quoi vérifier d'abord."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 177,
+          "label": "Trouver et étiqueter l'arrivée de gaz (en anglais)",
+          "note": "Vannes américaines ; en France, seul un professionnel remet le gaz."
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "label": "Un moteur ne démarre pas",
+      "hint": "Moteur qui cale ou s'étouffe, tondeuse, motoculteur, tronçonneuse, groupe électrogène en panne, carburateur, essence vieille",
+      "read": [
+        {
+          "doc": "equipment-be25c3a8d8c92c7d",
+          "page": 15,
+          "label": "Causes et remèdes (en anglais)",
+          "note": "Tableau du manuel Honda GX : robinet d'essence, starter, interrupteur, huile, vieille essence."
+        },
+        {
+          "doc": "video-Pb4he2F4ZEw",
+          "label": "Vidéo : le petit filtre caché du carburateur (en anglais)",
+          "note": "Un réparateur montre une grille qui se bouche ; sous-titres."
+        },
+        {
+          "doc": "video-yBU86SYFjQE",
+          "label": "Vidéo : nettoyer un carburateur de tondeuse (en anglais)",
+          "note": "Moteur qui s'arrête après l'hiver ; sous-titres."
+        }
+      ]
+    },
+    {
+      "id": "weld",
+      "label": "Apprendre à souder",
+      "hint": "Soudure à l'arc, électrode, MIG, réparer du métal",
+      "read": [
+        {
+          "doc": "eng-7101623c5f0a1152",
+          "page": 70,
+          "label": "Protéger ses yeux et son visage (en anglais)",
+          "note": "Pourquoi les accidents arrivent, masques et lunettes. Manuel ancien."
+        },
+        {
+          "doc": "manual-5ade034087acdc5b",
+          "page": 6,
+          "label": "Les dangers listés par un fabricant (en anglais)",
+          "note": "Fumées, feu, bidons ayant contenu du carburant, vêtements, espaces fermés."
+        },
+        {
+          "doc": "video-4MKuUICV6-c",
+          "label": "Vidéo : débuter à l'électrode (en anglais)",
+          "note": "Présentation de la soudure à l'arc et des électrodes ; sous-titres."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Construire un établi, un bac ou une cabane",
+      "hint": "Établi, bac à compost, châssis, serre, remise de jardin, plan",
+      "read": [
+        {
+          "doc": "eng-f547be2abcd61da0",
+          "page": 1,
+          "label": "Plan : établi de menuisier (1952) (en anglais)",
+          "note": "Dessin d'un établi de 2,40 m avec tiroir. Image seulement, mesures en pouces."
+        },
+        {
+          "doc": "eng-9415fc58b55ed367",
+          "page": 1,
+          "label": "Plan : compost à trois bacs (1990) (en anglais)",
+          "note": "Matériaux et tailles. Image seulement, mesures en pouces."
+        },
+        {
+          "doc": "eng-1119bce64d71b642",
+          "page": 1,
+          "label": "Plan : châssis et serre en plastique (en anglais)",
+          "note": "Petit châssis et structure de serre. Image seulement."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Électricité en France : 230 V et 50 Hz, mortel. Coupez le disjoncteur, vérifiez avec un testeur, et laissez le tableau à un électricien. Un outil américain en 120 V ne se branche pas sur nos prises."
+    },
+    {
+      "text": "Maison construite avant 1997 : plaques ondulées, dalles ou colles peuvent contenir de l'amiante. Ne percez pas, ne poncez pas, ne cassez pas. Demandez un professionnel."
+    },
+    {
+      "text": "Blessure grave avec un outil : appuyez fort sur la plaie et appelez le 15 ou le 112. Un objet planté reste en place."
+    },
+    {
+      "text": "Après une tempête, ne montez pas sur un toit et ne coupez pas un arbre couché près d'un câble électrique."
+    },
+    {
+      "doc": "med-187cde78ec741eb1",
+      "page": 2,
+      "text": "Ne débloquez pas vous-même l'intérieur d'une machine si vous n'êtes pas formé à la couper complètement."
+    },
+    {
+      "doc": "med-187cde78ec741eb1",
+      "page": 13,
+      "text": "La plupart des blessures par machine sont très graves : il faut un soignant tout de suite."
+    },
+    {
+      "doc": "equipment-be25c3a8d8c92c7d",
+      "page": 2,
+      "text": "Un moteur dégage du monoxyde de carbone, un poison sans odeur : jamais à l'intérieur ni sans bonne aération."
+    },
+    {
+      "doc": "equipment-be25c3a8d8c92c7d",
+      "page": 8,
+      "text": "L'essence prend feu et explose facilement : arrêtez le moteur et laissez refroidir avant d'y toucher."
+    },
+    {
+      "doc": "manual-5ade034087acdc5b",
+      "page": 5,
+      "text": "Selon le fabricant, seule une personne qualifiée installe, utilise et répare un poste à souder."
+    },
+    {
+      "doc": "manual-5ade034087acdc5b",
+      "page": 6,
+      "text": "Ne soudez jamais un bidon, une cuve ou un tuyau fermé, ni un récipient ayant contenu un produit inflammable."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 177,
+      "text": "Seul un professionnel remet le gaz après une coupure."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 33,
+      "text": "Raccords de gaz et d'eau d'un chauffe-eau : faites appel à un plombier."
+    },
+    {
+      "doc": "eng-9415fc58b55ed367",
+      "page": 2,
+      "text": "Ces plans de ferme sont des idées : ils ne suivent pas forcément les règles actuelles, encore moins les règles françaises."
+    },
+    {
+      "doc": "mfg2-7e54a5d6ccd6e584",
+      "page": 11,
+      "text": "La grande scie à deux mains demande une formation ; abattre un arbre est un travail encore plus dangereux."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "med-4453675fb0dcc5d9",
+      "page": 3,
+      "label": "Protéger ses yeux (en anglais)",
+      "note": "Lunettes, masque, écran, et rincer les yeux après un produit ou de la poussière."
+    },
+    {
+      "doc": "med-683f49e28486c712",
+      "page": 1,
+      "label": "La poussière de ponçage et de coupe (en anglais)",
+      "note": "Pourquoi elle est nocive, comment elle rentre à la maison, signes qu'il y en a trop."
+    },
+    {
+      "doc": "eng-cea09c7220cd4bd0",
+      "page": 17,
+      "label": "Outils électriques : les règles (en anglais)",
+      "note": "Vérifier, brancher, utiliser et débloquer sans danger."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 32,
+      "label": "Bien fixer son chauffe-eau (en anglais)",
+      "note": "Pourquoi un ballon mal fixé fuit ou met le feu lors d'un séisme."
+    },
+    {
+      "doc": "equipment-be25c3a8d8c92c7d",
+      "page": 7,
+      "label": "Calendrier d'entretien d'un petit moteur (en anglais)",
+      "note": "Huile, filtre à air, contrôles et sécurité (Honda GX)."
+    },
+    {
+      "doc": "mfg2-cb2a3ad19507d419",
+      "label": "Entretenir une hache (en anglais)",
+      "note": "Tête, manche, affûtage et nettoyage."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "eng-cea09c7220cd4bd0",
+      "label": "Les outils et leurs usages (en anglais)",
+      "note": "Mesure, marteaux, clés, scies, limes, rabots, tuyaux. Manuel ancien : vérifiez les règles de sécurité actuelles."
+    },
+    {
+      "doc": "mfg2-7e54a5d6ccd6e584",
+      "label": "Outils à main pour les sentiers (2005) (en anglais)",
+      "note": "Scies, haches, outils pour creuser, affûtage, manches."
+    },
+    {
+      "doc": "eng-cc45c31a68f597a7",
+      "label": "Pompes, compresseurs et plomberie (2014) (en anglais)",
+      "note": "Gros manuel de formation militaire : tuyaux, appareils, chauffe-eau, évacuations."
+    },
+    {
+      "doc": "eng-42d38799b35ced71",
+      "label": "Le manuel du bois (2021) (en anglais)",
+      "note": "Propriétés, séchage, fixations, pourriture. Niveau avancé."
+    },
+    {
+      "doc": "eng-7101623c5f0a1152",
+      "label": "Métaux et soudure (en anglais)",
+      "note": "Métaux, découpe, soudure au gaz et à l'arc. Ancien : vérifiez la sécurité actuelle."
+    },
+    {
+      "doc": "eng-bf541a1af196373d",
+      "label": "Réparer des machines (en anglais)",
+      "note": "Atelier, mesure, traçage, puis machines-outils. Ancien, niveau avancé."
+    },
+    {
+      "doc": "video-syLzcxqLLIA",
+      "label": "Vidéo : le travail du bois à la main (30 min) (en anglais)",
+      "note": "Un ébéniste explique comment travailler surtout avec des outils à main."
+    },
+    {
+      "doc": "video-DEDHR-Nst6E",
+      "label": "Vidéo : les bases de la soudure MIG (en anglais)",
+      "note": "Positions, essais sur des chutes, protections."
+    },
+    {
+      "doc": "eng-9f4dc094f379d06b",
+      "label": "Bâtiments ruraux simples (FAO) (en anglais)",
+      "note": "Conception et matériaux ; écrit pour des régions tropicales, pas pour la pluie normande."
+    }
+  ],
+  "route": [
+    {
+      "title": "Un atelier sûr et des protections",
+      "goal": "Comprendre comment on se blesse et s'équiper avant de commencer.",
+      "read": [
+        {
+          "doc": "med-187cde78ec741eb1",
+          "page": 1,
+          "label": "Comment arrivent les accidents de machine (en anglais)",
+          "note": "Protections, formation et entretien (2015)."
+        },
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 15,
+          "label": "Sécurité des outils (en anglais)",
+          "note": "Habitudes, outils électriques, équipement."
+        },
+        {
+          "doc": "med-4453675fb0dcc5d9",
+          "page": 3,
+          "label": "Protéger ses yeux (en anglais)",
+          "note": "Choisir lunettes, masque ou écran."
+        }
+      ]
+    },
+    {
+      "title": "Choisir, utiliser et soigner ses outils",
+      "goal": "Mesurer, tracer, utiliser les outils de base et les garder en état.",
+      "read": [
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 19,
+          "label": "Lire une règle ou un mètre (en anglais)",
+          "note": "Chapitre en fractions de pouce ; avec un mètre français, lisez les millimètres."
+        },
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 121,
+          "label": "Les marteaux (en anglais)",
+          "note": "Types, usage, soin et changement du manche."
+        },
+        {
+          "doc": "eng-cea09c7220cd4bd0",
+          "page": 271,
+          "label": "Les scies (en anglais)",
+          "note": "Types, usage et entretien."
+        }
+      ]
+    },
+    {
+      "title": "Affûter et entretenir les lames",
+      "goal": "Comprendre un tranchant et garder haches, ciseaux et scies coupants.",
+      "read": [
+        {
+          "doc": "mfg2-7e54a5d6ccd6e584",
+          "page": 49,
+          "label": "Les outils pour affûter (en anglais)",
+          "note": "Limes, meules et pierres."
+        },
+        {
+          "doc": "mfg2-7e54a5d6ccd6e584",
+          "page": 53,
+          "label": "Changer un manche (en anglais)",
+          "note": "Sens du bois, coins et étapes."
+        },
+        {
+          "doc": "video-u0jAlXmfquo",
+          "label": "Vidéo : affûter une scie à main (en anglais)",
+          "note": "Un ébéniste montre sa méthode ; sous-titres."
+        }
+      ]
+    },
+    {
+      "title": "Petites réparations et plomberie",
+      "goal": "Savoir où couper, réparer une fuite, fixer le chauffe-eau.",
+      "read": [
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 177,
+          "label": "Couper le gaz et l'eau (en anglais)",
+          "note": "Vannes, et quand seul un professionnel remet en service."
+        },
+        {
+          "doc": "eng-cc45c31a68f597a7",
+          "page": 354,
+          "label": "Changer un joint de robinet (en anglais)",
+          "note": "Liste des étapes."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 33,
+          "label": "Fixer un chauffe-eau (en anglais)",
+          "note": "Dessins pour l'attacher au mur ou dans un angle."
+        }
+      ]
+    },
+    {
+      "title": "Bois et petites constructions",
+      "goal": "Connaître le bois et les assemblages, puis lire un plan simple.",
+      "read": [
+        {
+          "doc": "eng-306fa1ae699bb9e4",
+          "page": 9,
+          "label": "Bois et charpente légère (en anglais)",
+          "note": "Mots, tailles et qualités américaines (1982)."
+        },
+        {
+          "doc": "video-aBodzmUGtdw",
+          "label": "Vidéo : l'assemblage à tenon et mortaise (en anglais)",
+          "note": "À la main, par un ébéniste ; sous-titres."
+        },
+        {
+          "doc": "eng-9415fc58b55ed367",
+          "page": 1,
+          "label": "Plan d'un compost à trois bacs (en anglais)",
+          "note": "Dessin de 1990 ; lisez l'avertissement à la page suivante."
+        }
+      ]
+    },
+    {
+      "title": "Petits moteurs et outils de jardin",
+      "goal": "Entretenir tondeuse et groupe électrogène, et chercher pourquoi un moteur ne démarre pas.",
+      "read": [
+        {
+          "doc": "equipment-be25c3a8d8c92c7d",
+          "page": 7,
+          "label": "Calendrier d'entretien et sécurité (en anglais)",
+          "note": "Manuel Honda GX ; prenez celui de votre moteur."
+        },
+        {
+          "doc": "equipment-be25c3a8d8c92c7d",
+          "page": 15,
+          "label": "Le moteur ne démarre pas (en anglais)",
+          "note": "Tableau des causes et remèdes."
+        },
+        {
+          "doc": "video-UnbBYaO25Gg",
+          "label": "Vidéo : entretien d'une tondeuse Honda (en anglais)",
+          "note": "Vidéo du fabricant, sans sous-titres."
+        }
+      ]
+    },
+    {
+      "title": "Métal et soudure, la sécurité d'abord",
+      "goal": "Apprendre les dangers et les vêtements, puis s'exercer sur des chutes.",
+      "read": [
+        {
+          "doc": "eng-7101623c5f0a1152",
+          "page": 72,
+          "label": "Gants et vêtements de soudeur (en anglais)",
+          "note": "Tissus qui résistent au feu, et quoi ne pas porter."
+        },
+        {
+          "doc": "manual-5ade034087acdc5b",
+          "page": 5,
+          "label": "Les dangers de la soudure à l'arc (en anglais)",
+          "note": "Choc électrique, mise à la terre, personne qualifiée."
+        },
+        {
+          "doc": "video-8veisgOaHUg",
+          "label": "Vidéo : faire un cordon droit (en anglais)",
+          "note": "Leçon pour débutants ; sous-titres."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "grow",
+    "land"
+  ]
+}

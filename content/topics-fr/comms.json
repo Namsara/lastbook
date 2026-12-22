@@ -1,0 +1,407 @@
+{
+  "id": "comms",
+  "mode": "now",
+  "title": "Communiquer et s'orienter",
+  "short": "Plus de réseau, panne internet, radio, talkie-walkie, carte et boussole",
+  "intro": "Quand téléphone et internet ne marchent plus : gardez la batterie pour les urgences, essayez un SMS, écoutez une radio FM à piles (ici Normandie, France Inter). Le 112 peut passer par le réseau d'un autre opérateur. Les manuels cités sont américains et en anglais : leurs règles et fréquences radio ne valent pas en France.",
+  "keywords": [
+    "téléphone",
+    "portable",
+    "mobile",
+    "plus de réseau",
+    "pas de réseau",
+    "réseau coupé",
+    "panne internet",
+    "box",
+    "wifi",
+    "SMS",
+    "appel",
+    "joindre sa famille",
+    "contact",
+    "radio",
+    "poste à piles",
+    "FM",
+    "DAB+",
+    "ici Normandie",
+    "France Bleu Normandie",
+    "ici Cotentin",
+    "France Inter",
+    "informations",
+    "fréquence",
+    "fréquences",
+    "talkie-walkie",
+    "talkie",
+    "PMR446",
+    "PMR 446",
+    "CB",
+    "cibi",
+    "radioamateur",
+    "antenne",
+    "VHF marine",
+    "canal 16",
+    "CROSS",
+    "Meshtastic",
+    "LoRa",
+    "boussole",
+    "carte",
+    "IGN",
+    "s'orienter",
+    "perdu",
+    "nord",
+    "azimut",
+    "signal",
+    "sifflet",
+    "se signaler",
+    "message",
+    "compass",
+    "walkie-talkie",
+    "ham",
+    "no signal",
+    "internet down"
+  ],
+  "choices": [
+    {
+      "id": "phones-down",
+      "label": "Plus de réseau ou panne internet",
+      "hint": "Téléphone coupé, internet en panne, box éteinte, appels qui ne passent pas, joindre ma famille : essayez un SMS, gardez la ligne pour les urgences",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 29,
+          "label": "Garder les appels pour les urgences, envoyer des SMS (en anglais)",
+          "note": "Les réseaux sont souvent coupés ou saturés après une catastrophe ; le SMS passe mieux (2024)."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 60,
+          "label": "Un SMS plutôt qu'un appel (en anglais)",
+          "note": "Ne téléphoner que pour une urgence, et passer par un proche qui habite loin (2020)."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 18,
+          "label": "Se servir de son plan familial (en anglais)",
+          "note": "Un contact dans une autre région, deux façons de le joindre, cartes de poche, s'entraîner."
+        }
+      ]
+    },
+    {
+      "id": "alerts-radio",
+      "label": "Écouter la radio et les consignes officielles",
+      "hint": "Radio à piles FM ou DAB+, ici Normandie, France Inter, fréquence radio, informations de la préfecture",
+      "read": [
+        {
+          "doc": "2c619f4fe19187",
+          "page": 2,
+          "label": "Radio d'alerte et inscriptions locales (en anglais)",
+          "note": "Système américain : la radio NOAA n'existe pas en France. Ici : FR-Alert, sirènes et radio FM ou DAB+ à piles."
+        },
+        {
+          "doc": "2c619f4fe19187",
+          "page": 1,
+          "label": "Comment une alerte arrive sur le téléphone (en anglais)",
+          "note": "Système américain proche de FR-Alert : pas d'inscription, garder des piles et un chargeur de secours."
+        },
+        {
+          "doc": "4bd70335aa10ef",
+          "page": 3,
+          "label": "Bien capter une radio d'alerte (en anglais)",
+          "note": "Fréquences américaines, inutiles en France. À retenir : essayer son poste à l'avance là où l'on s'en servira."
+        }
+      ]
+    },
+    {
+      "id": "local-radio",
+      "label": "Parler aux voisins sans téléphone",
+      "hint": "Talkie-walkie PMR446 libre et sans licence, 16 canaux, 0,5 W, CB, message entre voisins",
+      "read": [
+        {
+          "doc": "4f6b406c191181",
+          "page": 47,
+          "label": "Radios de quartier (en anglais)",
+          "note": "Règles américaines (FRS, GMRS) : ces postes sont interdits en France, prenez du PMR446. Utile : piles d'avance et essais de portée."
+        },
+        {
+          "doc": "4f6b406c191181",
+          "page": 46,
+          "label": "S'organiser entre voisins (en anglais)",
+          "note": "Comment un quartier et des radioamateurs préparent ensemble leurs communications."
+        },
+        {
+          "doc": "54221d8bbd84d45b",
+          "label": "Meshtastic : des messages sans réseau (en anglais)",
+          "note": "Petits boîtiers radio qui se passent des textes sans téléphone ni internet. En France, réglez la région « EU_868 »."
+        }
+      ]
+    },
+    {
+      "id": "navigate",
+      "label": "S'orienter avec une carte et une boussole",
+      "hint": "Perdu sans GPS ni téléphone, trouver le nord, lire une carte IGN, suivre un azimut",
+      "read": [
+        {
+          "doc": "bf9e99715ecdde",
+          "page": 1,
+          "label": "Carte et boussole : les bases (en anglais)",
+          "note": "Échelle, symboles, directions, et pourquoi l'aiguille montre le nord magnétique."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 161,
+          "label": "Trouver le nord avec le soleil et les ombres (en anglais)",
+          "note": "Manuel militaire américain (2018) ; pages suivantes : étoiles et autres méthodes."
+        },
+        {
+          "doc": "5b0efa0b70cb98",
+          "page": 168,
+          "label": "Marcher dans une direction donnée (en anglais)",
+          "note": "Viser un repère dans l'axe, marcher jusqu'à lui, recommencer."
+        },
+        {
+          "doc": "video-0cF0ovA3FtY",
+          "label": "Vidéo : se servir d'une boussole (en anglais)",
+          "note": "Sept minutes, sous-titres, pour débutants : les parties de la boussole et la prise de direction."
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "label": "Se signaler pour être secouru",
+      "hint": "Coincé, perdu, sifflet, taper sur un tuyau, lampe, être vu ou entendu",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 9,
+          "label": "Coincé sous des débris : SMS, coups, sifflet (en anglais)",
+          "note": "Envoyer un SMS, taper sur un tuyau ou un mur, se couvrir la bouche, siffler plutôt que crier."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 32,
+          "label": "Se protéger la bouche et appeler les sauveteurs (en anglais)",
+          "note": "Taper sur un objet ou siffler ; crier seulement en dernier recours (2019)."
+        },
+        {
+          "doc": "8bb952fd2f238b",
+          "page": 200,
+          "label": "Se faire voir de loin (en anglais)",
+          "note": "Feu, lumière, contraste, formes au sol. Manuel militaire de 1992, remplacé depuis."
+        }
+      ]
+    },
+    {
+      "id": "mer-cotes",
+      "label": "En mer ou sur la côte : demander du secours",
+      "hint": "Bateau en panne, plage, marée montante, VHF marine canal 16, CROSS : 196 ou 112 depuis un téléphone",
+      "read": [
+        {
+          "doc": "8bb952fd2f238b",
+          "page": 200,
+          "label": "Se faire voir de loin (en anglais)",
+          "note": "Feu, lumière, contraste, formes. Manuel militaire de 1992. En mer, la VHF canal 16 passe avant tout."
+        },
+        {
+          "doc": "bf9e99715ecdde",
+          "page": 1,
+          "label": "Garder son cap avec une boussole (en anglais)",
+          "note": "Carte, directions et nord magnétique ; utile si le GPS ne marche plus."
+        }
+      ]
+    },
+    {
+      "id": "ham",
+      "label": "Radioamateur : ai-je le droit ?",
+      "hint": "Examen, certificat, indicatif, club, débuter, antenne",
+      "read": [
+        {
+          "doc": "1403f321ea0a31",
+          "label": "Comparer les radios américaines (en anglais)",
+          "note": "Règles des États-Unis. En France, le radioamateur passe un examen de l'ANFR et reçoit un indicatif ; le PMR446 est libre."
+        },
+        {
+          "doc": "46dad12e12e2fe",
+          "label": "Débuter comme radioamateur (en anglais)",
+          "note": "Types de postes et matériel de départ (site privé, 2017). Licence et examen décrits : américains."
+        },
+        {
+          "doc": "a922465bee681e",
+          "page": 18,
+          "label": "Radioamateurs et secours (en anglais)",
+          "note": "Comment les groupes américains s'organisent. En France, voyez les associations de sécurité civile de votre département."
+        }
+      ]
+    },
+    {
+      "id": "frequencies",
+      "label": "Quelles fréquences pour écouter et parler ?",
+      "hint": "Écouter la FM, parler en PMR446 (446,0 à 446,2 MHz) ou en CB ; émettre ailleurs est interdit sans autorisation",
+      "read": [
+        {
+          "doc": "ham-reference-50110f1fd49f96af",
+          "label": "Bandes des radioamateurs aux États-Unis (en anglais)",
+          "note": "Tableau d'une page. Les bandes et droits français sont différents : ne pas s'en servir pour émettre ici."
+        },
+        {
+          "doc": "4bd70335aa10ef",
+          "page": 3,
+          "label": "Fréquences météo américaines (en anglais)",
+          "note": "De 162,400 à 162,550 MHz. En France, ces fréquences ne donnent pas la météo."
+        },
+        {
+          "doc": "e0d32d475cba9e",
+          "page": 6,
+          "label": "Comparer FRS, GMRS, CB et radioamateur (en anglais)",
+          "note": "Règles américaines d'avant 2017. Seule l'idée générale est utile en France."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Alertes en France : FR-Alert sonne sur les téléphones de la zone en danger, sans inscription. La sirène (SAIP) monte et descend, trois fois 1 minute 41. Allumez alors une radio FM ou DAB+ à piles : ici Normandie (ex-France Bleu Normandie) ou France Inter."
+    },
+    {
+      "text": "Talkies-walkies : en France, prenez du PMR446. Il est libre et sans licence : 16 canaux, 0,5 W, antenne fixée au poste. N'achetez pas de postes américains FRS ou GMRS : il est interdit de s'en servir ici. Tout le monde peut entendre. (Source : Arcep.)"
+    },
+    {
+      "text": "Danger en mer ou sur la plage : VHF marine canal 16 depuis un bateau ; 196 (CROSS) ou 112 depuis un téléphone."
+    },
+    {
+      "text": "Pas de réseau ? Essayez quand même le 112 : il peut passer par un autre opérateur. Si vous ne pouvez pas parler, SMS au 114. Sans courant, la box et le téléphone fixe branché dessus ne marchent plus."
+    },
+    {
+      "text": "Fréquences FM à vérifier et à noter sur votre poste, car elles viennent de listes non officielles : ici Normandie, Caen 102.6, Rouen 100.1, Le Havre 95.1 ; ici Cotentin, Cherbourg 100.7 ; France Inter, Caen 99.6, Rouen 96.5, Le Havre 88.9."
+    },
+    {
+      "doc": "1403f321ea0a31",
+      "text": "Aux États-Unis comme en France, un radioamateur doit passer un examen. En France, il est organisé par l'ANFR."
+    },
+    {
+      "doc": "46dad12e12e2fe",
+      "text": "Il faut une autorisation pour émettre sur les bandes des radioamateurs. Écouter ne pose pas de problème."
+    },
+    {
+      "doc": "4f6b406c191181",
+      "page": 47,
+      "text": "Ce manuel dit que les postes FRS sont libres et les GMRS soumis à licence : c'est vrai aux États-Unis seulement. En France, ni l'un ni l'autre."
+    },
+    {
+      "doc": "c91b2af6713df7",
+      "page": 70,
+      "text": "La règle américaine permet à une station en détresse d'utiliser tout moyen pour appeler à l'aide. En France, commencez par le 112, le 196 ou la VHF canal 16."
+    },
+    {
+      "doc": "4bd70335aa10ef",
+      "page": 3,
+      "text": "Une radio capte mal derrière un mur épais ou dans une vallée : essayez votre poste à l'avance, là où vous vous en servirez."
+    },
+    {
+      "doc": "bf9e99715ecdde",
+      "page": 1,
+      "text": "Une boussole montre le nord magnétique, pas exactement le vrai nord ; l'écart change selon le lieu et avec le temps."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 17,
+      "text": "Coincé sous des débris, ne criez qu'en dernier recours : on avale de la poussière dangereuse. Tapez sur un tuyau ou un mur, ou sifflez."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "e74ed9511d24c6",
+      "page": 1,
+      "label": "Fiche à remplir : le plan de communication de la famille (en anglais)",
+      "note": "Deux pages : numéros, école et travail, contact éloigné, points de rendez-vous."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 25,
+      "label": "Un contact et des points de rendez-vous (en anglais)",
+      "note": "Deux lieux, un contact dans une autre région, cartes de poche, s'entraîner."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 25,
+      "label": "Plan de communication et radio de secours (en anglais)",
+      "note": "Un contact hors de la zone touchée, listes écrites, radio à manivelle ou solaire."
+    },
+    {
+      "doc": "e629b2983d95e4",
+      "page": 5,
+      "label": "Prévoir plusieurs façons de se joindre (en anglais)",
+      "note": "Des aides proches et d'autres au loin ; SMS, courriel ou appel par internet (Croix-Rouge américaine)."
+    },
+    {
+      "doc": "db4d9783fca34b",
+      "page": 2,
+      "label": "Kit : radio, sifflet, cartes (en anglais)",
+      "note": "Liste américaine (2024). En France : radio FM ou DAB+ à piles, piles de rechange, carte IGN papier."
+    },
+    {
+      "doc": "c91b2af6713df7",
+      "page": 6,
+      "label": "Ce qu'un radioamateur fait d'abord (en anglais)",
+      "note": "Mettre sa propre famille en sécurité avant d'aider les autres. Guide pour opérateurs autorisés."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "c91b2af6713df7",
+      "label": "Manuel de poche des radioamateurs de secours (2019) (en anglais)",
+      "note": "Listes, sac prêt, messages. Règles américaines."
+    },
+    {
+      "doc": "a922465bee681e",
+      "label": "Bien débuter en radioamateur (en anglais)",
+      "note": "Antennes, relais, première station. Livret américain, avec de la publicité."
+    },
+    {
+      "doc": "ham-reference-50110f1fd49f96af",
+      "label": "Tableau des bandes américaines (en anglais)",
+      "note": "Une page. Droits différents en France."
+    },
+    {
+      "zim": "zim/wikibooks_en_all_maxi_2026-04.zim/FCC_Technician_Class_Exam_Study_Guide_-_2014-2018/Subelement_T1_Group_A",
+      "title": "FCC Technician Class Exam Study Guide - 2014-2018/Subelement T1 Group A",
+      "label": "Cours : les règles de la licence américaine (en anglais)",
+      "note": "Notes d'étude de 2014 à 2018. Ne prépare pas à l'examen français de l'ANFR."
+    },
+    {
+      "doc": "e0d32d475cba9e",
+      "label": "Communications de défense civile (en anglais)",
+      "note": "CB, FRS, GMRS et radioamateur. Chapitre ancien et américain."
+    },
+    {
+      "doc": "78a5c135618251",
+      "label": "Boussole et carte topographique (en anglais)",
+      "note": "Orienter la carte et prendre une direction, avec l'écart du nord magnétique."
+    },
+    {
+      "doc": "c15a248ad9ae45",
+      "label": "Leçon d'orientation en nature (en anglais)",
+      "note": "Cours d'un parc américain ; la page 9 explique la prise de direction et le compte des pas."
+    },
+    {
+      "doc": "eng-c628cfb9c1a3c5aa",
+      "title": "NEETS Module 10 - Wave Propagation, Transmission Lines and Antennas",
+      "label": "Ondes, câbles et antennes (marine américaine) (en anglais)",
+      "note": "Cours complet sur la propagation et les antennes. Ancien, mais la physique reste vraie."
+    },
+    {
+      "doc": "e20c133c712f8d71",
+      "title": "Wireless Networking in the Developing World",
+      "label": "Fabriquer des antennes et relier deux sites (en anglais)",
+      "note": "Livre pratique : antennes, câbles, liaisons bon marché."
+    },
+    {
+      "doc": "4b6053ee20abd333",
+      "title": "Meshtastic tips and solutions",
+      "label": "Messages sans téléphone ni internet (en anglais)",
+      "note": "Manuel de la communauté Meshtastic : textes et positions entre petits boîtiers radio."
+    }
+  ],
+  "related": [
+    "power",
+    "disaster"
+  ]
+}

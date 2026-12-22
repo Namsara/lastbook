@@ -1,0 +1,976 @@
+{
+  "id": "disaster",
+  "mode": "now",
+  "title": "Se protéger : tempête, inondation, alerte nucléaire, usine, incendie",
+  "short": "Alerte et sirène, tempête, submersion, crue, accident nucléaire ou Seveso, feu, orage, sac d'évacuation",
+  "intro": "En Normandie, les principaux dangers sont les tempêtes, la mer qui déborde, les crues (Seine, Orne, Eure, Vire), l'accident nucléaire (Flamanville, Paluel, Penly, La Hague) et l'accident d'usine (Le Havre, Port-Jérôme, Rouen). Si une sirène sonne : entrez dans un bâtiment en dur, fermez tout, écoutez la radio. Danger immédiat : 18 ou 112. Les fiches citées sont américaines, en anglais ; les consignes françaises sont dans ce guide.",
+  "keywords": [
+    "obus",
+    "munition",
+    "alerte",
+    "sirène",
+    "SAIP",
+    "FR-Alert",
+    "tempête",
+    "vent violent",
+    "ouragan",
+    "submersion marine",
+    "grande marée",
+    "inondation",
+    "crue",
+    "débordement",
+    "eau qui monte",
+    "digue",
+    "Seine",
+    "Orne",
+    "Eure",
+    "Vire",
+    "nucléaire",
+    "radioactif",
+    "radioactivité",
+    "radiation",
+    "centrale",
+    "Flamanville",
+    "Paluel",
+    "Penly",
+    "La Hague",
+    "Orano",
+    "iode",
+    "comprimé d'iode",
+    "PPI",
+    "Seveso",
+    "usine",
+    "produit chimique",
+    "nuage toxique",
+    "gaz toxique",
+    "Le Havre",
+    "Port-Jérôme",
+    "Rouen",
+    "confinement",
+    "se confiner",
+    "mise à l'abri",
+    "évacuer",
+    "évacuation",
+    "incendie",
+    "feu",
+    "feu de forêt",
+    "fumée",
+    "détecteur de fumée",
+    "orage",
+    "foudre",
+    "grêle",
+    "tornade",
+    "tremblement de terre",
+    "séisme",
+    "tsunami",
+    "avalanche",
+    "glissement de terrain",
+    "falaise",
+    "éboulement",
+    "volcan",
+    "explosion",
+    "bombe",
+    "attentat",
+    "colis suspect",
+    "guerre nucléaire",
+    "missile",
+    "sac d'urgence",
+    "kit 72 heures",
+    "papiers",
+    "préfet",
+    "pompiers",
+    "sans voiture",
+    "flood",
+    "storm",
+    "earthquake",
+    "nuclear",
+    "wildfire",
+    "evacuation",
+    "go bag",
+    "shelter in place"
+  ],
+  "choices": [
+    {
+      "id": "alerte-sirene",
+      "label": "Une sirène sonne ou une alerte arrive sur le téléphone",
+      "hint": "Sirène, message FR-Alert, signal d'alerte : entrez dans un bâtiment, fermez portes et fenêtres, écoutez la radio, n'allez pas chercher les enfants à l'école",
+      "read": [
+        {
+          "doc": "5e162f84b8d790",
+          "label": "Se mettre à l'abri dans un bâtiment (en anglais)",
+          "note": "Fiche américaine : ce que veut dire « se mettre à l'abri » et comment faire selon le danger. En France, suivez la radio et la préfecture."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 241,
+          "label": "Boucher les ouvertures d'une pièce (en anglais)",
+          "note": "Couper la ventilation, plastique et ruban adhésif, combien de temps rester en général, puis aérer. Manuel américain (2019)."
+        }
+      ]
+    },
+    {
+      "id": "nucleaire-centrale",
+      "label": "Alerte nucléaire : centrale ou La Hague",
+      "hint": "Accident à Flamanville, Paluel, Penly ou La Hague, nuage radioactif : rentrez, fermez, coupez la ventilation, radio. Iode : comprimé seulement sur ordre du préfet",
+      "read": [
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 75,
+          "label": "Accident dans une centrale nucléaire (en anglais)",
+          "note": "Consignes américaines : suivre les autorités, s'abriter ou partir, fermer les prises d'air, se doucher et mettre les vêtements en sac après exposition."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 241,
+          "label": "Boucher les ouvertures d'une pièce (en anglais)",
+          "note": "Couper la ventilation, fermer et boucher portes et fenêtres, puis aérer quand l'alerte est levée."
+        },
+        {
+          "doc": "34d75afda44bde",
+          "label": "Pour comprendre : quand s'abriter, quand évacuer (en anglais)",
+          "note": "Manuel technique américain pour les autorités. En France, seul le préfet décide de l'abri, de l'iode et du départ."
+        }
+      ]
+    },
+    {
+      "id": "seveso",
+      "label": "Accident d'usine chimique (Seveso)",
+      "hint": "Usine Seveso, nuage toxique, odeur forte, fuite de gaz industriel au Havre, à Port-Jérôme ou à Rouen : rentrez, fermez, bouchez, ni flamme ni cigarette, radio",
+      "read": [
+        {
+          "doc": "255b448d041a65",
+          "page": 15,
+          "label": "Menace chimique : que faire (en anglais)",
+          "note": "S'enfermer, fermer fenêtres et ventilations, linges humides si l'on n'a pas d'adhésif. Les numéros cités sont américains : en France, 18 ou 112."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 241,
+          "label": "Boucher une pièce contre un produit chimique (en anglais)",
+          "note": "Ventilation coupée, plastique et ruban adhésif, durée habituelle, puis bien aérer après l'alerte (2019)."
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "label": "Inondation ou crue",
+      "hint": "Eau qui monte, rivière qui déborde, route inondée, cave inondée, Seine, Orne, Eure, Vire : montez à l'étage, ne prenez pas la voiture",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 13,
+          "label": "Se protéger d'une inondation (en anglais)",
+          "note": "Partir quand on vous le dit, ne pas marcher ni rouler dans l'eau, éviter un grenier sans sortie, dangers électriques ensuite."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 12,
+          "label": "Ne traversez jamais l'eau (en anglais)",
+          "note": "Le peu d'eau en mouvement qui suffit à emporter une personne ou une voiture, monter plus haut, risque d'électrocution après."
+        }
+      ]
+    },
+    {
+      "id": "hurricane",
+      "label": "Tempête, vent violent",
+      "hint": "Coup de vent, ouragan, rafales, toit arraché, arbre tombé : restez à l'intérieur, loin des fenêtres, ne touchez pas un câble à terre",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 15,
+          "label": "Se protéger pendant une tempête de vent (en anglais)",
+          "note": "Fiche américaine sur les ouragans (2024) : pièce la plus sûre, grenier à éviter si l'eau monte, groupe électrogène dehors, dangers après."
+        },
+        {
+          "doc": "1f738924576334",
+          "page": 8,
+          "label": "Rester ou partir ? (en anglais)",
+          "note": "Partir tout de suite si l'ordre est donné, gagner un point haut, et pourquoi rester peut vouloir dire des jours sans courant ni eau."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 58,
+          "label": "Si vous restez : pendant la tempête (en anglais)",
+          "note": "Petite pièce intérieure sans fenêtre, quitter un mobil-home pour un bâtiment solide, groupe électrogène à plus de 6 m des ouvertures."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 59,
+          "label": "Vent, accalmie et inondation (en anglais)",
+          "note": "S'abriter sous un meuble solide, pourquoi une accalmie ne veut pas dire que c'est fini, danger de l'eau."
+        }
+      ]
+    },
+    {
+      "id": "submersion",
+      "label": "Submersion marine : la mer déborde",
+      "hint": "Grande marée, tempête en bord de mer, vagues, digue qui cède, littoral de la Manche : éloignez-vous du rivage, montez. Quelqu'un à l'eau : 196 ou 112",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 13,
+          "label": "Se protéger quand l'eau monte (en anglais)",
+          "note": "Partir quand on vous le dit, ne pas marcher ni rouler dans l'eau, éviter un grenier sans sortie."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 15,
+          "label": "Tempête et montée de la mer (en anglais)",
+          "note": "Fiche américaine (2024) : partir sur ordre, s'abriter du vent, dangers après le passage de la tempête."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 59,
+          "label": "Ne pas ressortir trop tôt (en anglais)",
+          "note": "Une accalmie ne veut pas dire que la tempête est finie ; dangers de l'eau de crue (2019)."
+        }
+      ]
+    },
+    {
+      "id": "home-fire",
+      "label": "Incendie dans la maison",
+      "hint": "Feu, maison en feu, fumée à l'intérieur, détecteur de fumée qui sonne, feu de cheminée : sortez, fermez la porte, appelez le 18 ou le 112",
+      "read": [
+        {
+          "doc": "255b448d041a65",
+          "page": 9,
+          "label": "Sortez et ne rentrez pas (en anglais)",
+          "note": "Avancer baissé, toucher la porte avec le dos de la main, se montrer à la fenêtre si l'on est bloqué, ne jamais retourner dedans."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 36,
+          "label": "Bloqué par la fumée, et après l'incendie (en anglais)",
+          "note": "Rester bas près d'une fenêtre et se signaler aux pompiers ; dangers électriques au retour."
+        },
+        {
+          "doc": "27757fb5d39987",
+          "label": "Préparer un plan de sortie (en anglais)",
+          "note": "Vous avez peut-être moins de 2 minutes : deux sorties par pièce, un point de rendez-vous, conseils pour les immeubles."
+        }
+      ],
+      "urgent": [
+        "maison en feu",
+        "feu dans la maison",
+        "feu de cheminée",
+        "cuisine en feu"
+      ]
+    },
+    {
+      "id": "highrise-fire",
+      "label": "Incendie dans un immeuble",
+      "hint": "Feu dans l'immeuble, fumée dans l'escalier ou le couloir, ascenseur interdit. Escalier enfumé : restez chez vous, porte fermée, à la fenêtre",
+      "read": [
+        {
+          "doc": "27757fb5d39987",
+          "label": "Quitter un appartement en feu (en anglais)",
+          "note": "Fiche américaine : sortir, fermer la porte derrière soi, prendre l'escalier, jamais l'ascenseur. En France, si l'escalier est enfumé, restez chez vous."
+        },
+        {
+          "doc": "cae1149a714fc3",
+          "page": 1,
+          "label": "Si vous ne pouvez pas atteindre l'escalier (en anglais)",
+          "note": "Appeler les pompiers, fermer les portes, pendre un drap blanc à la fenêtre ; s'entraîner à trouver l'escalier. Le numéro cité est américain."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 35,
+          "label": "Pas d'ascenseur, porte chaude, pièce bloquée (en anglais)",
+          "note": "Vérifier la porte (chaleur, fumée) et boucher les fentes avec un linge mouillé si aucune sortie n'est possible."
+        },
+        {
+          "doc": "5cf2ec3dc27738",
+          "label": "Connaître deux sorties de son immeuble (en anglais)",
+          "note": "Repérer la sortie la plus proche et une deuxième, et tenir sa droite dans l'escalier pour laisser monter les pompiers."
+        }
+      ]
+    },
+    {
+      "id": "shelter-in-place",
+      "label": "S'enfermer chez soi (confinement)",
+      "hint": "Ordre de se confiner, produit chimique, radiations, boucher les fenêtres, ruban adhésif, linge humide, ventilation coupée",
+      "read": [
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 241,
+          "label": "Rendre une pièce étanche (en anglais)",
+          "note": "Couper la ventilation, bâche plastique et ruban adhésif, combien de temps rester en général, aérer après."
+        },
+        {
+          "doc": "255b448d041a65",
+          "page": 15,
+          "label": "Menace chimique : que faire (en anglais)",
+          "note": "S'abriter, fermer fenêtres et ventilateurs, linges humides à défaut d'adhésif. Les numéros cités sont américains : ici, 18 ou 112."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 21,
+          "label": "S'abriter après une explosion nucléaire (en anglais)",
+          "note": "Les meilleurs endroits où s'abriter, retirer les vêtements et se laver, eau et nourriture sans danger."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 75,
+          "label": "Accident dans une centrale nucléaire (en anglais)",
+          "note": "Suivre les autorités, s'abriter ou partir, fermer les prises d'air, se doucher et mettre les vêtements en sac."
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "label": "Préparer le sac d'évacuation",
+      "hint": "Sac d'urgence, kit 72 heures, quoi emporter, papiers, eau 6 litres par personne, radio à piles, médicaments, lampe",
+      "read": [
+        {
+          "doc": "2848f4bffb8109",
+          "page": 7,
+          "label": "Les cinq choses à emporter (en anglais)",
+          "note": "Les personnes, les médicaments, les papiers, les besoins de chacun, les objets précieux ; mettre les documents à l'abri."
+        },
+        {
+          "doc": "db4d9783fca34b",
+          "page": 2,
+          "label": "Liste américaine du kit d'urgence (2024) (en anglais)",
+          "note": "Eau, nourriture, radio, lampe, sifflet, masques, bâche, clé pour couper l'eau et le gaz. La radio d'alerte américaine ne marche pas en France."
+        }
+      ]
+    },
+    {
+      "id": "no-car",
+      "label": "Évacuer sans voiture",
+      "hint": "Pas de voiture, car, bus, train, voisins, famille, personne à mobilité réduite",
+      "read": [
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 20,
+          "label": "Prévoir son départ sans voiture (en anglais)",
+          "note": "S'organiser avec la famille, les amis ou la mairie, et penser aux voisins qui ont besoin d'être emmenés (2020)."
+        },
+        {
+          "doc": "2848f4bffb8109",
+          "page": 5,
+          "label": "Transports en commun et transport adapté (en anglais)",
+          "note": "Guide américain : covoiturage et transport organisé par les autorités, points de rassemblement. En France, demandez à votre mairie."
+        },
+        {
+          "doc": "cecc1671ae4d02",
+          "page": 19,
+          "label": "Points de rendez-vous et chemins de secours (en anglais)",
+          "note": "Choisir des lieux dans plusieurs directions, connaître d'autres routes et d'autres moyens de partir (2020)."
+        },
+        {
+          "doc": "53da8d3443e35e",
+          "page": 1,
+          "label": "Fiche à remplir : trajets, bus et trains (en anglais)",
+          "note": "Noter le trajet habituel et un autre entre travail et maison, les lignes et arrêts, les taxis (2013)."
+        }
+      ]
+    },
+    {
+      "id": "thunderstorm",
+      "label": "Orage, foudre ou grêle",
+      "hint": "Tonnerre, éclairs, surpris dehors, baignade ou bateau, grêle sur la route",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 25,
+          "label": "Se protéger d'un orage (en anglais)",
+          "note": "Rentrer dès le tonnerre, éviter l'eau courante et le téléphone filaire, voiture à toit métallique si besoin, routes inondées."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 84,
+          "label": "Alertes et mise à l'abri (en anglais)",
+          "note": "Ce que veulent dire les alertes américaines, pourquoi un bâtiment solide est le plus sûr. En France : vigilance Météo-France."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 85,
+          "label": "Surpris dehors par l'orage (en anglais)",
+          "note": "Les abris qui ne protègent pas, la voiture en dernier choix, la grêle au volant, la foudre dans l'eau et les tuyaux."
+        }
+      ]
+    },
+    {
+      "id": "explosion",
+      "label": "Explosion, bombe ou attentat",
+      "hint": "Bombe, déflagration, colis suspect, obus ou grenade de guerre trouvés, attentat : fuyez, cachez-vous, appelez le 17 ou le 112, 114 par SMS",
+      "read": [
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 237,
+          "label": "Blessures par explosion et seconde attaque (en anglais)",
+          "note": "Ce que provoque une explosion, et pourquoi s'éloigner : une seconde attaque peut viser ceux qui aident (2019)."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 238,
+          "label": "Feu, gaz et autres dangers après une bombe (en anglais)",
+          "note": "Nouvelles explosions, fumée toxique, conduites de gaz et d'eau cassées, zones mises en place par les secours."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 240,
+          "label": "Colis abandonné : ne pas toucher, s'éloigner, prévenir (en anglais)",
+          "note": "Signes d'une attaque possible, comme un nuage étrange ou un objet qui n'a rien à faire là."
+        },
+        {
+          "doc": "e02dc81261aae7",
+          "page": 363,
+          "label": "Ce qu'est une « bombe sale » (en anglais)",
+          "note": "Pour secouristes (2024) : le danger principal est l'explosion, et la radioactivité ne se détecte pas sans appareil."
+        }
+      ]
+    },
+    {
+      "id": "nuclear-explosion",
+      "label": "Explosion d'une bombe atomique",
+      "hint": "Guerre nucléaire, missile, bombe atomique, retombées radioactives",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 20,
+          "label": "Entrer, rester à l'intérieur, écouter (en anglais)",
+          "note": "Éclair, souffle, chaleur et retombées ; elles mettent souvent plus de 15 minutes à arriver. Rester dedans 24 heures (2024)."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 21,
+          "label": "Si vous êtes dehors ou en voiture (en anglais)",
+          "note": "S'allonger face au sol, entrer avant les retombées, retirer les vêtements du dessus, se laver, quels aliments sont sûrs."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 77,
+          "label": "Où s'abriter dans un bâtiment (en anglais)",
+          "note": "Brique ou béton, sous-sol ou milieu du bâtiment, loin des murs extérieurs et du toit ; chacun reste où il est (2019)."
+        }
+      ]
+    },
+    {
+      "id": "landslide",
+      "label": "Glissement de terrain ou éboulement",
+      "hint": "Falaise qui s'effondre, coulée de boue, chute de pierres, sol qui bouge ou se fissure",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 16,
+          "label": "Alerte glissement : s'abriter tout de suite (en anglais)",
+          "note": "Ce que sont un glissement et une coulée de boue, qui frappent presque sans prévenir ; partir tôt, guetter les signes."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 17,
+          "label": "Se protéger d'un glissement de terrain (en anglais)",
+          "note": "Fissures ou bosses dans le sol, poteaux, arbres ou murs qui penchent ; partir à l'avance, surtout avant la nuit."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 67,
+          "label": "Signes d'un glissement et départ (en anglais)",
+          "note": "Sol mouillé là où il est sec d'habitude, ruisseau qui change d'un coup, grondement qui grandit, quitter le passage."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 68,
+          "label": "La nuit, et après un glissement (en anglais)",
+          "note": "Partir à l'avance pour la nuit, surveiller l'eau, rester loin de la zone, vérifier fondations, cheminée et terrain."
+        }
+      ]
+    },
+    {
+      "id": "wildfire",
+      "label": "Feu de forêt ou de champ tout près",
+      "hint": "Incendie de forêt, feu de lande, de plaine ou de récolte, ordre d'évacuer, bloqué chez soi ou en voiture",
+      "read": [
+        {
+          "doc": "2848f4bffb8109",
+          "page": 8,
+          "label": "Avant de partir devant un feu de forêt (en anglais)",
+          "note": "Ce qu'il faut emporter, et ce qui aide les pompiers si vous avez le temps : lumières allumées, fenêtres fermées."
+        },
+        {
+          "doc": "2848f4bffb8109",
+          "page": 9,
+          "label": "Partir en voiture, ou être bloqué (en anglais)",
+          "note": "Conduire dans la fumée, et derniers recours si vous êtes bloqué chez vous, en voiture ou dehors."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 33,
+          "label": "Se protéger d'un feu de forêt (en anglais)",
+          "note": "Partir dès l'ordre, appeler les secours si l'on est bloqué (18 ou 112), masque filtrant, éviter cendres et braises ensuite."
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "label": "Fumée d'un feu lointain dans l'air",
+      "hint": "Air enfumé, odeur de brûlé, masque FFP2, incendie loin de chez moi",
+      "read": [
+        {
+          "doc": "a90ff7e6f3cf01",
+          "label": "Se protéger de la fumée (en anglais)",
+          "note": "Masques filtrants, pièce fermée avec purificateur d'air, plus de prudence avec les poumons fragiles. Masque « N95 » : proche du FFP2."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 33,
+          "label": "Masques filtrants contre la fumée (en anglais)",
+          "note": "En avoir d'avance et les porter pour moins respirer de particules. En France, cherchez la mention FFP2."
+        }
+      ]
+    },
+    {
+      "id": "earthquake-now",
+      "label": "La terre tremble en ce moment",
+      "hint": "Tremblement de terre, séisme, secousse : baissez-vous, abritez-vous sous un meuble solide, tenez-vous",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 9,
+          "label": "Se baisser, s'abriter, s'accrocher (en anglais)",
+          "note": "Quoi faire à l'intérieur, au lit, en voiture ou en immeuble (2024)."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 17,
+          "label": "Pourquoi ne pas courir dehors ni rester dans l'encadrement d'une porte (en anglais)",
+          "note": "En voiture, au lit, dehors ou sur la côte, et premiers gestes si l'on est coincé."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 56,
+          "label": "Que faire pendant un tremblement de terre (en anglais)",
+          "note": "Conseils détaillés d'un guide californien, y compris sans table à proximité."
+        }
+      ]
+    },
+    {
+      "id": "earthquake-after",
+      "label": "La terre ne tremble plus : que faire ?",
+      "hint": "Après le séisme : blessés, dégâts, fuite de gaz, feu, répliques",
+      "read": [
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 18,
+          "label": "Premières vérifications (en anglais)",
+          "note": "Soi-même, puis les autres ; petits feux, produits renversés, dégâts, répliques à attendre, écouter la radio."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 60,
+          "label": "Ce qu'il ne faut PAS faire (en anglais)",
+          "note": "Pas de bougie ni de flamme sans être sûr qu'il n'y a pas de gaz, ne pas rouvrir le gaz soi-même, préférer les SMS."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 66,
+          "label": "Vérifier la maison : gaz et cuves (en anglais)",
+          "note": "Début d'une liste pièce par pièce ; pages suivantes : électricité, eau, cheminées, panneaux solaires."
+        }
+      ]
+    },
+    {
+      "id": "tornado",
+      "label": "Tornade",
+      "hint": "Trombe, tourbillon, nuage en entonnoir, mobil-home, caravane",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 26,
+          "label": "S'abriter tout de suite (en anglais)",
+          "note": "Sous-sol, sinon petite pièce intérieure au niveau le plus bas, loin des fenêtres ; protéger tête et cou (2024)."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 91,
+          "label": "Signes d'une tornade (en anglais)",
+          "note": "Pourquoi un mobil-home est dangereux, grondement, nuage de débris. Les niveaux d'alerte cités sont américains."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 92,
+          "label": "En voiture, dehors, ou coincé après (en anglais)",
+          "note": "Ne pas faire la course, ne pas s'arrêter sous un pont, protéger tête et cou, se signaler sous les débris."
+        }
+      ]
+    },
+    {
+      "id": "tsunami",
+      "label": "Tsunami",
+      "hint": "Très rare en Normandie : mer qui se retire d'un coup, fort séisme ressenti sur la côte. Éloignez-vous de la mer et montez",
+      "read": [
+        {
+          "doc": "68b98222512b05",
+          "page": 1,
+          "label": "Signes naturels et alertes officielles (en anglais)",
+          "note": "Aller en hauteur ou vers l'intérieur après un fort séisme sur la côte, partir à pied. Page américaine."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 99,
+          "label": "Les niveaux d'alerte américains (en anglais)",
+          "note": "Ce que veut dire chaque niveau, et pourquoi la première vague peut arriver avant l'alerte. En France : FR-Alert et radio."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 100,
+          "label": "Pendant et après un tsunami (en anglais)",
+          "note": "Hauteur ou étages d'un bâtiment solide, bateaux, et attendre les autorités : la vague suivante peut être plus grande."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 29,
+          "label": "Se protéger d'un tsunami (en anglais)",
+          "note": "À 30 m de hauteur ou à 1,6 km à l'intérieur des terres, routes signalées, risque d'électrocution dans l'eau."
+        }
+      ]
+    },
+    {
+      "id": "avalanche",
+      "label": "Avalanche",
+      "hint": "Pas en Normandie, utile en montagne : enseveli, pente raide, neige qui se détache",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 5,
+          "label": "Se protéger d'une avalanche (en anglais)",
+          "note": "Signes de danger, pentes de plus de 30 degrés, appeler puis chercher la personne ensevelie, soigner l'hypothermie. En France : 112."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 7,
+          "label": "Niveaux de danger et ensevelissement (en anglais)",
+          "note": "Les cinq niveaux, et garder une poche d'air devant le visage avant que la neige s'arrête (2019)."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 8,
+          "label": "Après une avalanche (en anglais)",
+          "note": "Ne pas crier sous la neige, appel court puis recherche immédiate, soins, autres avalanches possibles."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 6,
+          "label": "Où partent les avalanches (en anglais)",
+          "note": "Pentes de 30 à 45 degrés, zones d'arrivée en bas, fissures et bruits sourds, ne pas s'arrêter en voiture dans ces zones."
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "label": "Éruption d'un volcan",
+      "hint": "Pas en Normandie, utile en voyage ou outre-mer : lave, cendres, coulée de boue",
+      "read": [
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 30,
+          "label": "Alerte volcan (en anglais)",
+          "note": "Suivre les ordres, partir tôt, éviter les vallées sous le volcan, se protéger des cendres, ne pas conduire dedans (2024)."
+        },
+        {
+          "doc": "d0fbb2e051cd46",
+          "page": 31,
+          "label": "Se protéger d'un volcan (en anglais)",
+          "note": "S'éloigner du vent et des vallées, s'abriter des cendres, boucher les ouvertures, rester dedans si l'on respire mal."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 109,
+          "label": "Pendant une éruption (en anglais)",
+          "note": "Niveaux d'alerte américains, danger de rester en zone menacée, s'abriter des cendres, rouler lentement si l'on doit partir."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 110,
+          "label": "Après une éruption (en anglais)",
+          "note": "Ne jamais marcher sur une croûte de lave, rester loin des cendres, risque plus fort pour enfants et asthmatiques."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Alerte nucléaire (Flamanville, Paluel, Penly, La Hague) : rentrez dans un bâtiment en dur, fermez et bouchez portes, fenêtres et aérations, coupez la ventilation, écoutez la radio. Prenez l'iode stable UNIQUEMENT sur ordre du préfet, à la dose de la notice. Ne partez que si on vous le dit. (Source : SGDSN, Tous responsables.)"
+    },
+    {
+      "text": "Accident d'usine Seveso (Le Havre, Port-Jérôme, Rouen) : enfermez-vous, bouchez les ouvertures, coupez la ventilation, éloignez-vous des fenêtres. Aucune flamme, cigarette ni étincelle. Si l'air pique, respirez à travers un linge humide. Écoutez la radio. (Source : SGDSN, Tous responsables.)"
+    },
+    {
+      "text": "Inondation, crue ou mer qui déborde : montez, n'allez ni à la cave ni au parking souterrain, ne prenez pas la voiture, ne traversez pas l'eau. Coupez gaz et électricité seulement si c'est sans danger. (Source : SGDSN, Tous responsables.)"
+    },
+    {
+      "text": "N'allez pas chercher les enfants à l'école : ils y sont mis à l'abri. Ne téléphonez que pour une urgence. Ne sortez pas avant la fin de l'alerte : signal continu de 30 secondes ou message à la radio. (Source : SGDSN, Tous responsables.)"
+    },
+    {
+      "text": "La sirène d'alerte monte et descend, trois fois 1 minute 41, avec 5 secondes de silence entre chaque. Un essai a lieu le premier mercredi du mois vers midi : dans ce cas, ne faites rien. FR-Alert sonne sur les téléphones de la zone en danger, sans application. Sans réseau, seules la sirène et la radio restent."
+    },
+    {
+      "text": "Tempête : restez à l'intérieur, loin des fenêtres. N'approchez pas de la mer, des arbres ni des falaises. Ne touchez jamais un câble électrique tombé. Ne montez pas sur le toit tant que le vent souffle."
+    },
+    {
+      "text": "Incendie d'immeuble, consigne française : si le feu est chez vous, sortez et fermez la porte. Si la fumée est dans l'escalier ou le couloir, restez chez vous, fermez la porte, mouillez-la, bouchez le bas avec un linge humide et montrez-vous à la fenêtre. Appelez le 18 ou le 112. Les fiches américaines conseillent plus souvent de sortir."
+    },
+    {
+      "text": "Après un passage dehors pendant une alerte nucléaire : retirez les vêtements du dessus avant d'entrer, laissez-les dehors dans un sac fermé, douchez-vous à l'eau et au savon. Une voiture protège mal."
+    },
+    {
+      "text": "Les comprimés d'iode ne protègent que la thyroïde, contre l'iode radioactif seulement. Ils ne remplacent ni l'abri ni l'évacuation."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 16,
+      "text": "Tremblement de terre : ne vous mettez PAS dans l'encadrement d'une porte et ne courez pas dehors."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 18,
+      "text": "Grosses fissures dans la cheminée ou les fondations, maison ou conduites déplacées : faites sortir tout le monde."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 60,
+      "text": "Si vous avez coupé le gaz, ne le rouvrez pas vous-même : attendez le gazier. Urgence gaz GRDF : 0 800 47 33 33, à appeler du dehors."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 60,
+      "text": "Ni allumette, ni briquet, ni bougie, ni réchaud, ni appareil électrique tant que vous n'êtes pas sûr qu'il n'y a pas de fuite de gaz."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 66,
+      "text": "Si les murs du vide sous la maison ont glissé ou penchent, coupez le gaz au compteur et ne revenez pas avant le contrôle d'un professionnel."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 68,
+      "text": "Des panneaux solaires de toit abîmés peuvent tomber ou prendre feu : coupez l'arrivée solaire si possible et appelez un professionnel."
+    },
+    {
+      "doc": "68b98222512b05",
+      "page": 1,
+      "text": "Risque de tsunami : après un fort séisme sur la côte, allez tout de suite en hauteur ou vers l'intérieur, sans attendre l'alerte."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 100,
+      "text": "Un tsunami est une suite de vagues qui peut durer des heures ; la suivante peut être plus grande. Ne revenez que sur autorisation."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 33,
+      "text": "Feu de forêt : partez dès l'ordre d'évacuer. Bloqué, appelez le 18 ou le 112, mais l'aide peut tarder."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 37,
+      "text": "Les autorités ne vous demanderont jamais de rester combattre un feu de forêt qui approche."
+    },
+    {
+      "doc": "255b448d041a65",
+      "page": 9,
+      "text": "Une fois sorti d'une maison en feu, n'y retournez jamais, ni pour un objet, ni pour un animal, ni pour une personne : prévenez les pompiers."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 13,
+      "text": "Ne marchez pas, ne nagez pas, ne roulez pas dans l'eau d'une inondation : 30 cm d'eau en mouvement suffisent à emporter une voiture. Ne montez pas dans un grenier sans sortie."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 29,
+      "text": "Un câble enterré ou tombé peut électrifier l'eau. Ne touchez aucun appareil électrique mouillé ou si vous avez les pieds dans l'eau."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 59,
+      "text": "Une accalmie au milieu d'une forte tempête ne veut pas dire que c'est fini : attendez l'accord des autorités."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 91,
+      "text": "Un mobil-home ou une caravane ne protège pas d'une tornade ni d'un vent très fort : trouvez un abri solide avant."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 92,
+      "text": "N'essayez pas d'aller plus vite qu'une tornade en voiture et ne vous arrêtez pas sous un pont ou des arbres."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 25,
+      "text": "Pendant un orage, évitez l'eau courante et le téléphone filaire : la foudre passe par les tuyaux et les lignes."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 8,
+      "text": "Enseveli par une avalanche, ne criez pas : les sauveteurs ne vous entendront pas, même si vous les entendez."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 8,
+      "text": "Après une avalanche, restez loin de la zone : une autre peut suivre."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 67,
+      "text": "Un glissement de terrain peut aller trop vite pour être évité : partez tant qu'il est encore temps."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 68,
+      "text": "Après un glissement de terrain ou un éboulement de falaise, restez loin : un autre peut suivre."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 109,
+      "text": "S'abriter des cendres d'un volcan n'est parfois possible que quelques heures : leur poids peut faire tomber le toit et boucher les prises d'air."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 110,
+      "text": "Ne marchez jamais sur une croûte de lave sans l'accord des autorités : dessous, elle reste brûlante."
+    },
+    {
+      "doc": "fc85c36f9ccfab",
+      "text": "Les jeunes enfants et les personnes âgées ne doivent pas utiliser d'extincteur ; demandez une formation aux pompiers."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 21,
+      "text": "Dehors, en voiture ou en mobil-home, on n'est PAS assez protégé des retombées radioactives."
+    },
+    {
+      "doc": "d0fbb2e051cd46",
+      "page": 20,
+      "text": "Après une explosion nucléaire, restez à l'intérieur 24 heures, sauf autre consigne des autorités ; chacun reste où il est, on se retrouve plus tard."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 237,
+      "text": "Une attaque à l'explosif peut être suivie d'une seconde, contre ceux qui aident : éloignez-vous dès que possible."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 240,
+      "text": "Ne touchez pas un colis, un sac ou un véhicule abandonné et suspect : éloignez-vous et appelez le 17 ou le 112."
+    },
+    {
+      "doc": "27757fb5d39987",
+      "text": "Incendie d'immeuble : l'escalier, jamais l'ascenseur, sauf si les pompiers vous le disent."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 35,
+      "text": "N'ouvrez jamais une porte chaude. Si fumée, chaleur ou flammes bloquent toutes les sorties, restez dans la pièce porte fermée et dites aux pompiers où vous êtes."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 25,
+      "label": "Faire un plan familial (en anglais)",
+      "note": "Deux points de rendez-vous, un contact dans une autre région, cartes de poche, couper les arrivées, connaître ses voisins."
+    },
+    {
+      "doc": "255b448d041a65",
+      "page": 6,
+      "label": "Un plan simple pour la maison (en anglais)",
+      "note": "Deux sorties par pièce, deux points de rendez-vous, un contact éloigné, et des SMS car les lignes saturent."
+    },
+    {
+      "doc": "db4d9783fca34b",
+      "page": 2,
+      "label": "Liste américaine du kit d'urgence (2024) (en anglais)",
+      "note": "À compléter par le kit français de 72 heures : 6 litres d'eau par personne, radio à piles, nourriture sans cuisson, médicaments, lampe, papiers, argent liquide."
+    },
+    {
+      "doc": "2848f4bffb8109",
+      "page": 7,
+      "label": "Les cinq choses à emporter (en anglais)",
+      "note": "Personnes, médicaments, papiers, besoins de chacun, objets précieux ; mettre les documents à l'abri."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 16,
+      "label": "Préparer sa maison à un séisme (en anglais)",
+      "note": "S'entraîner, fixer meubles et chauffe-eau, chaussures et lampe près du lit. Risque faible en Normandie."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 98,
+      "label": "Préparer un chemin pour s'éloigner de la mer (en anglais)",
+      "note": "Connaître la zone inondable et l'altitude de sa rue, un trajet faisable de nuit. Écrit pour les tsunamis, utile pour une submersion."
+    },
+    {
+      "doc": "a90ff7e6f3cf01",
+      "label": "Préparer sa maison à un feu de forêt (en anglais)",
+      "note": "Zones d'évacuation, 9 m dégagés autour de la maison, pièce à air propre, masques, batteries de secours."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 16,
+      "label": "Sols mous et tsunamis (en anglais)",
+      "note": "Comment un sol sableux gorgé d'eau perd sa solidité pendant un séisme. Pour comprendre."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "d0fbb2e051cd46",
+      "label": "Fiches américaines sur chaque danger (2024) (en anglais)",
+      "note": "Deux pages par danger, du séisme à la coupure de courant et à l'explosion nucléaire."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "label": "Êtes-vous prêt ? (guide américain, 2020) (en anglais)",
+      "note": "Guide complet pour les citoyens : gestes par danger, plan, réserves, retour à la normale."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "label": "La sécurité chez soi en cas de séisme (2020) (en anglais)",
+      "note": "Préparer, protéger, survivre, réparer ; liste de contrôle après séisme. Guide californien."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "label": "Dangers en détail, pour équipes de voisins (2019) (en anglais)",
+      "note": "Avant, pendant, après, idées fausses : séisme, feu, inondation, tsunami, nucléaire et plus."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "label": "Manuel de formation des bénévoles américains (2019) (en anglais)",
+      "note": "Préparation, feu, gaz et électricité, premiers secours, recherche simple, attentats."
+    },
+    {
+      "doc": "255b448d041a65",
+      "label": "Guide « Soyez prêts » de la Croix-Rouge de Californie (en anglais)",
+      "note": "Kits, plans et dangers de Californie : séisme, tsunami, feu de forêt."
+    },
+    {
+      "doc": "3c0e90a41f5c85",
+      "label": "Construire en zone de feux de forêt (en anglais)",
+      "note": "Comment une maison prend feu et quels détails résistent aux braises et aux flammes."
+    },
+    {
+      "doc": "6eb90a18a3fd0c",
+      "label": "L'alerte aux tsunamis aux États-Unis (en anglais)",
+      "note": "Comment les tsunamis sont détectés et annoncés là-bas."
+    },
+    {
+      "doc": "34d75afda44bde",
+      "label": "Protéger la population après un rejet radioactif (en anglais)",
+      "note": "Manuel technique américain, pour les autorités : quand abriter, quand évacuer. En France, les seuils et les ordres sont différents."
+    },
+    {
+      "doc": "ec27c9c3c6b74c",
+      "label": "Survivre à une guerre nucléaire (années 1980) (en anglais)",
+      "note": "Livre ancien sur les abris et protections improvisées. À lire comme un document historique ; les consignes actuelles passent avant."
+    }
+  ],
+  "related": [
+    "power",
+    "comms",
+    "food"
+  ]
+}

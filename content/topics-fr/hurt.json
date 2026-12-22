@@ -1,0 +1,908 @@
+{
+  "id": "hurt",
+  "mode": "now",
+  "title": "Quelqu'un est blessé ou malade",
+  "short": "Premiers secours : saignement, étouffement, brûlure, malaise, blessure",
+  "intro": "Danger de mort : appelez le 15 (SAMU), le 18 (pompiers) ou le 112 ; par SMS, le 114. Mettez-vous en sécurité, regardez la personne, puis choisissez ce que vous voyez. Les textes suivent les consignes françaises de premiers secours (PSC, juillet 2026). Les manuels et vidéos cités sont en anglais. Rien ici ne remplace une formation ni un médecin.",
+  "keywords": [
+    "premiers secours",
+    "secourisme",
+    "urgence",
+    "urgences",
+    "blessé",
+    "blessée",
+    "blessure",
+    "malade",
+    "douleur",
+    "saignement",
+    "saigne",
+    "hémorragie",
+    "sang",
+    "coupure",
+    "plaie",
+    "garrot",
+    "points de suture",
+    "pansement",
+    "compresse",
+    "infection",
+    "brûlure",
+    "brûlé",
+    "brûlée",
+    "ébouillanté",
+    "fracture",
+    "os cassé",
+    "jambe cassée",
+    "bras cassé",
+    "entorse",
+    "luxation",
+    "foulure",
+    "attelle",
+    "chute",
+    "tombé",
+    "tombée",
+    "massage cardiaque",
+    "réanimation",
+    "RCP",
+    "ne respire plus",
+    "inconscient",
+    "évanoui",
+    "évanouie",
+    "malaise",
+    "position latérale de sécurité",
+    "PLS",
+    "étouffement",
+    "étouffe",
+    "avale de travers",
+    "noyade",
+    "état de choc",
+    "tête",
+    "commotion",
+    "colonne vertébrale",
+    "coup de chaleur",
+    "canicule",
+    "insolation",
+    "hypothermie",
+    "froid",
+    "gelure",
+    "engelure",
+    "allergie",
+    "choc anaphylactique",
+    "adrénaline",
+    "diarrhée",
+    "vomissements",
+    "vomit",
+    "gastro",
+    "déshydratation",
+    "réhydratation",
+    "SRO",
+    "crise cardiaque",
+    "infarctus",
+    "arrêt cardiaque",
+    "défibrillateur",
+    "DAE",
+    "AVC",
+    "convulsions",
+    "épilepsie",
+    "diabète",
+    "hypoglycémie",
+    "triage",
+    "SAMU",
+    "pompiers",
+    "secours",
+    "15",
+    "18",
+    "112",
+    "114",
+    "196",
+    "centre antipoison",
+    "empoisonnement",
+    "intoxication",
+    "avalé",
+    "surdose",
+    "pesticide",
+    "morsure",
+    "piqûre",
+    "tique",
+    "Lyme",
+    "vipère",
+    "serpent",
+    "guêpe",
+    "abeille",
+    "frelon",
+    "méduse",
+    "vive",
+    "rage",
+    "first aid",
+    "bleeding",
+    "burn",
+    "CPR",
+    "choking",
+    "tourniquet",
+    "stroke",
+    "poison"
+  ],
+  "choices": [
+    {
+      "id": "numeros-urgence",
+      "label": "Qui appeler ? 15, 18, 112, 114 ou 196",
+      "hint": "SAMU 15, pompiers 18, urgence européenne 112, par SMS 114, secours en mer 196, centre antipoison d'Angers 02 41 48 21 21",
+      "read": [
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 4,
+          "label": "Les signes qui obligent à demander de l'aide (en anglais)",
+          "note": "Liste des signes de maladie grave pour lesquels il faut un soignant au plus vite. En France : 15, 18 ou 112."
+        },
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 5,
+          "label": "Plus de téléphone : envoyer quelqu'un chercher du secours (en anglais)",
+          "note": "Faire venir le soignant ou transporter la personne, et envoyer un messager sûr avec un message écrit. La fiche à remplir est à la page suivante."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Je ne sais pas ce qu'il a : par où commencer ?",
+      "hint": "Accident, a fait un malaise, plusieurs blessés, personne trouvée au sol : les gestes dans l'ordre",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 1,
+          "label": "Rester calme, protéger, vérifier la respiration puis les saignements (en anglais)",
+          "note": "Le début pas à pas pour toute urgence : s'éloigner du danger, vérifier la respiration, puis les gros saignements, et se protéger du sang."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 2,
+          "label": "Regarder tout le corps, puis surveiller (en anglais)",
+          "note": "Chercher de la tête aux pieds les blessures cachées, rassurer, donner une tâche à chacun et surveiller : l'état peut s'aggraver d'un coup."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 114,
+          "label": "La démarche générale : d'abord la sécurité et ce qui tue vite (en anglais)",
+          "note": "Recommandations de la Croix-Rouge internationale (2025) : se protéger, puis chercher ce qui menace la vie. Écrit pour les formateurs."
+        },
+        {
+          "doc": "med-68adb7585ea5d7e0",
+          "page": 25,
+          "label": "L'ordre ABCDE : voies aériennes, respiration, circulation, conscience, corps entier (en anglais)",
+          "note": "Cours OMS/CICR qui explique pourquoi on règle chaque problème avant le suivant. Destiné aux soignants ; certains gestes demandent une formation."
+        }
+      ]
+    },
+    {
+      "id": "bleeding",
+      "label": "Saignement, coupure ou plaie",
+      "hint": "Hémorragie, saignement abondant, coupure profonde, sang qui coule : appuyez fort sur la plaie. Garrot, plaie sale ou infectée",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 9,
+          "label": "Arrêter le saignement en appuyant fort (en anglais)",
+          "note": "Appuyer fort et sans relâcher avec un linge propre plié, en ajouter un par-dessus sans retirer le premier, et combien de temps tenir."
+        },
+        {
+          "doc": "video-YJB3fI3T1oo",
+          "label": "Vidéo : appuyer sur une hémorragie (en anglais)",
+          "note": "Démonstration de la Croix-Rouge américaine (environ 5 minutes, sous-titres) : trouver d'où vient le sang, poser un linge et appuyer fort."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 13,
+          "label": "Bien nettoyer une plaie (en anglais)",
+          "note": "Pourquoi laver évite l'infection : beaucoup d'eau propre qui coule, eau savonneuse si la plaie est sale, rinçage des plaies profondes."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 19,
+          "label": "Reconnaître une plaie infectée (en anglais)",
+          "note": "Gonflement, rougeur, chaleur, pus, mauvaise odeur ; la fièvre et les ganglions montrent que l'infection s'étend. La page suivante traite de la septicémie."
+        }
+      ],
+      "urgent": [
+        "hémorragie",
+        "hemorragies",
+        "saigne beaucoup",
+        "saignement abondant",
+        "saigne abondamment",
+        "pisse le sang"
+      ]
+    },
+    {
+      "id": "closing",
+      "label": "Faut-il recoudre ? Faut-il un médecin ?",
+      "hint": "Plaie ouverte, éraflure, écorchure, points de suture, vaccin contre le tétanos",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 14,
+          "label": "Soigner une plaie et savoir quand la refermer (en anglais)",
+          "note": "Garder la plaie propre et couverte, changer le pansement ; quelles plaies laisser ouvertes, dont celles de plus de 12 heures."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 16,
+          "label": "Quand des points sont utiles (en anglais)",
+          "note": "Quelles coupures recoudre, avec une méthode illustrée. Une plaie profonde mal refermée est dangereuse. C'est un geste de soignant, à ne pas improviser."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 275,
+          "label": "Coupures et éraflures : nettoyer, couvrir, consulter (en anglais)",
+          "note": "Laver à l'eau courante, couvrir, et demander un avis si le vaccin contre le tétanos n'est pas à jour, ou en cas d'infection ou de fièvre."
+        }
+      ]
+    },
+    {
+      "id": "burn",
+      "label": "Brûlure",
+      "hint": "Brûlé ou brûlée par le feu, l'eau bouillante, l'huile, un produit chimique ou l'électricité, brûlure à la main : eau du robinet tiède ou fraîche 10 à 20 minutes",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 288,
+          "label": "Refroidir la brûlure à l'eau courante (en anglais)",
+          "note": "Gestes de la Croix-Rouge internationale (2025) pour les brûlures par la chaleur ou un produit chimique, quoi mettre ensuite, et pourquoi ne pas percer les cloques."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 289,
+          "label": "Quand une brûlure est une urgence (en anglais)",
+          "note": "Brûlure étendue, profonde, près du visage, de la gorge ou des parties intimes, chimique ou électrique. Signes d'infection ; surveiller qu'un enfant ne prenne pas froid."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 38,
+          "label": "Brûlure légère ou grave : la règle de la paume (en anglais)",
+          "note": "Refroidir une petite brûlure, reconnaître une brûlure grave (la paume de la personne vaut environ 1 % du corps), et quoi faire en route."
+        }
+      ]
+    },
+    {
+      "id": "bone",
+      "label": "Fracture, os cassé, luxation ou entorse",
+      "hint": "Jambe cassée, bras cassé, cheville tordue, foulure, épaule déboîtée, bleu, attelle, écharpe : ne bougez pas le membre, ne le redressez pas",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 29,
+          "label": "Cassé, déboîté ou foulé ? (en anglais)",
+          "note": "Comment faire la différence, et pourquoi garder le membre immobile et demander de l'aide si l'on ne sait pas."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 30,
+          "label": "Fabriquer une attelle et une écharpe (en anglais)",
+          "note": "Étapes dessinées pour immobiliser bras, jambe, cuisse ou doigt avec du carton ou une planche, puis vérifier chaleur et sensibilité des doigts."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 301,
+          "label": "Fractures et entorses : ne pas bouger (en anglais)",
+          "note": "Croix-Rouge internationale (2025) : traiter tout membre blessé comme cassé, l'immobiliser, le refroidir 20 minutes au plus, surveiller saignement et état de choc."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 36,
+          "label": "Entorses et bleus : repos, froid, bandage, membre surélevé (en anglais)",
+          "note": "Reconnaître une entorse, quoi faire, comment enrouler une bande, et les bleus qui cachent quelque chose de plus grave."
+        }
+      ]
+    },
+    {
+      "id": "breathing",
+      "label": "Ne respire plus, inconscient ou s'étouffe",
+      "hint": "Étouffement, enfant ou bébé qui s'étouffe, avale de travers, arrêt cardiaque, massage cardiaque, défibrillateur, évanoui ou évanouie, ne répond pas, noyade",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 159,
+          "label": "Ne répond pas et ne respire pas normalement : masser tout de suite (en anglais)",
+          "note": "Croix-Rouge internationale (2025) : penser à l'arrêt cardiaque, appeler, commencer les compressions. Profondeur, rythme et étapes sur les deux pages suivantes."
+        },
+        {
+          "doc": "video-6eRwgM2Pa4o",
+          "label": "Vidéo : le massage cardiaque sans bouche-à-bouche (en anglais)",
+          "note": "Démonstration américaine (environ 3 minutes, sous-titres). Elle dit d'appeler le numéro américain : en France, appelez le 15, le 18 ou le 112."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 152,
+          "label": "Ne répond pas mais respire : le mettre sur le côté (en anglais)",
+          "note": "Garder la gorge dégagée en tournant la personne sur le côté, et quoi changer si le dos ou le cou peut être touché."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 5,
+          "label": "Étouffement : claques dans le dos et compressions (en anglais)",
+          "note": "Adulte ou enfant qui ne peut ni tousser ni parler, femme enceinte, personne forte ; page suivante : bébé de moins d'un an et noyade."
+        }
+      ],
+      "urgent": [
+        "ne respire plus",
+        "ne respire pas",
+        "respire plus",
+        "respire pas",
+        "ne respirent plus",
+        "arrête de respirer",
+        "arrêté de respirer",
+        "arrêt cardiaque",
+        "arrêt du coeur",
+        "coeur arrêté",
+        "coeur s'est arrêté",
+        "massage cardiaque",
+        "inconscient",
+        "inconsciente",
+        "enfant s'étouffe",
+        "enfant qui s'étouffe",
+        "bébé s'étouffe",
+        "bébé qui s'étouffe",
+        "fils s'étouffe",
+        "fille s'étouffe",
+        "il s'étouffe",
+        "elle s'étouffe",
+        "avale de travers",
+        "not breathing",
+        "cardiac arrest"
+      ]
+    },
+    {
+      "id": "shock",
+      "label": "Pâle, peau froide, en sueur, très faible : état de choc ?",
+      "hint": "Après une hémorragie, une brûlure grave, une forte gastro ou une réaction violente : allongez, couvrez, appelez le 15",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 12,
+          "label": "Reconnaître l'état de choc et agir en attendant (en anglais)",
+          "note": "Ce qu'est l'état de choc (ce n'est pas la peur), ses signes d'alerte et les premiers gestes pendant qu'on cherche de l'aide."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 388,
+          "label": "Allonger la personne et la garder à bonne température (en anglais)",
+          "note": "Croix-Rouge internationale (2025) : comment l'installer, quand lever ou non les jambes, et obtenir des soins d'urgence tout de suite."
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "label": "Choc à la tête, au cou ou au dos",
+      "hint": "Chute, tombé ou tombée, accident de voiture, coup sur la tête, traumatisme crânien, colonne vertébrale, confus ou engourdi après un accident : ne le bougez pas",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 22,
+          "label": "Protéger une colonne vertébrale peut-être touchée (en anglais)",
+          "note": "Quand penser à une blessure du dos, garder cou et dos immobiles, signes à chercher, contrôle simple des mouvements et des sensations."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 24,
+          "label": "Commotion ou blessure grave du cerveau (en anglais)",
+          "note": "Signes légers et graves, surveillance pendant 24 heures, et signes d'un saignement dans le crâne qui exigent une aide immédiate."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 307,
+          "label": "Colonne vertébrale : ne pas bouger, ne pas attacher le cou (en anglais)",
+          "note": "Croix-Rouge internationale (2025) : qui est à risque, toujours appeler les secours, et quand déplacer ou non une personne qui ne répond pas."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 312,
+          "label": "Coup sur la tête : quand appeler les secours (en anglais)",
+          "note": "Questions pour repérer une commotion et liste des signes d'alerte après un coup sur la tête."
+        }
+      ]
+    },
+    {
+      "id": "heatcold",
+      "label": "Trop chaud ou trop froid : coup de chaleur, hypothermie, gelure",
+      "hint": "Canicule, insolation, brûlant et confus ; froid, grelotte, transi, tombé à l'eau, doigts blancs et insensibles, engelure",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 446,
+          "label": "Coup de chaleur : refroidir vite (en anglais)",
+          "note": "Croix-Rouge internationale (2025) : épuisement et coup de chaleur, façons de refroidir, quand appeler les secours. Signes d'alerte à la page suivante."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 57,
+          "label": "Coup de chaleur : signes et refroidissement (en anglais)",
+          "note": "Qui est le plus fragile, signes dangereux, comment refroidir vite. Attention : le bain glacé est dangereux pour une personne âgée ou malade."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 461,
+          "label": "Hypothermie : réchauffer peu à peu (en anglais)",
+          "note": "Retirer les vêtements mouillés, réchauffer doucement, éviter les brûlures avec des objets chauds, et toujours demander une aide médicale."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 60,
+          "label": "Gelures : réchauffer doigts et orteils gelés (en anglais)",
+          "note": "Comment réchauffer, ne pas frotter, et pourquoi une partie dégelée ne doit pas regeler. Pour chauffer le logement, voir le guide sur l'abri."
+        }
+      ],
+      "urgent": [
+        "coup de chaleur",
+        "coup de chaud",
+        "hypothermie",
+        "heat stroke"
+      ]
+    },
+    {
+      "id": "allergy",
+      "label": "Allergie grave",
+      "hint": "Lèvres ou gorge gonflées, gêne pour respirer, plaques partout après un insecte, un aliment ou un médicament : appelez le 15, stylo d'adrénaline",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 55,
+          "label": "Allergie légère ou choc anaphylactique ? (en anglais)",
+          "note": "Signes d'une allergie grave et quand il faut de l'adrénaline (« epinephrine » en anglais). La page suivante montre où piquer."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 376,
+          "label": "Aider la personne à utiliser son stylo d'adrénaline (en anglais)",
+          "note": "Arrêter le contact avec la cause, aider à prendre le traitement prescrit. La page suivante parle de l'appel aux secours et des rechutes."
+        }
+      ]
+    },
+    {
+      "id": "snakebite",
+      "label": "Morsure de serpent",
+      "hint": "Vipère, mordu ou mordue par un serpent, traces de crochets : restez immobile, appelez le 15 ou le 112",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 340,
+          "label": "Garder la personne le plus immobile possible (en anglais)",
+          "note": "Bras en écharpe, ne pas marcher sur une jambe mordue, retirer bagues et bracelets avant que cela gonfle. Croix-Rouge internationale (2025)."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 342,
+          "label": "Ni garrot, ni succion, ni glace, ni entaille (en anglais)",
+          "note": "Ces gestes peuvent aggraver. Aussi : laver la plaie, porter la personne si l'aide est loin, décrire le serpent aux soignants."
+        }
+      ]
+    },
+    {
+      "id": "animal-bite",
+      "label": "Morsure d'animal ou d'humain",
+      "hint": "Mordu ou mordue par un chien, un chat, un rat, une chauve-souris ou une personne, griffure, rage",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 323,
+          "label": "Laver la morsure à l'eau propre (en anglais)",
+          "note": "Nettoyer au plus vite avec de l'eau propre et du savon, pourquoi une morsure s'infecte, et le risque de rage."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 324,
+          "label": "Quand consulter après une morsure (en anglais)",
+          "note": "Arrêter d'abord le saignement, puis demander des soins si la plaie est ouverte, pour le tétanos, le risque de rage ou une infection."
+        }
+      ]
+    },
+    {
+      "id": "sting",
+      "label": "Tique, piqûre d'insecte, araignée ou méduse",
+      "hint": "Tique accrochée, maladie de Lyme, piqûre de guêpe, d'abeille, de frelon ou de moustique, morsure de tique ou d'araignée, vive, méduse",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 328,
+          "label": "Retirer une tique ou un dard d'abeille (en anglais)",
+          "note": "Tirer la tique au ras de la peau (en France : tire-tique), gratter le dard avec une carte rigide, puis nettoyer et refroidir."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 334,
+          "label": "Méduse et poisson qui pique (en anglais)",
+          "note": "Rincer à l'eau de mer, eau chaude contre la douleur, retirer les filaments sans se piquer, ne pas frotter. Utile pour la vive."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 54,
+          "label": "Araignées et scorpions (en anglais)",
+          "note": "La plupart des piqûres sont sans gravité : garder immobile, froid contre la douleur, signes qui demandent un médecin."
+        }
+      ]
+    },
+    {
+      "id": "poison",
+      "label": "Empoisonnement, intoxication : produit avalé",
+      "hint": "Produit ménager, eau de Javel bue, médicaments en trop (surdose), pesticide, essence, pile bouton, champignon : ne faites pas vomir, appelez un centre antipoison ou le 15",
+      "read": [
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 348,
+          "label": "Les premiers gestes pour tout empoisonnement (en anglais)",
+          "note": "Arrêter le contact, chercher quel produit et quelle quantité, appeler un centre antipoison ou les secours et suivre leurs consignes. Ne pas faire vomir."
+        },
+        {
+          "doc": "med-2e83e22162a9a006",
+          "page": 347,
+          "label": "Ne pas faire vomir, ne donner ni lait, ni eau, ni charbon (en anglais)",
+          "note": "Sauf si un centre antipoison le demande. La page donne aussi les signes d'un empoisonnement. Croix-Rouge internationale (2025)."
+        }
+      ],
+      "urgent": [
+        "bu de la javel",
+        "bu de l'eau de javel",
+        "avalé de la javel",
+        "avalé de l'eau de javel",
+        "bu du white spirit",
+        "bu de l'essence",
+        "bu du gasoil",
+        "bu de l'antigel",
+        "bu du détergent",
+        "bu du produit",
+        "bu un produit",
+        "avalé un produit",
+        "avalé du produit",
+        "produit avalé",
+        "avalé une pile",
+        "avalé des médicaments",
+        "avalé des comprimés",
+        "faire vomir",
+        "centre antipoison"
+      ]
+    },
+    {
+      "id": "diarrhea",
+      "label": "Diarrhée, vomissements ou déshydratation",
+      "hint": "Gastro, vomit, selles liquides, eau douteuse, bébé ou personne âgée déshydratée, bouche sèche, ne fait plus pipi",
+      "read": [
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 20,
+          "label": "Reconnaître la déshydratation et son aggravation (en anglais)",
+          "note": "Premiers signes, signes de danger (dont le pli de peau qui reste marqué) et pourquoi les jeunes enfants risquent plus."
+        },
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 22,
+          "label": "Préparer une boisson de réhydratation maison (en anglais)",
+          "note": "Recette précise avec sel et sucre ou céréales, comment la goûter, quelle quantité après chaque selle. En France, préférez les sachets SRO de pharmacie."
+        },
+        {
+          "doc": "med-d9ac20e4a9829e89",
+          "page": 8,
+          "label": "Diarrhée de l'enfant : boire, manger, pas de médicament qui bloque (en anglais)",
+          "note": "Quantité de boisson de réhydratation pour les petits, continuer à nourrir et allaiter, éviter les médicaments contre la diarrhée."
+        },
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 25,
+          "label": "Signes de danger : vomissements et diarrhée (en anglais)",
+          "note": "Sang, beaucoup de selles liquides en peu de temps, diarrhée qui dure des semaines, et personnes les plus fragiles."
+        }
+      ]
+    },
+    {
+      "id": "sudden",
+      "label": "Douleur dans la poitrine, AVC, convulsions ou diabète",
+      "hint": "Infarctus, crise cardiaque, visage de travers, bras faible, parle mal, crise d'épilepsie, diabétique confus, hypoglycémie : appelez le 15",
+      "read": [
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 28,
+          "label": "Les signes d'une crise cardiaque (en anglais)",
+          "note": "Signes chez l'homme et chez la femme, premiers gestes. La page cite des médicaments : n'en donnez que si le 15 le demande."
+        },
+        {
+          "doc": "med-f0d080c42e81de5f",
+          "page": 20,
+          "label": "AVC : visage, bras, parole, vite à l'hôpital (en anglais)",
+          "note": "Reconnaître un accident vasculaire cérébral et pourquoi les premières heures comptent."
+        },
+        {
+          "doc": "med-443ae5cfaa6ecc68",
+          "page": 51,
+          "label": "Que faire pendant une crise de convulsions (en anglais)",
+          "note": "Dégager autour, tourner sur le côté, ne pas maintenir de force, et les causes qui exigent une aide médicale urgente."
+        },
+        {
+          "doc": "med-a840a35b017c5748",
+          "page": 31,
+          "label": "Sucre trop bas chez un diabétique (en anglais)",
+          "note": "Signes de danger, donner du sucre si la personne est consciente, et quand demander de l'aide si elle ne va pas mieux."
+        }
+      ],
+      "urgent": [
+        "avc",
+        "accident vasculaire",
+        "crise cardiaque",
+        "infarctus",
+        "visage paralysé",
+        "bouche de travers",
+        "bouche tordue",
+        "stroke"
+      ]
+    },
+    {
+      "id": "nohelp",
+      "label": "Plus de téléphone ou secours trop loin",
+      "hint": "Beaucoup de blessés, pas d'ambulance, envoyer chercher de l'aide, transporter un blessé, brancard",
+      "read": [
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 4,
+          "label": "Les signes qui interdisent de soigner à la maison (en anglais)",
+          "note": "Liste (2025) des signes de maladie grave pour lesquels il faut un soignant au plus vite."
+        },
+        {
+          "doc": "clinical-fe3d008bfe1dd1a2",
+          "page": 5,
+          "label": "Quand et comment aller chercher un soignant (en anglais)",
+          "note": "Faire venir le soignant ou porter la personne, envoyer un messager sûr avec un rapport écrit (fiche à la page suivante)."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 128,
+          "label": "Comment les équipes installent un poste de soins (en anglais)",
+          "note": "Manuel de bénévoles américains formés : où regrouper et soigner les blessés en attendant leur transport vers l'hôpital."
+        },
+        {
+          "doc": "clinical-14def41d1ef369f1",
+          "page": 26,
+          "label": "Déplacer un blessé grave sur un brancard (en anglais)",
+          "note": "Dessin : soulever la personne sans la plier, tête et cou immobiles."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "En France : 15 (SAMU), 18 (pompiers), 112 (partout en Europe), 114 par SMS si vous ne pouvez pas parler, 196 pour un secours en mer. Certaines vidéos citent un numéro américain ou britannique : ne le composez pas."
+    },
+    {
+      "text": "Hémorragie d'un bras ou d'une jambe : si appuyer ne suffit pas ou n'est pas possible, posez un garrot à 5–7 cm au-dessus de la plaie, jamais sur une articulation. Serrez jusqu'à l'arrêt du sang, notez l'heure, ne desserrez pas, appelez le 15. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "text": "Massage cardiaque : 100 à 120 appuis par minute. Adulte : 30 appuis puis 2 insufflations, environ 5 cm de profondeur. Enfant et bébé : 15 appuis puis 2 insufflations. Si vous ne savez pas souffler, massez sans arrêt. Les manuels anglais donnent parfois d'autres rythmes. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "text": "Étouffement, si la personne ne peut ni parler ni tousser : 1 à 5 claques dans le dos, puis 1 à 5 compressions du ventre, et recommencez. Bébé, femme enceinte ou personne très forte : compressions sur la poitrine, jamais sur le ventre. Appelez toujours les secours. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "text": "Produit avalé ou intoxication : ne faites pas vomir, ne donnez rien à boire. Centres antipoison, jour et nuit : Angers 02 41 48 21 21, Lille 0800 59 59 59, Paris 01 40 05 48 48. Malaise, convulsions ou gêne pour respirer : le 15 d'abord."
+    },
+    {
+      "text": "Brûlure : au moins 10 minutes, si possible 20, sous l'eau courante tempérée à faible pression. Ôtez bagues et vêtements qui ne collent pas. Brûlure plus grande que la moitié de la paume, au visage, aux mains, chimique ou électrique : appelez le 15. Rien sur la plaie, ne percez pas les cloques. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "text": "Ne répond pas mais respire : mettez la personne sur le côté, sauf après un accident ou une chute : laissez-la alors sur le dos et surveillez sa respiration ; ne la tournez que si elle vomit. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "text": "Tique : retirez-la vite avec un tire-tique, sans éther, alcool ni huile. Surveillez la peau pendant au moins un mois : une plaque rouge qui s'agrandit ou de la fièvre demande un médecin (maladie de Lyme). (Source : agences régionales de santé.)"
+    },
+    {
+      "text": "N'enlevez jamais un objet planté dans une plaie : calez-le et appelez le 15. (Source : PSC, juillet 2026.)"
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 342,
+      "text": "Morsure de serpent : ne posez pas de garrot, n'aspirez pas le venin, ne mettez pas de glace, ne frottez pas et n'entaillez pas la plaie ; cela peut aggraver."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 328,
+      "text": "Piqûre ou morsure dans la bouche ou à la gorge : appelez les secours tout de suite, le gonflement peut empêcher de respirer."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 17,
+      "text": "La rage est mortelle dès que les signes apparaissent. Elle est très rare en France, mais une morsure ou griffure de chauve-souris, ou d'un animal revenu de l'étranger, demande un avis médical immédiat pour décider d'un vaccin."
+    },
+    {
+      "doc": "clinical-fe3d008bfe1dd1a2",
+      "page": 4,
+      "text": "Grosse perte de sang, personne impossible à réveiller, grande difficulté à respirer, plus rien bu depuis un jour ou plus : c'est trop grave pour être soigné à la maison. Cherchez un soignant au plus vite."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 10,
+      "text": "Après un saignement, surveillez : confusion, cœur très rapide, peau froide, moite et pâle. Ce sont les signes d'une perte de sang dangereuse."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 10,
+      "text": "Ce manuel anglais ne garde le garrot qu'en dernier recours, quand appuyer ne ralentit pas le sang. La consigne française est la même sur le fond : appuyer d'abord ; garrot sans attendre si cela ne suffit pas ou est impossible."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 11,
+      "text": "Après un garrot, il faut l'hôpital au plus vite : ce manuel avertit que le membre peut être perdu après 2 ou 3 heures. Ne retirez pas le garrot vous-même."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 256,
+      "text": "Tout saignement grave demande d'appeler les secours : 15, 18 ou 112."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 20,
+      "text": "Fièvre ou température très basse, cœur et respiration rapides, confusion : l'infection s'est étendue (septicémie). Appelez le 15."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 289,
+      "text": "Brûlure étendue, profonde, au visage, à la gorge ou aux parties intimes, chimique, électrique ou par des flammes : appelez les secours."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 38,
+      "text": "Brûlure profonde, sur 10 % du corps ou plus, sur une articulation, ou brûlure chez un enfant : c'est dangereux, demandez de l'aide."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 24,
+      "text": "Après un coup sur la tête : confusion qui augmente, mal de tête qui empire, perte de connaissance ou convulsions peuvent révéler un saignement dans le crâne. Appelez le 15."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 307,
+      "text": "Dos ou cou peut-être touché : appelez toujours les secours. Ne déplacez pas une personne qui ne répond pas, sauf danger immédiat."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 446,
+      "text": "Forte chaleur : appelez les secours si la personne est confuse, a un comportement étrange, ne répond plus, convulse ou dépasse 39 °C."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 461,
+      "text": "Hypothermie : appelez les secours dans tous les cas et surveillez la conscience et la respiration."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 59,
+      "text": "Hypothermie grave (32 °C ou moins, inconscient, ne grelotte plus) : manipulez la personne très doucement et obtenez vite de l'aide."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 377,
+      "text": "Allergie grave : appelez le 15 dès que vous y pensez. Les signes peuvent revenir des heures après une amélioration."
+    },
+    {
+      "doc": "med-443ae5cfaa6ecc68",
+      "page": 30,
+      "text": "Remettre un os en place et poser un plâtre est un travail de soignant. En attendant, gardez le membre immobile."
+    },
+    {
+      "doc": "med-d9ac20e4a9829e89",
+      "page": 7,
+      "text": "Un enfant déshydraté qui ne va pas vite mieux avec la boisson de réhydratation doit voir un soignant."
+    },
+    {
+      "doc": "med-f0d080c42e81de5f",
+      "page": 20,
+      "text": "AVC possible : hôpital tout de suite, appelez le 15. Le traitement marche surtout dans les premières heures."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 347,
+      "text": "Empoisonnement : ne faites pas vomir. Ni lait, ni eau, ni charbon actif, sauf demande du centre antipoison."
+    },
+    {
+      "doc": "med-68adb7585ea5d7e0",
+      "page": 9,
+      "text": "Ce cours de soins d'urgence est destiné aux soignants : certains gestes et appareils demandent une vraie formation."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "clinical-660fbc63f3545bd0",
+      "page": 4,
+      "label": "La trousse de soins à garder chez soi (en anglais)",
+      "note": "Liste (2025) : gants, compresses, bandes, sparadrap et autres, avec les pages qui expliquent leur usage. Les pages d'avant disent comment l'entretenir."
+    },
+    {
+      "doc": "db4d9783fca34b",
+      "page": 2,
+      "label": "Liste américaine du sac d'urgence (en anglais)",
+      "note": "Trousse de secours, sifflet, masque, bâche ; la première page ajoute ordonnances, lunettes et livre de secourisme. En France, voir aussi le kit « 72 heures »."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 46,
+      "label": "La pochette de secours des bénévoles américains (en anglais)",
+      "note": "Contenu minimal (2019) : pansements, compresses, écharpes triangulaires, bandes. Gants, lampes et outils à la page d'avant."
+    },
+    {
+      "doc": "med-c1d102b9e751af81",
+      "page": 233,
+      "label": "Le sac de secours de la Croix-Rouge et son entretien (en anglais)",
+      "note": "Annexe de 2006 : garder le sac propre et complet, improviser, liste détaillée. Écrit pour des secouristes en zone de conflit ; édition ancienne."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 23,
+      "label": "Se former aux premiers secours (en anglais)",
+      "note": "Conseil américain : avoir une trousse et suivre une formation. En France, demandez la formation PSC à la Croix-Rouge, à la Protection civile ou aux pompiers."
+    },
+    {
+      "doc": "med-a840a35b017c5748",
+      "page": 31,
+      "label": "Diabète : porter une carte et prévenir ses proches (en anglais)",
+      "note": "Avoir sur soi un bracelet ou une carte avec la maladie et les médicaments, et apprendre aux proches les signes de danger."
+    },
+    {
+      "doc": "med-2e83e22162a9a006",
+      "page": 377,
+      "label": "Allergie : garder la carte et le traitement sur soi (en anglais)",
+      "note": "Éviter ce qui déclenche l'allergie et vérifier que les proches savent où est le médicament prescrit."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "med-2e83e22162a9a006",
+      "label": "Recommandations internationales de premiers secours 2025 (en anglais)",
+      "note": "Croix-Rouge et Croissant-Rouge, sujet par sujet, avec les gestes clés. Document détaillé, écrit pour les formateurs."
+    },
+    {
+      "doc": "clinical-14def41d1ef369f1",
+      "label": "Là où il n'y a pas de docteur (2025) : chapitre 10, premiers secours (en anglais)",
+      "note": "Le chapitre du célèbre livre de santé villageois : état de choc, saignements, plaies, brûlures, fractures, transport des blessés."
+    },
+    {
+      "doc": "video-k98ilfQmUWw",
+      "label": "Vidéo : poser un garrot (en anglais)",
+      "note": "Croix-Rouge américaine (environ 3 minutes, sous-titres) : placer et serrer un garrot à tourniquet sur un bras ou une jambe."
+    },
+    {
+      "doc": "video-GmqXqwSV3bo",
+      "label": "Vidéo : la position sur le côté (en anglais)",
+      "note": "St John Ambulance (environ 2 min 30, sous-titres) : tourner une personne qui ne répond pas mais respire. Numéros britanniques cités : en France, 15 ou 112."
+    },
+    {
+      "doc": "video-in8j2Q2z3HE",
+      "label": "Vidéo : utiliser un défibrillateur sur un adulte (en anglais)",
+      "note": "Croix-Rouge américaine (environ 3 minutes, sous-titres) : allumer l'appareil, coller les électrodes, suivre la voix."
+    },
+    {
+      "doc": "video-HGBBu4zr8sM",
+      "label": "Vidéo : aider quelqu'un qui s'étouffe (en anglais)",
+      "note": "St John Ambulance (environ 2 min 30, sous-titres) : reconnaître l'étouffement, claques dans le dos, compressions du ventre."
+    },
+    {
+      "doc": "video-W-Us9IP33Gs",
+      "label": "Vidéo : aider quelqu'un épuisé par la chaleur (en anglais)",
+      "note": "Croix-Rouge britannique (environ 3 minutes, sous-titres) : peau pâle et moite, vertiges ; ombre, repos, petites gorgées d'eau. Numéro britannique cité."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/First_aid",
+      "title": "First aid",
+      "label": "Encyclopédie : premiers secours (MDWiki) (en anglais)",
+      "note": "Vue d'ensemble avec des liens vers saignements, brûlures, réanimation, état de choc. Pour comprendre, pas pour agir pas à pas."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Simple_triage_and_rapid_treatment",
+      "title": "Simple triage and rapid treatment",
+      "label": "Encyclopédie : le tri des blessés, pour secouristes formés (MDWiki) (en anglais)",
+      "note": "Comment des secouristes formés classent de nombreux blessés en quatre couleurs selon la marche, la respiration, le pouls. Ne remplace pas une formation."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Psychological_first_aid",
+      "title": "Psychological first aid",
+      "label": "Encyclopédie : premiers secours psychologiques (MDWiki) (en anglais)",
+      "note": "Soutenir les gens juste après une catastrophe : sécurité, écoute sans pression, aide pratique, orientation. Pour comprendre."
+    }
+  ],
+  "related": [
+    "shelter",
+    "health",
+    "water",
+    "sanitation"
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "id": "sanitation",
+  "mode": "now",
+  "title": "Toilettes, déchets et hygiène sans eau courante",
+  "short": "Assainissement, toilettes de secours, lavage des mains, ordures, gastro",
+  "intro": "Quand la chasse d'eau ne marche plus ou que les égouts débordent : toilettes de secours, mains propres avec peu d'eau, ordures, et comment éviter que la gastro passe à toute la maison. Le guide donne aussi les signes qui demandent un médecin. Les textes cités sont en anglais.",
+  "keywords": [
+    "hygiène",
+    "assainissement",
+    "toilettes",
+    "WC",
+    "chasse d'eau",
+    "toilettes sèches",
+    "seau",
+    "sac",
+    "sciure",
+    "latrine",
+    "feuillées",
+    "égout",
+    "égouts",
+    "tout-à-l'égout",
+    "fosse septique",
+    "refoulement",
+    "se laver",
+    "lavage des mains",
+    "savon",
+    "gel hydroalcoolique",
+    "douche",
+    "papier toilette",
+    "couches",
+    "protections périodiques",
+    "règles",
+    "déchets",
+    "ordures",
+    "poubelle",
+    "rats",
+    "mouches",
+    "compost",
+    "contagion",
+    "épidémie",
+    "choléra",
+    "désinfecter",
+    "nettoyer",
+    "boue",
+    "toilet",
+    "hygiene",
+    "sanitation",
+    "garbage",
+    "handwashing"
+  ],
+  "choices": [
+    {
+      "id": "noflush",
+      "label": "Toilettes sans eau : la chasse d'eau ne marche plus",
+      "hint": "Coupure d'eau, WC bouchés, assainissement en panne, égout cassé, toilettes de secours avec un seau, un sac et de la sciure",
+      "read": [
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 74,
+          "label": "Vérifier les égouts avant d'utiliser les tuyaux (en anglais)",
+          "note": "Où chercher un dégât, et arrêter de vider toilettes, cuisine et douche jusqu'à la réparation (2020)."
+        },
+        {
+          "doc": "c6155c3ed58c35",
+          "page": 13,
+          "label": "Faire des toilettes de secours avec des sacs (en anglais)",
+          "note": "Deux sacs dans la cuvette ou un seau, bien les nouer, hygiène quand l'eau est coupée longtemps. Guide norvégien."
+        },
+        {
+          "doc": "med-d57916742d1eec74",
+          "page": 4,
+          "label": "L'OMS : sacs plastique et toilettes chimiques (en anglais)",
+          "note": "Sacs solides et fermés si aucune latrine n'est possible, collecte et enterrement."
+        },
+        {
+          "doc": "ec27c9c3c6b74c",
+          "page": 110,
+          "label": "Seau avec sac et couvercle (en anglais)",
+          "note": "Livre américain de 1987 sur les abris : urine et selles, seau de 19 litres avec couvercle. Produits cités dépassés."
+        }
+      ]
+    },
+    {
+      "id": "latrine",
+      "label": "Des toilettes dehors pour plusieurs jours",
+      "hint": "Creuser une latrine au jardin ou en terrain libre, feuillées",
+      "read": [
+        {
+          "doc": "med-0e083d57bbe5021a",
+          "page": 12,
+          "label": "Creuser une tranchée simple (en anglais)",
+          "note": "En contrebas de l'eau, appuis pour les pieds, couvrir de terre, reboucher, cacher la vue (2012)."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 8,
+          "label": "Où la placer sans polluer l'eau (en anglais)",
+          "note": "Distance des puits, rivières et sources, profondeur de l'eau, terrain inondable à éviter (2017)."
+        },
+        {
+          "doc": "med-d57916742d1eec74",
+          "page": 2,
+          "label": "L'OMS : tranchées et latrines familiales (en anglais)",
+          "note": "Dans les premiers jours : couvrir au moins une fois par jour, fermer quand c'est plein."
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "label": "Se laver avec peu d'eau",
+      "hint": "Hygiène des mains, plus de savon, gel hydroalcoolique, toilette au gant, robinet de fortune",
+      "read": [
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 3,
+          "label": "Bien se laver les mains, même sans savon (en anglais)",
+          "note": "Les quatre étapes, entre les doigts et les ongles, sable ou cendre à défaut de savon (2017)."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 4,
+          "label": "Quand se laver, et fabriquer un lave-mains (en anglais)",
+          "note": "Moments importants, et bouteille percée qui économise l'eau (2017)."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 134,
+          "label": "Gel et hygiène avec les moyens du bord (en anglais)",
+          "note": "Durée du lavage, taux d'alcool du gel, gants, déchets souillés en sac (2019)."
+        }
+      ]
+    },
+    {
+      "id": "garbage",
+      "label": "Les ordures s'entassent",
+      "hint": "Poubelle, déchets, restes de nourriture, plus de ramassage, mouches et rats",
+      "read": [
+        {
+          "doc": "med-c6ff5672759900f4",
+          "page": 1,
+          "label": "L'OMS : pourquoi les déchets deviennent dangereux (en anglais)",
+          "note": "Mouches, rats et moustiques attirés ; la page 2 parle des déchets de la maison."
+        },
+        {
+          "doc": "med-e7a8569d25995a83",
+          "page": 24,
+          "label": "Brûler ou enterrer ? (en anglais)",
+          "note": "Fumée toxique du plastique, petits trous loin de l'eau (2012). En France, brûler ses déchets est interdit."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 29,
+          "label": "À faire et à ne pas faire (en anglais)",
+          "note": "Récipients fermés, sortir les ordures, ne pas les laisser s'accumuler. Guide ancien."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 6,
+          "label": "Éloigner les mouches et fabriquer un piège (en anglais)",
+          "note": "Comment elles portent les microbes, et un piège avec une bouteille (2017)."
+        }
+      ]
+    },
+    {
+      "id": "diarrhea",
+      "label": "Quelqu'un a la diarrhée ou vomit",
+      "hint": "Gastro d'un adulte, d'un enfant ou d'un bébé",
+      "read": [
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 20,
+          "label": "Signes de déshydratation (en anglais)",
+          "note": "Premiers signes, yeux creux, pli de peau, creux sur la tête du bébé (2017)."
+        },
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 22,
+          "label": "Préparer une boisson de réhydratation (en anglais)",
+          "note": "Recette précise et quantités ; la page 24 parle des sachets. En France, demandez des SRO en pharmacie."
+        },
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 25,
+          "label": "Signes de danger (en anglais)",
+          "note": "Diarrhée très liquide et soudaine, sang dans les selles (2017)."
+        },
+        {
+          "doc": "med-d9ac20e4a9829e89",
+          "page": 7,
+          "label": "L'enfant déshydraté (en anglais)",
+          "note": "Pourquoi il risque plus, continuer à allaiter, demander de l'aide s'il ne va pas vite mieux."
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "label": "Éviter la contagion dans la maison",
+      "hint": "Gastro, épidémie, choléra, s'occuper d'un malade sans l'attraper, désinfecter",
+      "read": [
+        {
+          "doc": "med-f5c6cb5340c1fd3d",
+          "label": "MSF : mains, nourriture et maison pendant une épidémie (en anglais)",
+          "note": "Moments pour se laver, hygiène des aliments, nettoyer surfaces et linge souillés. Écrit pour des soignants."
+        },
+        {
+          "doc": "med-8bd4770a63b99cc6",
+          "page": 29,
+          "label": "Choléra : l'affaire de tous (en anglais)",
+          "note": "Boire beaucoup, se laver les mains, amener les malades aux soins, eau sûre et toilettes (2017)."
+        },
+        {
+          "doc": "med-3a93d7d4c97d404d",
+          "page": 4,
+          "label": "L'OMS : quatre moments pour se laver les mains (en anglais)",
+          "note": "Après les toilettes, avant de cuisiner, avant de nourrir un enfant, après l'avoir changé."
+        }
+      ]
+    },
+    {
+      "id": "floodmess",
+      "label": "Égout ou eau d'inondation dans la maison",
+      "hint": "Refoulement, pièces inondées, boue, nettoyer après la crue",
+      "read": [
+        {
+          "doc": "1f738924576334",
+          "page": 9,
+          "label": "Après une inondation : rester en bonne santé (en anglais)",
+          "note": "L'eau contient égouts et produits chimiques ; protections, nettoyer et désinfecter tout ce qui a été mouillé (2020)."
+        },
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 2,
+          "label": "Nettoyer la vaisselle (en anglais)",
+          "note": "Laver, puis faire bouillir ou désinfecter (2007). Dose de Javel américaine : préférez faire bouillir."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Réserve d'eau faible : gardez l'eau propre pour boire. Pour la chasse d'eau, prenez de l'eau de pluie ou de piscine, seulement si les égouts marchent."
+    },
+    {
+      "text": "Fosse septique inondée ou égouts qui remontent : n'utilisez plus vos toilettes ni vos éviers, et prévenez la mairie."
+    },
+    {
+      "text": "Latrine dehors : loin de toute eau. Par prudence, gardez au moins 35 m avec un puits, comme le veut la règle française pour les fosses. Demandez à la mairie si la coupure dure."
+    },
+    {
+      "text": "Bébé, personne âgée ou malade qui ne garde plus les boissons, n'urine presque plus ou devient très endormi : appelez le 15."
+    },
+    {
+      "text": "Ne mélangez jamais la Javel avec un autre produit : gaz toxique. Les doses de Javel des manuels américains ne valent pas pour la Javel française à 2,6 %."
+    },
+    {
+      "doc": "med-8bd4770a63b99cc6",
+      "page": 25,
+      "text": "Beaucoup de diarrhée liquide en peu de temps, du sang ou du mucus, ou une diarrhée de plusieurs semaines sont des signes de danger."
+    },
+    {
+      "doc": "med-8bd4770a63b99cc6",
+      "page": 29,
+      "text": "Pendant une épidémie de choléra, amenez les malades aux soins : certains ont besoin d'une perfusion."
+    },
+    {
+      "doc": "med-d9ac20e4a9829e89",
+      "page": 7,
+      "text": "Un enfant se déshydrate vite. S'il ne va pas rapidement mieux en buvant, demandez de l'aide."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 74,
+      "text": "Si les égouts sont abîmés, ne videz plus toilettes, cuisine, douche ni bain avant la réparation."
+    },
+    {
+      "doc": "med-e7a8569d25995a83",
+      "page": 24,
+      "text": "Brûler du plastique ou du caoutchouc dégage des produits toxiques ; des déchets chimiques enterrés peuvent polluer l'eau à boire."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 134,
+      "text": "Mettez gants et pansements souillés dans un sac marqué, à part des autres déchets."
+    },
+    {
+      "doc": "med-953dfe1df69e0773",
+      "page": 8,
+      "text": "Pas de latrine sur un terrain inondable, ni près d'un puits, d'une rivière ou d'une source."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 29,
+      "label": "Le nécessaire d'hygiène du kit (en anglais)",
+      "note": "Liste américaine (2019) : papier toilette, sacs, seau avec couvercle, gel, protections périodiques."
+    },
+    {
+      "doc": "c6155c3ed58c35",
+      "page": 13,
+      "label": "Quoi garder à la maison (en anglais)",
+      "note": "Lingettes, gel, gants, papier, sacs, couches, protections. Guide norvégien."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 21,
+      "label": "En plus : savon, gel, produits d'hygiène (en anglais)",
+      "note": "Gel avec au moins 60 % d'alcool (2020)."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 74,
+      "label": "Savoir vérifier ses égouts (en anglais)",
+      "note": "Où un dégât se voit ou se sent, pour le savoir avant (2020)."
+    },
+    {
+      "doc": "med-953dfe1df69e0773",
+      "page": 4,
+      "label": "Fabriquer un lave-mains à l'avance (en anglais)",
+      "note": "Avec une bouteille et des objets de la maison (2017)."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "med-d57916742d1eec74",
+      "label": "OMS : les solutions de toilettes en urgence (en anglais)",
+      "note": "Quatre pages : tranchées, latrines, sacs, toilettes chimiques. Pour équipes de secours."
+    },
+    {
+      "doc": "med-e8a37d03a1e05532",
+      "label": "OMS : organiser les toilettes en urgence (en anglais)",
+      "note": "Évaluer les besoins et prévoir, phase par phase."
+    },
+    {
+      "doc": "med-ece1337373486dc8",
+      "label": "OMS : faire adopter l'hygiène (en anglais)",
+      "note": "Pourquoi les gestes comptent le plus contre la diarrhée."
+    },
+    {
+      "doc": "med-0e083d57bbe5021a",
+      "label": "Construire des toilettes (chapitre complet) (en anglais)",
+      "note": "De la tranchée aux toilettes sèches et à compost : choix, place et construction."
+    },
+    {
+      "doc": "med-953dfe1df69e0773",
+      "label": "Eau et hygiène : les clés pour rester en bonne santé (en anglais)",
+      "note": "Mains, aliments, toilettes, eau sûre (2017)."
+    },
+    {
+      "doc": "med-8884c589eaca56bd",
+      "label": "Manuel Sphère (2018) (en anglais)",
+      "note": "Normes internationales minimales pour l'eau et l'hygiène en cas de catastrophe. Pour organisateurs."
+    },
+    {
+      "doc": "med-99953e703fef507a",
+      "label": "MSF : eau et hygiène en situation précaire (en anglais)",
+      "note": "Manuel de terrain (2010) pour ingénieurs : toilettes, déchets, insectes et rongeurs."
+    },
+    {
+      "doc": "ec27c9c3c6b74c",
+      "page": 109,
+      "label": "Hygiène dans un abri (en anglais)",
+      "note": "Chapitre d'un livre de 1987 : toilettes de fortune, déchets, maladies. En partie dépassé."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Container-based_sanitation",
+      "title": "Container-based sanitation",
+      "label": "Encyclopédie : toilettes à récipient amovible (en anglais)",
+      "note": "Des toilettes qui collectent les déchets dans un récipient fermé."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Cholera",
+      "title": "Cholera",
+      "label": "Encyclopédie : le choléra (en anglais)",
+      "note": "Transmission, signes, traitement et prévention."
+    }
+  ],
+  "related": [
+    "water",
+    "food"
+  ]
+}

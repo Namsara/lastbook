@@ -1,0 +1,517 @@
+{
+  "id": "water",
+  "mode": "now",
+  "title": "Avoir de l'eau potable",
+  "short": "Purifier, trouver et garder de l'eau",
+  "intro": "Plus d'eau au robinet, ou eau douteuse ? Dans l'ordre : l'eau en bouteille ; sinon faites bouillir ; sinon utilisez des pastilles (Micropur, Aquatabs) selon leur notice. L'eau de Javel française n'est pas la même que celle des manuels américains : lisez l'avertissement plus bas avant d'y penser. Les manuels cités sont en anglais.",
+  "keywords": [
+    "eau",
+    "eau potable",
+    "eau à boire",
+    "boire",
+    "soif",
+    "robinet",
+    "coupure d'eau",
+    "faire bouillir",
+    "bouillir",
+    "ébullition",
+    "eau de Javel",
+    "Javel",
+    "chlore",
+    "purifier",
+    "purification",
+    "désinfecter",
+    "filtre",
+    "filtrer",
+    "pastilles",
+    "Micropur",
+    "Aquatabs",
+    "chauffe-eau",
+    "ballon d'eau chaude",
+    "cumulus",
+    "eau de pluie",
+    "récupérateur",
+    "puits",
+    "source",
+    "rivière",
+    "étang",
+    "piscine",
+    "mer",
+    "eau salée",
+    "eau marron",
+    "eau trouble",
+    "eau sale",
+    "contaminée",
+    "polluée",
+    "bouteille",
+    "bidon",
+    "jerrican",
+    "réserve d'eau",
+    "stocker",
+    "litres par personne",
+    "immeuble",
+    "water",
+    "drinking water",
+    "boil",
+    "bleach",
+    "filter",
+    "tablets"
+  ],
+  "choices": [
+    {
+      "id": "unsafe",
+      "label": "Plus d'eau au robinet, ou eau douteuse",
+      "hint": "Coupure d'eau, robinet à sec, eau marron, trouble ou qui sent mauvais, eau déclarée non potable, inondation, canalisation cassée",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 13,
+          "label": "Comment traiter une eau dont on doute (en anglais)",
+          "note": "Quand traiter, pourquoi laisser reposer ou filtrer d'abord, comment faire bouillir. Bouillir ou javelliser n'enlève pas les produits chimiques (2004)."
+        },
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 2,
+          "label": "L'eau pendant et après une inondation (en anglais)",
+          "note": "Prendre l'eau en bouteille restée au sec, faire bouillir une eau trouble, que faire d'un puits inondé (2007). Doses de Javel américaines : ne pas recopier."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 71,
+          "label": "Chercher une fuite et fermer l'arrivée d'eau (en anglais)",
+          "note": "Où regarder les tuyaux et où se trouve en général le robinet principal de la maison (2020)."
+        }
+      ]
+    },
+    {
+      "id": "boil",
+      "label": "Faire bouillir l'eau",
+      "hint": "Eau bouillie, purifier l'eau par la chaleur, cuisinière, réchaud ou feu : gros bouillons pendant 1 à 3 minutes, couvrir, laisser refroidir",
+      "read": [
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 23,
+          "label": "Combien de temps bouillir, et améliorer le goût (en anglais)",
+          "note": "Temps de gros bouillons, plus long en haute montagne, secouer l'eau refroidie pour le goût. La même page parle de Javel américaine."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 13,
+          "label": "Bouillir : la méthode la plus sûre (en anglais)",
+          "note": "Brochure américaine (2004) : durée, refroidissement, verser d'un récipient à l'autre pour le goût."
+        },
+        {
+          "doc": "med-3a93d7d4c97d404d",
+          "page": 2,
+          "label": "L'OMS : bouillir, le chlore et ses limites (en anglais)",
+          "note": "Fiche d'urgence (2013) ; certains parasites, comme le cryptosporidium, résistent au chlore mais pas à l'ébullition."
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "label": "Pastilles, filtre ou soleil",
+      "hint": "Purifier l'eau avec des pastilles Micropur ou Aquatabs (suivre la notice), filtre de randonnée, comprimés, bouteilles transparentes",
+      "read": [
+        {
+          "doc": "2bcf93d0ed97f2",
+          "label": "Filtrer, puis désinfecter (en anglais)",
+          "note": "Un filtre seul ne suffit pas : il faut ensuite bouillir ou traiter. Page des parcs nationaux américains."
+        },
+        {
+          "doc": "med-3a93d7d4c97d404d",
+          "page": 3,
+          "label": "Traiter l'eau avec des pastilles, en images (en anglais)",
+          "note": "Eau claire ou eau sale ; le nombre dépend du récipient et de la pastille : suivre la notice du fabricant (OMS, 2013)."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 24,
+          "label": "Désinfecter au soleil dans des bouteilles (en anglais)",
+          "note": "Bouteilles transparentes en plein soleil, combien de temps. Marche mieux près de l'équateur : peu fiable sous le ciel normand."
+        },
+        {
+          "doc": "video-Kb_6eXF8kVE",
+          "label": "Vidéo : comment marche un filtre de randonnée (4 min) (en anglais)",
+          "note": "Quels microbes il arrête, et pourquoi les virus demandent aussi de bouillir ou de traiter."
+        }
+      ]
+    },
+    {
+      "id": "bleach",
+      "label": "J'ai seulement de l'eau de Javel",
+      "hint": "Javel française à 2,6 % : les doses américaines sont fausses ici. Préférez bouillir ou les pastilles ; pas de calcul improvisé",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 14,
+          "label": "Méthode américaine et test de l'odeur (en anglais)",
+          "note": "Dose valable seulement pour une Javel américaine de 5,25 à 6 %. Ne la recopiez pas avec une Javel française à 2,6 %."
+        },
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 23,
+          "label": "Tableau pour une Javel à 5 % (en anglais)",
+          "note": "Rappelle de lire le taux de chlore sur l'étiquette et d'éviter la Javel parfumée ou avec savon. Tableau non valable à 2,6 %."
+        },
+        {
+          "doc": "ed5bac0a81b009",
+          "page": 135,
+          "label": "Eau claire ou trouble : quantités américaines (en anglais)",
+          "note": "Bouillir, pastilles ou Javel non parfumée. Les nombres de gouttes supposent une Javel américaine, plus forte que la nôtre (2019)."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 36,
+          "label": "Ce que veut dire « chlore libre » (en anglais)",
+          "note": "Pourquoi l'eau traitée sent légèrement le chlore. Les sources ne donnent pas les mêmes gouttes ; chacune suppose un taux différent (2012)."
+        }
+      ]
+    },
+    {
+      "id": "inhome",
+      "label": "Trouver de l'eau déjà dans la maison",
+      "hint": "Chauffe-eau, ballon d'eau chaude, cumulus, tuyaux, glaçons, chasse d'eau",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 12,
+          "label": "Les réserves cachées de la maison (en anglais)",
+          "note": "Eau du ballon, des tuyaux, glaçons ; ce qu'il ne faut pas boire : cuvette, radiateurs, piscine ; fermer l'arrivée principale (2004)."
+        },
+        {
+          "doc": "0dfdf1fb4b178f",
+          "page": 27,
+          "label": "Tableau : quelle eau est sûre à la maison (en anglais)",
+          "note": "Sûr ou non ; l'eau de piscine ne sert qu'à se laver ; comment vider tuyaux et chauffe-eau. Guide ancien."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 26,
+          "label": "Le chauffe-eau comme réserve d'urgence (en anglais)",
+          "note": "Contenance habituelle, utilisable s'il est bien fixé et pas abîmé ; garder aussi des pastilles (2020)."
+        },
+        {
+          "doc": "5cd0b4e41cc479",
+          "page": 75,
+          "label": "Vérifier le chauffe-eau avant de s'en servir (en anglais)",
+          "note": "Signes de dégât, couper gaz, eau et courant, garder l'eau vidée si elle est propre (2020)."
+        }
+      ]
+    },
+    {
+      "id": "apartment",
+      "label": "J'habite en immeuble",
+      "hint": "Appartement, étage élevé, pression faible, robinet qui s'arrête quand le courant est coupé",
+      "read": [
+        {
+          "doc": "c6155c3ed58c35",
+          "page": 2,
+          "label": "Pourquoi une coupure de courant peut arrêter l'eau (en anglais)",
+          "note": "Guide norvégien (2024) : sans électricité, l'eau et les égouts peuvent s'arrêter ; prévoir de tenir une semaine."
+        },
+        {
+          "doc": "1693406275fcc129",
+          "page": 2,
+          "label": "Ce qui arrive au réseau d'eau sans électricité (en anglais)",
+          "note": "Pompes arrêtées, saletés qui entrent dans les tuyaux, égouts qui remontent. Guide pour services d'eau (2023)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 12,
+          "label": "L'eau déjà présente : ballon, tuyaux, glaçons (en anglais)",
+          "note": "La Croix-Rouge américaine (2004) accepte de boire l'eau du ballon ; le guide norvégien ci-dessous dit non. Les sources ne sont pas d'accord."
+        },
+        {
+          "doc": "c6155c3ed58c35",
+          "page": 13,
+          "label": "L'avis norvégien : pas pour boire (en anglais)",
+          "note": "L'eau du chauffe-eau peut servir en cas de crise, mais pas à boire (2024)."
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "label": "Pluie, ruisseau, piscine ou puits",
+      "hint": "Eau de pluie, récupérateur, source, étang, mare, puits de jardin : toujours traiter avant de boire",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 12,
+          "label": "Les sources d'eau dehors (en anglais)",
+          "note": "Pluie, ruisseaux, étangs, sources ; lesquelles éviter ; l'eau de mer doit être distillée ; ne pas boire l'eau d'inondation (2004)."
+        },
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 24,
+          "label": "Rendre l'eau de pluie buvable (en anglais)",
+          "note": "Nettoyer toit et cuve, laisser couler les premières pluies, couvrir, puis traiter ou filtrer (2012)."
+        },
+        {
+          "doc": "e4bfed4b6afd6d",
+          "page": 2,
+          "label": "Si votre puits a été inondé (en anglais)",
+          "note": "Il faut une analyse et une désinfection. En France, demandez à votre mairie ou à l'agence régionale de santé."
+        },
+        {
+          "doc": "c6155c3ed58c35",
+          "page": 13,
+          "label": "Eau du toit ou de rivière pour se laver (en anglais)",
+          "note": "Elle peut être très sale, et inutilisable après un rejet chimique ou radioactif : demander d'abord aux autorités."
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "label": "Seulement de l'eau de rivière, de mer ou d'inondation",
+      "hint": "Peut-on boire l'eau de la Seine, de l'Orne, d'un canal, du port ? Eau salée, rue inondée",
+      "read": [
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 12,
+          "label": "Quelle eau éviter, et l'eau salée (en anglais)",
+          "note": "Éviter une eau avec des choses qui flottent, une odeur ou une couleur sombre ; eau salée seulement distillée ; jamais l'eau d'inondation."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 13,
+          "label": "Bouillir n'enlève ni le sel ni les produits chimiques (en anglais)",
+          "note": "Cela tue la plupart des microbes, mais laisse métaux, sels et produits chimiques. La page 14 décrit la distillation."
+        },
+        {
+          "doc": "9681a68ebd07f5",
+          "page": 59,
+          "label": "Ce que contient l'eau d'inondation (en anglais)",
+          "note": "Huile, essence, produits chimiques, bactéries, égouts, et parfois des câbles électriques cachés (2019)."
+        }
+      ]
+    },
+    {
+      "id": "chemical",
+      "label": "Eau peut-être polluée : essence, produit chimique, égout",
+      "hint": "Odeur ou couleur bizarre, déversement, usine, pesticides, eau empoisonnée, distiller",
+      "read": [
+        {
+          "doc": "med-ea4055db35ff180d",
+          "page": 29,
+          "label": "Pourquoi filtrer n'enlève pas les produits toxiques (en anglais)",
+          "note": "Filtrer et désinfecter ne marche que contre les microbes. Une eau toxique n'est bonne ni à boire, ni pour se laver (2012)."
+        },
+        {
+          "doc": "med-304a093a918ce1d6",
+          "page": 16,
+          "label": "La pollution chimique de l'eau (en anglais)",
+          "note": "Les produits d'usine ou naturels sont souvent invisibles ; seule une analyse en laboratoire les trouve (2012)."
+        },
+        {
+          "doc": "f7ff53bcaae9cc",
+          "page": 14,
+          "label": "Distiller : la seule méthode maison contre sels et produits (en anglais)",
+          "note": "Marmite, couvercle et tasse suspendue ; enlève métaux, sels et la plupart des autres produits (2004)."
+        }
+      ]
+    },
+    {
+      "id": "keepclean",
+      "label": "Garder l'eau propre et en stocker assez",
+      "hint": "Réserve d'eau, bidon, jerrican, bouteilles, combien de litres par personne",
+      "read": [
+        {
+          "doc": "med-953dfe1df69e0773",
+          "page": 25,
+          "label": "Ne pas resalir l'eau traitée (en anglais)",
+          "note": "Verser ou puiser avec un ustensile propre, laver et couvrir les récipients, quantité habituelle par jour (2017)."
+        },
+        {
+          "doc": "med-3a93d7d4c97d404d",
+          "page": 3,
+          "label": "L'OMS : bien garder l'eau traitée (en anglais)",
+          "note": "Récipient couvert, au frais et à l'ombre, avec un robinet pour ne pas y mettre les mains (2013)."
+        },
+        {
+          "doc": "med-9691a9d4a1231acf",
+          "page": 1,
+          "label": "De combien d'eau a-t-on besoin ? (en anglais)",
+          "note": "Quantités minimales pour survivre, et ce qui change avec la chaleur ou la maladie (OMS)."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "JAVEL, DANGER D'ERREUR : la Javel prête à l'emploi vendue en France contient environ 2,6 % de chlore actif ; le berlingot concentré, 9,6 %, doit d'abord être dilué selon son étiquette. Les manuels américains comptent en gouttes pour une Javel de 5 à 6 %. Ne recopiez pas leurs doses et n'improvisez pas de calcul : faites bouillir, ou utilisez des pastilles. (Source : INRS pour les taux.)"
+    },
+    {
+      "text": "Faire bouillir : gros bouillons pendant 1 à 3 minutes, plus longtemps si la mairie ou l'agence régionale de santé le demande. Si l'eau est trouble, laissez-la reposer et filtrez-la dans un linge propre avant."
+    },
+    {
+      "text": "Pastilles (Micropur, Aquatabs) : suivez la notice du produit pour la quantité d'eau et le temps d'attente. Elles marchent mal dans une eau trouble et n'enlèvent pas les produits chimiques."
+    },
+    {
+      "text": "Ni l'ébullition, ni la Javel, ni les pastilles n'enlèvent la radioactivité, l'essence ou un produit chimique. Après un accident nucléaire ou d'usine, buvez de l'eau en bouteille fermée et suivez la préfecture."
+    },
+    {
+      "text": "Réserve conseillée en France : 6 litres d'eau en bouteille par personne pour 72 heures, plus s'il fait chaud, avec un bébé ou un malade. (Source : SGDSN, Tous responsables.)"
+    },
+    {
+      "text": "Ne mélangez jamais la Javel avec un autre produit (vinaigre, détartrant, ammoniaque) : gaz toxique. Jamais de Javel parfumée ni de pastilles de Javel pour le ménage dans l'eau à boire."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 13,
+      "text": "Bouillir ou chlorer tue la plupart des microbes mais n'enlève ni les métaux lourds, ni le sel, ni la plupart des produits chimiques."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "page": 29,
+      "text": "Une eau qui contient des produits toxiques n'est jamais bonne à boire, ni pour se laver, ni pour le linge ; aucun traitement maison ne la rend sûre."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 12,
+      "text": "Ne buvez pas l'eau d'une inondation, de la cuvette des toilettes, des radiateurs ou d'une piscine."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 12,
+      "text": "Si vous avez coupé le gaz pour vider le chauffe-eau, un professionnel doit le remettre en service."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 14,
+      "text": "Pour qui sait doser : si l'eau traitée au chlore n'en a toujours pas un peu l'odeur après un second traitement, jetez-la et cherchez une autre eau."
+    },
+    {
+      "doc": "e4bfed4b6afd6d",
+      "page": 2,
+      "text": "Un puits inondé doit être analysé et désinfecté : demandez à la mairie ou à l'agence régionale de santé."
+    },
+    {
+      "doc": "med-3a93d7d4c97d404d",
+      "page": 2,
+      "text": "Certains parasites, comme le cryptosporidium, résistent au chlore. Bouillir est plus sûr."
+    },
+    {
+      "doc": "c6155c3ed58c35",
+      "page": 13,
+      "text": "Après un rejet chimique ou radioactif, l'eau de pluie ou de rivière peut être dangereuse : demandez d'abord aux autorités."
+    },
+    {
+      "doc": "1693406275fcc129",
+      "page": 2,
+      "text": "Quand le réseau d'eau n'a plus d'électricité, la pression baisse et des saletés peuvent entrer dans les tuyaux."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 12,
+      "text": "N'utilisez pas d'eau salée sans l'avoir distillée."
+    },
+    {
+      "doc": "9681a68ebd07f5",
+      "page": 59,
+      "text": "L'eau d'inondation peut contenir huile, essence, produits chimiques, bactéries et égouts, et cacher des câbles électriques tombés."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 20,
+      "label": "Combien d'eau garder par personne (en anglais)",
+      "note": "Guide américain (2020). En France, le conseil officiel est de 6 litres par personne pour 72 heures."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 9,
+      "label": "Qui a besoin de plus d'eau, et pourquoi ne pas se rationner (en anglais)",
+      "note": "Besoins par jour, plus en cas de chaleur, pour enfants, femmes qui allaitent et malades (2004)."
+    },
+    {
+      "doc": "f7ff53bcaae9cc",
+      "page": 10,
+      "label": "Choisir et préparer ses récipients (en anglais)",
+      "note": "Bouteilles achetées ou remplies soi-même, récipients à éviter ; la page 11 parle de nettoyage et de renouvellement."
+    },
+    {
+      "doc": "ed5bac0a81b009",
+      "page": 26,
+      "label": "Quelles bouteilles en plastique, et quand les changer (en anglais)",
+      "note": "Symbole de recyclage 1, éviter bidons de lait et verre, garder au frais et à l'ombre, renouveler tous les six mois."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 32,
+      "label": "Bien fixer son chauffe-eau (en anglais)",
+      "note": "Pourquoi un ballon mal fixé est dangereux, et comment il sert de réserve d'eau (2020). Pensé pour les séismes."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "page": 23,
+      "label": "Récupérer l'eau du toit (en anglais)",
+      "note": "Quels toits conviennent, garder les tonneaux propres, cuves hors sol ou enterrées (2012)."
+    },
+    {
+      "doc": "cecc1671ae4d02",
+      "page": 21,
+      "label": "Ajouter de quoi purifier l'eau à son kit (en anglais)",
+      "note": "Liste américaine d'articles en plus, dont un purificateur d'eau. En France : pastilles vendues en pharmacie ou en magasin de sport."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "med-3a93d7d4c97d404d",
+      "label": "OMS : traiter l'eau à la maison en urgence (en anglais)",
+      "note": "Fiche de quatre pages (2013) : repos, filtres, ébullition, chlore, soleil, stockage."
+    },
+    {
+      "doc": "med-ea4055db35ff180d",
+      "label": "Protéger l'eau du village (chapitre complet) (en anglais)",
+      "note": "Analyses, puits, sources, pluie, filtres à tissu, à charbon ou à sable, soleil et chlore."
+    },
+    {
+      "doc": "med-f23a61430c6e8cc0",
+      "label": "OMS : nettoyer et désinfecter une citerne (en anglais)",
+      "note": "Méthode en quatre étapes. Écrit pour des équipes de secours."
+    },
+    {
+      "doc": "med-7dfe05843f324a5d",
+      "label": "OMS : nettoyer et désinfecter un puits (en anglais)",
+      "note": "Réparer et désinfecter un puits creusé à la main après inondation ou séisme. Pour équipes de secours."
+    },
+    {
+      "doc": "operations-33db295a385d7514",
+      "label": "OMS : gérer la sécurité d'un réseau d'eau (2023) (en anglais)",
+      "note": "De la source au robinet. Technique, pour ceux qui gèrent un réseau."
+    },
+    {
+      "doc": "med-99953e703fef507a",
+      "label": "MSF : eau et hygiène en situation précaire (en anglais)",
+      "note": "Manuel de terrain (2010) sur l'eau, les toilettes et les déchets, pour ingénieurs."
+    },
+    {
+      "doc": "pump-97f27e54f6236045",
+      "label": "FAO : pompes et façons de monter l'eau (en anglais)",
+      "note": "Entrée d'un manuel : pompes à main, à vent, au soleil."
+    },
+    {
+      "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Portable_water_purification",
+      "title": "Portable water purification",
+      "label": "Encyclopédie : purifier l'eau en déplacement (en anglais)",
+      "note": "Ébullition, filtres, produits, lampe ultraviolette, et ce que chaque méthode enlève."
+    },
+    {
+      "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Rainwater_harvesting",
+      "title": "Rainwater harvesting",
+      "label": "Encyclopédie : récupérer l'eau de pluie (en anglais)",
+      "note": "Collecte, stockage, qualité de l'eau, types d'installation."
+    },
+    {
+      "doc": "video-sqYPXxbjH_w",
+      "label": "Vidéo : démonstration de récupération d'eau de pluie (en anglais)",
+      "note": "Un conseiller agricole texan montre tonneaux, grilles et trop-pleins."
+    }
+  ],
+  "related": [
+    "sanitation",
+    "food"
+  ]
+}

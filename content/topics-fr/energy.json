@@ -1,0 +1,382 @@
+{
+  "id": "energy",
+  "mode": "learn",
+  "title": "Produire et gérer son électricité",
+  "short": "Bases de l'électricité, batterie, panneau solaire, onduleur, générateur",
+  "intro": "Un parcours pour débuter : sécurité, bases, batteries, panneaux solaires, régulateur, onduleur et entretien d'un groupe électrogène. Il sert à comprendre et à surveiller une installation. En France, le réseau est en 230 V et 50 Hz : tout branchement sur la maison est un travail d'électricien. Les manuels cités sont en anglais et parlent souvent de 120 V et 60 Hz.",
+  "keywords": [
+    "électricité",
+    "produire son électricité",
+    "énergie",
+    "courant",
+    "volt",
+    "ampère",
+    "watt",
+    "230 V",
+    "50 Hz",
+    "batterie",
+    "batteries",
+    "batterie au plomb",
+    "lithium",
+    "panneau solaire",
+    "panneaux solaires",
+    "photovoltaïque",
+    "solaire",
+    "régulateur de charge",
+    "onduleur",
+    "convertisseur",
+    "câble",
+    "fusible",
+    "disjoncteur",
+    "mise à la terre",
+    "générateur",
+    "groupe électrogène",
+    "éolienne",
+    "petite turbine",
+    "moulin à eau",
+    "hydroélectricité",
+    "dynamo",
+    "vélo générateur",
+    "pédaler",
+    "autonomie",
+    "site isolé",
+    "solar",
+    "battery",
+    "inverter",
+    "wind",
+    "generator"
+  ],
+  "choices": [],
+  "limits": [
+    {
+      "text": "Le réseau français est en 230 V et 50 Hz : un choc peut tuer. Coupez au tableau avant de toucher un fil, vérifiez avec un testeur, et confiez le tableau à un électricien. Les schémas américains (120/240 V, couleurs de fils différentes) ne se copient pas ici."
+    },
+    {
+      "text": "Ne reliez jamais un groupe électrogène, un onduleur ou une batterie à une prise murale : le courant repart dans le réseau et peut tuer. Il faut un inverseur ou un appareil posé par un électricien."
+    },
+    {
+      "text": "Un panneau solaire relié au réseau s'arrête en général quand le courant est coupé. Pour en profiter pendant une panne, il faut un système prévu pour cela, avec batterie."
+    },
+    {
+      "doc": "1fa960bf955dd5cb",
+      "page": 4,
+      "text": "L'électricité peut tuer même à basse tension : des morts ont eu lieu vers 42 volts. Faites travailler un électricien qualifié selon les règles françaises."
+    },
+    {
+      "doc": "1fa960bf955dd5cb",
+      "page": 4,
+      "text": "Ne mettez pas une batterie en court-circuit : feu ou explosion. En charge, elle peut dégager des gaz explosifs. Outils isolés."
+    },
+    {
+      "doc": "eng-4f1f21ea9351fcec",
+      "page": 263,
+      "text": "Un circuit de 115 volts ou moins peut tuer ; des morts sont connues dès 30 volts. Le 230 V français est encore plus dangereux."
+    },
+    {
+      "doc": "eng-b70776fb7c7b0bde",
+      "page": 226,
+      "text": "Ne travaillez jamais seul sur un appareil électrique, et seulement en dernier recours sous tension."
+    },
+    {
+      "doc": "eng-4f1f21ea9351fcec",
+      "page": 110,
+      "text": "Batterie : jamais de court-circuit, de cigarette, d'étincelle ni de flamme pendant la charge ; lunettes et gants. Acide dans les yeux ou sur la peau : rincez à l'eau au moins 15 minutes et appelez le 15."
+    },
+    {
+      "doc": "47e8a442a2b343f0",
+      "page": 13,
+      "text": "Toute batterie en charge peut dégager un mélange explosif. Ne débranchez pas un fil quand le courant passe, pas d'étincelle à côté."
+    },
+    {
+      "doc": "equipment-694555f3b9a47b0e",
+      "page": 2,
+      "text": "Les bornes d'un onduleur peuvent rester dangereuses même éteint : débranchez la batterie avant d'y toucher et laissez l'intérieur à un professionnel."
+    },
+    {
+      "doc": "equipment-a22e0d8a01e0f933",
+      "text": "Un panneau solaire au soleil produit toujours du courant : arrêtez et isolez les deux côtés du régulateur avant de débrancher un câble."
+    },
+    {
+      "doc": "89c91ae1008675d0",
+      "page": 18,
+      "text": "Branchez d'abord le régulateur à la batterie, puis les panneaux ; pour démonter, débranchez d'abord les panneaux. Inverser les fils peut tout abîmer."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 56,
+      "text": "Relier un groupe électrogène à la maison demande un inverseur posé par un électricien ; sinon le courant repart dans les lignes et peut tuer."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 59,
+      "text": "Avant l'entretien d'un groupe électrogène : moteur arrêté et froid. Ne nettoyez jamais une pièce avec de l'essence."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "89c91ae1008675d0",
+      "page": 11,
+      "label": "Savoir ce que votre installation peut vraiment fournir (en anglais)",
+      "note": "Accorder les appareils que l'on branche avec ce que le système produit et garde."
+    },
+    {
+      "doc": "89c91ae1008675d0",
+      "page": 15,
+      "label": "Contrôles réguliers : batteries, fils, appareils (en anglais)",
+      "note": "Aération et fusible de la batterie, connexions, rouille, matériel hors de portée des enfants."
+    },
+    {
+      "doc": "89c91ae1008675d0",
+      "page": 16,
+      "label": "Contrôles réguliers : régulateur et panneaux (en anglais)",
+      "note": "Fils desserrés, eau près du matériel, voyants, ombre et nettoyage."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 60,
+      "label": "Calendrier d'entretien d'un groupe électrogène (en anglais)",
+      "note": "Huile, filtre à air, bougie (Honda EU2200i, modèle américain) ; suivez le manuel du vôtre."
+    },
+    {
+      "doc": "equipment-b463000c0e14b4ad",
+      "page": 67,
+      "label": "Ranger un groupe électrogène et son essence (en anglais)",
+      "note": "Pourquoi l'essence s'abîme et ce qui joue ; étapes propres au modèle Honda aux pages suivantes."
+    },
+    {
+      "doc": "5cd0b4e41cc479",
+      "page": 68,
+      "label": "Vérifier les panneaux du toit après une secousse (en anglais)",
+      "note": "Panneaux abîmés ou déplacés, couper l'arrivée solaire. Utile aussi après une tempête."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "eng-4f1f21ea9351fcec",
+      "label": "Cours 1 : matière, énergie et courant continu (en anglais)",
+      "note": "Cours de la marine américaine avec questions : électricité, piles, loi d'Ohm. Ancien mais clair."
+    },
+    {
+      "doc": "eng-370c8714b3377bbf",
+      "label": "Cours 5 : générateurs et moteurs (en anglais)",
+      "note": "Comment marchent générateurs et moteurs. De la théorie, pas un guide d'entretien."
+    },
+    {
+      "doc": "1fa960bf955dd5cb",
+      "label": "Victron : le câblage en détail (en anglais)",
+      "note": "Livre du fabricant (2026) : câbles, fusibles, mise à la terre. Écrit pour les installateurs."
+    },
+    {
+      "doc": "3ecb5e0370365a99",
+      "label": "Victron : l'énergie sans réseau (en anglais)",
+      "note": "Guide de 2011 : vieillissement des batteries, charge, calcul des besoins. Surtout batteries au plomb."
+    },
+    {
+      "doc": "c87af72e51c38f3a",
+      "label": "Régulateur solaire PWM ou MPPT ? (en anglais)",
+      "note": "Le fabricant Victron compare les deux types et l'effet de la température (2020)."
+    },
+    {
+      "doc": "88668e8084f2aa1c",
+      "label": "Schémas de systèmes isolés ou de secours (en anglais)",
+      "note": "Exemples du fabricant Victron, pour voir comment les éléments vont ensemble."
+    },
+    {
+      "doc": "47e8a442a2b343f0",
+      "label": "Entretien des batteries de stockage (en anglais)",
+      "note": "Manuel de 2020 pour grandes salles de batteries : dangers, aération, types. Pour personnel qualifié."
+    },
+    {
+      "doc": "video-89u8R_aUFO4",
+      "label": "Vidéo : câbler une installation solaire (en anglais)",
+      "note": "Un vendeur montre comment relier panneaux, régulateur, batteries et onduleur ; sous-titres."
+    },
+    {
+      "doc": "a6b4cbfc71c2d72d",
+      "label": "Petite éolienne : guide pour particuliers (en anglais)",
+      "note": "Deux pages : taille, choix, raccordement. Règles américaines."
+    },
+    {
+      "doc": "eng-be1c99a3bc9aad69",
+      "label": "Éoliennes sur les toits : les leçons (en anglais)",
+      "note": "Rapport : elles ont souvent produit bien moins que prévu. À lire avant d'acheter."
+    },
+    {
+      "doc": "883e521e727e9ae0",
+      "label": "Produire du courant avec un ruisseau (en anglais)",
+      "note": "Manuel de 1983 : étudier le cours d'eau, matériel, sécurité. En France, il faut une autorisation."
+    },
+    {
+      "zim": "zim/wikibooks_en_all_maxi_2026-04.zim/Battery_Power/Lithium_Ion_Batteries",
+      "title": "Battery Power/Lithium Ion Batteries",
+      "label": "Les batteries au lithium (en anglais)",
+      "note": "Avantages et dangers si on les maltraite. Pour comprendre."
+    }
+  ],
+  "route": [
+    {
+      "title": "La sécurité avant tout",
+      "goal": "Comprendre pourquoi même une basse tension ou une batterie peut blesser ou tuer, et quand appeler un professionnel.",
+      "read": [
+        {
+          "doc": "eng-4f1f21ea9351fcec",
+          "page": 263,
+          "label": "Le choc électrique (en anglais)",
+          "note": "C'est le courant qui fait la gravité ; pourquoi l'électricité de la maison peut tuer."
+        },
+        {
+          "doc": "eng-b70776fb7c7b0bde",
+          "page": 226,
+          "label": "Éviter le choc électrique (en anglais)",
+          "note": "Neuf règles, dont ne jamais travailler seul et vider les condensateurs."
+        },
+        {
+          "doc": "1fa960bf955dd5cb",
+          "page": 4,
+          "label": "Les avertissements du fabricant Victron (en anglais)",
+          "note": "Liste courte des dangers des batteries et du câblage."
+        }
+      ]
+    },
+    {
+      "title": "Volts, ampères, watts et loi d'Ohm",
+      "goal": "Le minimum pour lire une étiquette, choisir un câble ou estimer la durée d'une batterie.",
+      "read": [
+        {
+          "doc": "eng-4f1f21ea9351fcec",
+          "page": 120,
+          "label": "La loi d'Ohm (en anglais)",
+          "note": "Le lien entre courant, tension et résistance, avec exemples aux pages suivantes."
+        },
+        {
+          "doc": "1fa960bf955dd5cb",
+          "page": 5,
+          "label": "La théorie utile pour installer (en anglais)",
+          "note": "Électricité, courant et tension, pour choisir câbles et fusibles."
+        }
+      ]
+    },
+    {
+      "title": "Batteries : capacité, soin et dangers",
+      "goal": "Comprendre les ampères-heures, série ou parallèle, ce qui use une batterie et ses dangers.",
+      "read": [
+        {
+          "doc": "eng-4f1f21ea9351fcec",
+          "page": 100,
+          "label": "Relier des piles en série ou en parallèle (en anglais)",
+          "note": "Pour obtenir plus de tension ou plus de capacité."
+        },
+        {
+          "doc": "eng-4f1f21ea9351fcec",
+          "page": 110,
+          "label": "Sécurité et capacité d'une batterie (en anglais)",
+          "note": "Précautions, et ce que veut dire un ampère-heure."
+        },
+        {
+          "doc": "3ecb5e0370365a99",
+          "page": 18,
+          "label": "Ce qui use une batterie trop vite (en anglais)",
+          "note": "Décharge profonde et sulfatation, avec un tableau pour les batteries au plomb."
+        },
+        {
+          "doc": "e02dc81261aae7",
+          "page": 358,
+          "label": "Batterie au lithium : signes avant un feu (en anglais)",
+          "note": "Emballement thermique et signes d'une batterie abîmée (2024)."
+        }
+      ]
+    },
+    {
+      "title": "Panneaux solaires et régulateur",
+      "goal": "Voir comment panneaux, régulateur, batterie et onduleur vont ensemble, et entretenir un petit système.",
+      "read": [
+        {
+          "doc": "89c91ae1008675d0",
+          "page": 9,
+          "label": "Les parties d'un système solaire isolé (en anglais)",
+          "note": "Régulateur, batterie au plomb ou au lithium, onduleur, fils, et durées de vie habituelles."
+        },
+        {
+          "doc": "c87af72e51c38f3a",
+          "page": 1,
+          "label": "Comparer les deux types de régulateur (en anglais)",
+          "note": "Ce que fait chacun et dans quel cas il est meilleur."
+        },
+        {
+          "doc": "video-x7YWPjycgR4",
+          "label": "Vidéo : vue d'ensemble d'un système solaire isolé (en anglais)",
+          "note": "Sept minutes, sous-titres : petit système de 12 V avec protections et mise à la terre."
+        }
+      ]
+    },
+    {
+      "title": "Onduleur, fusibles et câbles",
+      "goal": "Comprendre pourquoi la taille des câbles, les fusibles et la terre comptent.",
+      "read": [
+        {
+          "doc": "1fa960bf955dd5cb",
+          "page": 35,
+          "label": "Épaisseur, longueur et chaleur d'un câble (en anglais)",
+          "note": "Pourquoi un câble trop fin ou enfermé chauffe, et les règles sur les fusibles."
+        },
+        {
+          "doc": "equipment-694555f3b9a47b0e",
+          "page": 2,
+          "label": "Consignes de sécurité d'un onduleur (en anglais)",
+          "note": "Manuel d'un modèle américain : bornes sous tension, mise à la terre. Lisez celui du vôtre."
+        }
+      ]
+    },
+    {
+      "title": "Groupe électrogène : marche et entretien",
+      "goal": "Connaître le principe et l'entretien qu'il demande.",
+      "read": [
+        {
+          "doc": "eng-370c8714b3377bbf",
+          "page": 10,
+          "label": "Comment un générateur produit du courant (en anglais)",
+          "note": "Transformer un mouvement en électricité."
+        },
+        {
+          "doc": "equipment-b463000c0e14b4ad",
+          "page": 59,
+          "label": "Entretien sans danger (en anglais)",
+          "note": "Moteur arrêté, pièces froides, précautions avec le carburant et les gaz (Honda, modèle américain)."
+        },
+        {
+          "doc": "video-zfR1ikN_HZM",
+          "label": "Vidéo : entretien d'un Honda EU2200i (en anglais)",
+          "note": "Vidéo du fabricant sur un seul modèle, sans texte écrit."
+        }
+      ]
+    },
+    {
+      "title": "Pédaler pour faire du courant (en option)",
+      "goal": "Charger une batterie de 12 V avec un vélo et un moteur récupéré, et ce que ces guides oublient de dire.",
+      "read": [
+        {
+          "doc": "47e8a442a2b343f0",
+          "page": 13,
+          "label": "À lire d'abord : une batterie en charge dégage un gaz explosif (en anglais)",
+          "note": "Pas d'étincelle à côté, ne pas couper un fil quand le courant passe. Les deux guides suivants n'en parlent pas."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/SHTF_Pedal_Generator",
+          "title": "SHTF Pedal Generator",
+          "label": "Vélo générateur avec un moteur d'essuie-glace (en anglais)",
+          "note": "Récit d'un bricoleur (2023) : moteur, redresseur et régulateur pour charger une batterie de voiture et un téléphone."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/Bicycle_generator:_The_ultimate_DIY_guide_(With_examples!)",
+          "title": "Bicycle generator: The ultimate DIY guide (With examples!)",
+          "label": "Construire un vélo générateur (en anglais)",
+          "note": "Guide pas à pas d'une université américaine : support, courroie, fusible, batterie, onduleur. Vérifiez chaque pièce avec vos manuels."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "power",
+    "comms"
+  ]
+}

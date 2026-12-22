@@ -1,0 +1,497 @@
+{
+  "id": "grow",
+  "mode": "learn",
+  "title": "Faire un potager et cultiver de quoi manger",
+  "short": "Pots, potager, terre, arrosage, cultures nourrissantes, graines et semences",
+  "intro": "Un parcours pour apprendre, de quelques pots à un vrai potager avec ses propres graines. Beaucoup des textes cités sont en anglais et viennent de Californie : les gestes servent partout, mais PAS leurs dates. La Normandie a un climat doux et humide, avec des gelées possibles jusqu'à la mi-mai.",
+  "keywords": [
+    "potager",
+    "jardin",
+    "jardiner",
+    "cultiver",
+    "planter",
+    "semer",
+    "semis",
+    "semence",
+    "semences",
+    "graine",
+    "graines",
+    "légumes",
+    "pommes de terre",
+    "patates",
+    "haricots",
+    "courges",
+    "poireaux",
+    "choux",
+    "carottes",
+    "fèves",
+    "tomates",
+    "pot",
+    "balcon",
+    "terrasse",
+    "terre",
+    "sol",
+    "argile",
+    "compost",
+    "fumier",
+    "engrais",
+    "paillage",
+    "arrosage",
+    "arroser",
+    "serre",
+    "limaces",
+    "insectes",
+    "pucerons",
+    "mildiou",
+    "rotation",
+    "verger",
+    "pommier",
+    "gel",
+    "saints de glace",
+    "calendrier",
+    "garden",
+    "vegetables",
+    "seeds",
+    "soil",
+    "potatoes"
+  ],
+  "choices": [
+    {
+      "id": "small-space",
+      "label": "Potager sur un balcon ou dans une petite cour",
+      "hint": "Pots, bacs, seaux, jardinière, peu de place, débuter",
+      "read": [
+        {
+          "doc": "coastal-growing-84be1f504ea1d4902487",
+          "page": 1,
+          "label": "Quelle profondeur de pot pour chaque légume (en anglais)",
+          "note": "Racines courtes, moyennes ou profondes, mélanges de terre, petites tomates pour pots de 19 litres."
+        },
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 33,
+          "label": "Cultiver dans un petit espace en ville (en anglais)",
+          "note": "Faire grimper les plantes, seaux et sacs percés, légumes adaptés."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/Container_gardening",
+          "title": "Container gardening",
+          "label": "Le jardinage en pots en bref (en anglais)",
+          "note": "Déplacer les pots pour le soleil et l'abri ; salades et tomates naines."
+        }
+      ]
+    },
+    {
+      "id": "when-to-plant",
+      "label": "Quand semer et planter en Normandie ?",
+      "hint": "Calendrier du potager, mois, gel, saints de glace, climat doux et humide",
+      "read": [
+        {
+          "doc": "coastal-growing-6c1e6263ed3907b61d56",
+          "page": 1,
+          "label": "Calendrier californien, mois par mois (en anglais)",
+          "note": "Attention : sud de la Californie, climat sec et chaud. Dates fausses en Normandie. Image en couleurs, texte non cherchable."
+        },
+        {
+          "doc": "coastal-growing-2bf5bc7fde86306a742c",
+          "page": 1,
+          "label": "Que planter en octobre à Los Angeles (ancien) (en anglais)",
+          "note": "Liste d'environ 2000. À lire pour les idées seulement : l'hiver normand est plus froid et plus sombre."
+        },
+        {
+          "doc": "coastal-growing-7e742f7e7ec7d1b6ee65",
+          "label": "Pommes de terre : dates par région de Californie (en anglais)",
+          "note": "Dates non valables ici. Repère en Normandie : planter vers avril, quand la terre se réchauffe."
+        }
+      ]
+    },
+    {
+      "id": "soil-unknown",
+      "label": "Ma terre est-elle bonne et sans danger ?",
+      "hint": "Vieille maison, peinture au plomb, ancien garage ou usine, argile lourde, sable, terre polluée",
+      "read": [
+        {
+          "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+          "page": 3,
+          "label": "Chercher l'histoire du terrain (en anglais)",
+          "note": "Indices de pollution : vieille peinture, parking, atelier. Les registres cités sont américains ; en France, demandez à la mairie."
+        },
+        {
+          "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+          "page": 7,
+          "label": "Que faire d'une terre douteuse (en anglais)",
+          "note": "Améliorer la terre, bacs remplis de terre propre et leurs limites, quand changer la terre."
+        },
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 35,
+          "label": "Signes d'une terre polluée en ville (en anglais)",
+          "note": "Histoire du lieu, odeurs chimiques, murs peints, analyses, culture en bacs."
+        }
+      ]
+    },
+    {
+      "id": "calories",
+      "label": "Des cultures qui nourrissent vraiment",
+      "hint": "Pommes de terre, patates, haricots secs, courges, maïs, fèves",
+      "read": [
+        {
+          "doc": "coastal-growing-7e742f7e7ec7d1b6ee65",
+          "label": "Cultiver la pomme de terre (en anglais)",
+          "note": "Terrain, plants certifiés, buttage, arrosage, récolte. Dates de Californie à ignorer."
+        },
+        {
+          "doc": "coastal-growing-61ed997967489e5abeb1",
+          "page": 2,
+          "label": "Cultiver la patate douce (en anglais)",
+          "note": "Elle veut beaucoup de chaleur : difficile dehors en Normandie, possible sous serre."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/Three_sisters_agriculture",
+          "title": "Three sisters agriculture",
+          "label": "Maïs, haricots et courges ensemble (en anglais)",
+          "note": "La méthode des « trois sœurs ». Certains passages restent à vérifier selon le site."
+        }
+      ]
+    },
+    {
+      "id": "save-seed",
+      "label": "Garder ses graines et ses semences",
+      "hint": "Semences paysannes, variétés anciennes, hybride F1, récolter et sécher les graines",
+      "read": [
+        {
+          "doc": "coastal-growing-740c0243d587fcafebe3",
+          "page": 1,
+          "label": "Tableau : quelles graines sont faciles à garder (en anglais)",
+          "note": "Plante d'un an ou deux, pollinisation, distance, durée de vie des graines."
+        },
+        {
+          "doc": "eng-866c68545e73a8ef",
+          "page": 30,
+          "label": "Pourquoi les graines d'hybrides déçoivent (en anglais)",
+          "note": "Les hybrides F1 ne redonnent pas la même plante (FAO)."
+        },
+        {
+          "doc": "video-wbgYx8UFV00",
+          "label": "Vidéo : les mots des semences en deux minutes (en anglais)",
+          "note": "Variété ancienne, pollinisation libre, hybride, et lire un sachet."
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "label": "Quelque chose mange mes plantes",
+      "hint": "Limaces, pucerons, trous dans les feuilles, taches, mildiou, flétri",
+      "read": [
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 20,
+          "label": "Nuisible, allié ou sans danger ? (en anglais)",
+          "note": "Regarder souvent, se poser les bonnes questions, reconnaître les insectes utiles."
+        },
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 22,
+          "label": "Lutter sans produits (en anglais)",
+          "note": "Attirer oiseaux et insectes utiles, effrayer les oiseaux, pièges simples."
+        },
+        {
+          "doc": "eng-582d9d6be8c29785",
+          "page": 14,
+          "label": "Surveiller et noter (en anglais)",
+          "note": "Passer partout régulièrement et chercher aussi les insectes utiles."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Ne suivez pas les dates californiennes. Repères généraux en Normandie : fèves en février-mars, pommes de terre vers avril, haricots, courges et tomates dehors après la mi-mai. Regardez aussi la météo et vos voisins jardiniers."
+    },
+    {
+      "text": "Un premier potager ne nourrit pas une famille : gardez des réserves. L'humidité normande favorise le mildiou des pommes de terre et des tomates : espacez, ne mouillez pas les feuilles, retirez les plants malades."
+    },
+    {
+      "text": "Après un accident nucléaire ou chimique, ne récoltez et ne mangez rien du jardin sans l'accord de la préfecture."
+    },
+    {
+      "text": "Pomme de terre verte ou très germée, feuilles et tiges de pomme de terre ou de tomate : ne les mangez pas, c'est toxique."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 1,
+      "text": "La terre des villes est souvent polluée par l'industrie, les décharges, les voitures et la peinture au plomb. Le plomb est surtout dangereux pour les jeunes enfants."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 4,
+      "text": "Pour savoir, il faut une analyse par un laboratoire : posez-lui vos questions avant de prélever."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 5,
+      "text": "Un ancien terrain d'usine ou de station-service doit être vu par un spécialiste avant d'y cultiver."
+    },
+    {
+      "doc": "med-2ca695c9db63d020",
+      "page": 10,
+      "text": "Le fumier frais porte des microbes : loin de l'eau, et lavez mains et vêtements après."
+    },
+    {
+      "doc": "coastal-growing-7faf0e1254afe98b605e",
+      "page": 73,
+      "text": "Le fumier non composté peut contaminer les légumes : le guide donne un délai à respecter avant la récolte."
+    },
+    {
+      "doc": "med-b87c43e8650e9d77",
+      "page": 5,
+      "text": "Un empoisonnement par pesticide peut se voir tout de suite ou bien plus tard. Doute : centre antipoison d'Angers, 02 41 48 21 21, ou 15 si c'est grave."
+    },
+    {
+      "doc": "med-b87c43e8650e9d77",
+      "page": 6,
+      "text": "Les pesticides sont plus dangereux pour les enfants : une dose qui rend un adulte malade peut tuer un bébé."
+    },
+    {
+      "doc": "coastal-growing-61ed997967489e5abeb1",
+      "page": 1,
+      "text": "La patate douce souffre sous 10 °C ; ce guide est écrit pour une région bien plus chaude que la Normandie."
+    },
+    {
+      "doc": "coastal-growing-7e742f7e7ec7d1b6ee65",
+      "text": "Ne plantez pas les pommes de terre du magasin : prenez des plants certifiés sans maladie."
+    }
+  ],
+  "prepare": [
+    {
+      "doc": "coastal-growing-84be1f504ea1d4902487",
+      "page": 2,
+      "label": "Économiser l'eau avec des pots (en anglais)",
+      "note": "Matière et couleur, grands pots, réserve d'eau, eau de la maison réutilisée, paillage."
+    },
+    {
+      "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+      "page": 9,
+      "label": "Bonnes habitudes pour tout potager de ville (en anglais)",
+      "note": "Retirer les débris, pailler les allées, gants, laver les légumes."
+    },
+    {
+      "doc": "med-e7a8569d25995a83",
+      "page": 15,
+      "label": "Commencer un compost (en anglais)",
+      "note": "Choisir la méthode selon la place ; compost avec des vers de terre."
+    },
+    {
+      "doc": "video-v-acl0zDaJQ",
+      "label": "Vidéo : semer en plaques et en pots (en anglais)",
+      "note": "Démonstration avec plusieurs légumes et herbes."
+    },
+    {
+      "doc": "video-pOlYpWXdga4",
+      "label": "Vidéo : garder ses graines au frais et au sec (en anglais)",
+      "note": "Sachets étiquetés, boîtes fermées, réfrigérateur."
+    },
+    {
+      "doc": "d99052758961b3",
+      "label": "Le potager pour être prêt, en mots simples (en anglais)",
+      "note": "Commencer petit ; pourquoi un premier jardin ne nourrit pas une famille."
+    }
+  ],
+  "learn": [
+    {
+      "doc": "med-2ca695c9db63d020",
+      "label": "Cultiver durablement (chapitre complet) (en anglais)",
+      "note": "Sol, engrais verts, compost, eau, nuisibles, graines, stockage (2012)."
+    },
+    {
+      "doc": "eng-5a131eb5010e45d7",
+      "label": "Améliorer sa terre (gros manuel) (en anglais)",
+      "note": "Voir le chapitre 13 sur le compost et le 22 sur les jardins de ville."
+    },
+    {
+      "doc": "coastal-growing-7faf0e1254afe98b605e",
+      "label": "Hygiène du jardin urbain (Californie) (en anglais)",
+      "note": "Eau, terre, fumier et compost (2018). Les lois citées sont californiennes."
+    },
+    {
+      "doc": "video--5JZmKMprJY",
+      "label": "Vidéo : préparer un jardin pour ses graines (30 min) (en anglais)",
+      "note": "Pollinisation, distances et choix ; sous-titres."
+    },
+    {
+      "doc": "video-ZJQsUshlemI",
+      "label": "Vidéo : organiser son jardin pour garder ses graines (en anglais)",
+      "note": "Variétés libres, anciennes, hybrides, pollinisation."
+    },
+    {
+      "doc": "video-HWD8NQaI0T4",
+      "label": "Vidéo : le compost avec des vers (en anglais)",
+      "note": "Systèmes simples en seau ou en bac."
+    },
+    {
+      "doc": "video-BxADBpfi4z8",
+      "label": "Vidéo : long cours pour débutants (en anglais)",
+      "note": "Carrés de potager, semis, nuisibles, compost."
+    },
+    {
+      "zim": "zim/wikipedia_en_all_nopic_2026-06.zim/Seed_saving",
+      "title": "Seed saving",
+      "label": "Encyclopédie : garder ses semences (en anglais)",
+      "note": "Graines, tubercules et boutures. Pour comprendre."
+    }
+  ],
+  "route": [
+    {
+      "title": "Commencer par quelques pots ou un petit carré",
+      "goal": "Un coin au soleil, la bonne profondeur, un légume facile, pour apprendre à peu de frais.",
+      "read": [
+        {
+          "doc": "coastal-growing-84be1f504ea1d4902487",
+          "page": 1,
+          "label": "Profondeur de terre par légume (en anglais)",
+          "note": "Tableau et mélanges pour pots."
+        },
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 33,
+          "label": "S'adapter à un petit espace (en anglais)",
+          "note": "Culture en hauteur et pots percés sur balcon ou toit."
+        }
+      ]
+    },
+    {
+      "title": "Trouver les bonnes dates pour la Normandie",
+      "goal": "Savoir ce qui aime le frais et ce qui attend la chaleur. Les deux textes sont californiens : prenez l'idée, pas les dates.",
+      "read": [
+        {
+          "doc": "coastal-growing-6c1e6263ed3907b61d56",
+          "page": 1,
+          "label": "Exemple de calendrier (Californie) (en anglais)",
+          "note": "Pour voir comment un calendrier s'organise. Faites le vôtre avec un jardinier du coin."
+        },
+        {
+          "doc": "coastal-growing-2bf5bc7fde86306a742c",
+          "page": 1,
+          "label": "Exemple de liste d'octobre (Los Angeles) (en anglais)",
+          "note": "Légumes de saison fraîche ; en Normandie, on les sème plus tôt."
+        }
+      ]
+    },
+    {
+      "title": "Vérifier et nourrir sa terre, faire du compost",
+      "goal": "Savoir si le sol est sûr, puis l'améliorer.",
+      "read": [
+        {
+          "doc": "coastal-growing-0e2825ce7a278c7c5e86",
+          "page": 3,
+          "label": "Histoire du terrain et contrôles simples (en anglais)",
+          "note": "Anciens usages et trous pour chercher des débris."
+        },
+        {
+          "doc": "med-e7a8569d25995a83",
+          "page": 18,
+          "label": "Mon compost marche-t-il ? (en anglais)",
+          "note": "Que faire s'il sent mauvais, reste mouillé, ne chauffe pas ou attire les mouches."
+        },
+        {
+          "doc": "eng-5a131eb5010e45d7",
+          "page": 216,
+          "label": "Le compost en détail (en anglais)",
+          "note": "Fonctionnement, températures, utilisation."
+        }
+      ]
+    },
+    {
+      "title": "Bien arroser avec moins d'eau",
+      "goal": "Garder la terre humide sans gaspiller.",
+      "read": [
+        {
+          "doc": "coastal-growing-84be1f504ea1d4902487",
+          "page": 2,
+          "label": "Conseils pour les pots (en anglais)",
+          "note": "Matière, taille, couleur, réserve d'eau, paillage."
+        },
+        {
+          "doc": "eng-5a131eb5010e45d7",
+          "page": 276,
+          "label": "Le goutte-à-goutte (en anglais)",
+          "note": "Pour petites parcelles ; marche avec un réservoir placé en hauteur."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/Water_saving_tips_for_the_home_gardener",
+          "title": "Water saving tips for the home gardener",
+          "label": "Astuces pour économiser l'eau (en anglais)",
+          "note": "Choix des plantes et arrosage, pensé pour des climats secs."
+        }
+      ]
+    },
+    {
+      "title": "Cultiver ce qui nourrit",
+      "goal": "Essayer pommes de terre, haricots secs et courges pour savoir ce qui marche chez vous.",
+      "read": [
+        {
+          "doc": "coastal-growing-7e742f7e7ec7d1b6ee65",
+          "label": "La pomme de terre de A à Z (en anglais)",
+          "note": "Planter, butter, arroser, récolter ; ignorez les dates californiennes."
+        },
+        {
+          "doc": "coastal-growing-61ed997967489e5abeb1",
+          "page": 3,
+          "label": "La patate douce (en anglais)",
+          "note": "Terre chaude, plants, arrosage ; écrit pour une région plus chaude."
+        },
+        {
+          "zim": "zim/appropedia_en_all_maxi_2026-02.zim/Three_sisters_agriculture",
+          "title": "Three sisters agriculture",
+          "label": "Maïs, haricots et courges ensemble (en anglais)",
+          "note": "Vue d'ensemble de la méthode ; certains points restent à vérifier."
+        }
+      ]
+    },
+    {
+      "title": "Gérer les nuisibles sans se nuire",
+      "goal": "Observer, distinguer nuisibles et alliés, prévenir avant de traiter.",
+      "read": [
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 19,
+          "label": "La lutte naturelle (en anglais)",
+          "note": "Garder l'équilibre entre plantes, insectes et sol."
+        },
+        {
+          "doc": "eng-582d9d6be8c29785",
+          "label": "Une approche d'ensemble (en anglais)",
+          "note": "Santé des plantes, rotation et surveillance (16 pages)."
+        }
+      ]
+    },
+    {
+      "title": "Garder ses graines et voir plus grand",
+      "goal": "Choisir des variétés libres, bien stocker, prévoir rotations et notes.",
+      "read": [
+        {
+          "doc": "med-2ca695c9db63d020",
+          "page": 26,
+          "label": "Choisir et garder ses graines (en anglais)",
+          "note": "Prendre les plantes fortes et adaptées, séparer les variétés."
+        },
+        {
+          "doc": "coastal-growing-740c0243d587fcafebe3",
+          "page": 1,
+          "label": "Tableau des graines par légume (en anglais)",
+          "note": "Pollinisation, distance, durée de vie, facilité."
+        },
+        {
+          "doc": "eng-6acf955cac65c875",
+          "label": "Organiser ses rotations (en anglais)",
+          "note": "Manuel pour grandes parcelles, écrit pour le nord-est des États-Unis."
+        }
+      ]
+    }
+  ],
+  "related": [
+    "food",
+    "water",
+    "land"
+  ]
+}
