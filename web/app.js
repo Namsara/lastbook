@@ -71,7 +71,7 @@ const TC = { hurt: '#c62828', water: '#1565c0', power: '#c77700', food: '#d4570f
   grow: '#2e7d32', preserve: '#a0661a', health: '#c2185b', repair: '#455a64', energy: '#e09400', land: '#5d7a2e' };
 // Short names for tiles; the full title shows on the guide page.
 const SHORT_FR = { hurt: 'Blessures et maladies', water: 'Eau potable', power: 'Panne de courant', food: 'Alimentation et cuisine',
-  shelter: 'Chaud ou froid extrême', sanitation: 'Toilettes et hygiène', disaster: 'Séisme, incendie, inondation', comms: 'Communiquer et s’orienter',
+  shelter: 'Chaud ou froid extrême', sanitation: 'Toilettes et hygiène', disaster: 'Tempête, crue, nucléaire, incendie', comms: 'Communiquer et s’orienter',
   grow: 'Cultiver son potager', preserve: 'Conserver les aliments', health: 'Prendre soin de sa santé', repair: 'Réparer et construire',
   energy: 'Produire de l’énergie', land: 'Terrain et ressources' };
 const SHORT_EN = { hurt: 'Injury & illness', water: 'Drinking water', power: 'Power is out', food: 'Food & cooking', shelter: 'Too hot or cold', sanitation: 'Toilets & hygiene',
@@ -148,9 +148,11 @@ function setVprog(id, data) { const p = vprog(); p[id] = { ...(p[id] || {}), ...
 
 /* --------------------------------------------------------------- data -- */
 async function api(u, opts) {
+  // Requests that display source labels. Keep the default English URLs unchanged.
+  if (french() && /^\/api\/(doc\/|find\?|retrieve\?|shelf\/|collection\?|videos\/related\/)/.test(u)) u += (u.includes('?') ? '&' : '?') + 'lang=fr';
   const r = await fetch(u, opts);
-  let d; try { d = await r.json() } catch { throw new Error('The library sent an unreadable reply.') }
-  if (!r.ok || (d && d.error && !Array.isArray(d))) throw new Error(d && d.error || ('Server error ' + r.status));
+  let d; try { d = await r.json() } catch { throw new Error(tr('The library sent an unreadable reply.', 'La réponse de la bibliothèque est illisible.')) }
+  if (!r.ok || (d && d.error && !Array.isArray(d))) throw new Error(d && d.error || (tr('Server error ', 'Erreur du serveur ') + r.status));
   return d;
 }
 let LIB = null, zimLabels = {};
@@ -181,7 +183,7 @@ const learnTopics = () => LEARN_ORDER.map(topicById).filter(Boolean).concat((TOP
 /* ------------------------------------------------------------ helpers -- */
 const fmtDur = s => { if (!s) return ''; s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0; return h ? `${h} h ${m} min` : m ? `${m} min` : `${s} s` };
 const clock = s => { s = Math.max(0, Math.round(s || 0)); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') };
-const here = () => location.hash || '#/videos';
+const here = () => location.hash || tr('#/videos', '#/guides');
 const fromQ = () => 'from=' + encodeURIComponent(here());
 const pageImg = (id, p, w) => `/api/page/${encodeURIComponent(id)}/${p || 1}.png?w=${w}`;
 const hostOf = u => { try { return new URL(u).host } catch { return u } };   // a web address shown as its site only
@@ -287,8 +289,8 @@ document.addEventListener('click', e => {
   if (a && !location.hash.startsWith('#/wiki/') && !$('#docbody iframe') && navAt > 0 && navStack[navAt - 1] === a.getAttribute('href')) { e.preventDefault(); history.back() }
 });
 function errorBox(e, what) {
-  return `<div class="err" role="alert"><b>${esc(what || 'Something went wrong.')}</b><br>${esc(e.message || e)}
-  <br><span class="small">If this keeps happening, close Lastbook and open it again.</span></div>`;
+  return `<div class="err" role="alert"><b>${esc(what || tr('Something went wrong.', 'Une erreur s’est produite.'))}</b><br>${esc(e.message || e)}
+  <br><span class="small">${tr('If this keeps happening, close Lastbook and open it again.', 'Si le problème persiste, fermez puis rouvrez Lastbook.')}</span></div>`;
 }
 // The window title, and on reading pages the toolbar's title and the line under it.
 // bar: what the toolbar shows when it is not the page's own title (an article names itself; the toolbar names the encyclopedia).
@@ -346,7 +348,7 @@ async function route() {
   try { sessionStorage.setItem('sg.scroll', JSON.stringify(scrolls)) } catch { }
   current = h;
   const y = typeof at === 'number' ? scrolls[h] : null;   // read now: while the page is rebuilt it scrolls (shorter, then taller), and those scrolls are recorded too
-  const v = parts[0] || 'videos';
+  const v = parts[0] || tr('videos', 'guides');
   document.body.className = v ? 'v-' + v : 'home';
   const showUpdate = v === 'about' && q.has('updates') && !$('#sideUpdate').hidden;
   const nav = showUpdate ? 'update' : v === 'read' && (q.get('from') || '').startsWith('#/about') ? 'about' : NAV_OF[v] || '';
@@ -363,7 +365,7 @@ async function route() {
     MapView.stop();   // also map to map: the new map sets up its own keys, timers and full screen
     await topics().catch(() => { });
     if (stale(seq)) return;
-    if (!v || v === 'guides') await home();
+    if (v === 'guides') await home();
     else if (v === 't') await topicPage(parts[1], parts[2], y);
     else if (v === 'ask') await Chat.page(main, parts.slice(1), q);
     else if (v === 'videos') await (parts[1] ? videoRow(parts[1], q) : videosHome());
@@ -383,7 +385,7 @@ async function route() {
     else if (v === 'about') await about(q.has('updates'));
     else notFound();
     if (stale(seq)) return;   // a newer page has been opened meanwhile: it does the rest
-  } catch (e) { if (stale(seq)) return; setTitle(''); document.body.className = 'v-error'; main.innerHTML = emptyState('warn', 'This page could not be opened', e.message || e) }   // v-error: not a reading page, so a phone keeps its tab bar
+  } catch (e) { if (stale(seq)) return; setTitle(''); document.body.className = 'v-error'; main.innerHTML = emptyState('warn', tr('This page could not be opened', 'Impossible d’ouvrir cette page'), e.message || e) }   // v-error: not a reading page, so a phone keeps its tab bar
   for (const c of main.children) c.inert = false;   // a view that built nothing (it went on to another address) leaves the page as it was
   if (y != null && Array.isArray(opened[h])) $$('details', main).forEach((d, i) => { if (typeof opened[h][i] === 'boolean') d.open = opened[h][i] });
   translateRendered(); wireRails(); dock(); barState();
@@ -537,17 +539,20 @@ function searchBox(id, value, placeholder, buttonLabel) {
 async function emergencyPanel(info) {
   if (!french() && info.map_country !== 'FR' && !info.map_region?.startsWith('FR-')) return '';
   const labels = {
-    '112': tr('European emergency number', 'Urgences Europe'), '15': 'SAMU',
+    '112': tr('European emergency number', 'Toutes urgences, partout en Europe'), '15': 'SAMU',
     '18': tr('Fire brigade', 'Pompiers'), '17': tr('Police / Gendarmerie', 'Police et gendarmerie'),
-    '114': tr('SMS for deaf or hard of hearing people', 'SMS pour personnes sourdes ou malentendantes'),
+    '114': tr('SMS for deaf or hard of hearing people', 'Par SMS, si vous ne pouvez pas parler ou entendre'),
     '196': tr('Sea rescue from shore (CROSS)', 'Secours en mer depuis le littoral (CROSS — Manche)'),
   };
   try {
     const { services } = await api('/api/emergency?country=FR');
-    const other = { '3114': 'Suicide prevention', '115': 'Emergency shelter', '119': 'Children in danger', '116 117': 'Out-of-hours medical care' };
-    const list = rows => `<ul>${rows.map(s => `<li><strong>${esc(s.number)}</strong> ${esc(labels[s.number] || (!french() && other[s.number]) || s.name)}</li>`).join('')}</ul>`;
+    const other = french() ? { '116 117': 'Médecin de garde (soir, week-end)' }
+      : { '3114': 'Suicide prevention', '115': 'Emergency shelter', '119': 'Children in danger', '116 117': 'Out-of-hours medical care' };
+    const main = services.filter(s => labels[s.number]);
+    if (french()) main.push({ number: '02 41 48 21 21', name: 'Centre antipoison Angers (toute la Normandie)' });
+    const list = rows => `<ul>${rows.map(s => `<li><strong>${esc(s.number)}</strong> ${esc(labels[s.number] || other[s.number] || s.name)}</li>`).join('')}</ul>`;
     return `<section class="emergency"><h2>${tr('Emergency numbers — France', 'Numéros d’urgence — France')}</h2>
-      ${list(services.filter(s => labels[s.number]))}
+      ${list(main)}
       <details><summary>${tr('Other services', 'Autres services')}</summary>${list(services.filter(s => !labels[s.number]))}</details></section>`;
   } catch { return '' }
 }
@@ -611,7 +616,7 @@ async function topicPage(id, open, y) {
       <div class="body" id="cb-${esc(c.id)}"><div class="rcards">${(c.read || []).map(rcard).join('') || `<p class="muted">${tr('Nothing picked for this yet — try searching.', 'Pas encore de sélection. Essayez la recherche.')}</p>`}</div></div></div>`).join('');
   const limLi = l => `<li>${esc(l.text)}${l.src ? ` <span class="lim-src">— <a href="${hrefFor(l)}">${esc(l.src.publisher || l.src.title)}${l.page ? ', p. ' + l.page : ''}</a></span>` : l.zim ? ` <span class="lim-src">— <a href="${hrefFor(l)}">${tr('encyclopedia', 'encyclopédie')}</a></span>` : ''}</li>`;
   const LIM = 4, lims = t.limits || [];
-  const limits = lims.length ? `<section class="limits" aria-labelledby="lim"><h2 id="lim">${ico('warn')}${tr('Stop and get help when…', 'Arrêtez-vous et demandez de l’aide si…')}</h2><ul>${lims.slice(0, LIM).map(limLi).join('')}</ul>${lims.length > LIM ? `<details><summary>${tr('Show all', 'Afficher les')} ${lims.length} ${tr('warnings', 'avertissements')}</summary><ul>${lims.slice(LIM).map(limLi).join('')}</ul></details>` : ''}</section>` : '';
+  const limits = lims.length ? `<section class="limits" aria-labelledby="lim"><h2 id="lim">${ico('warn')}${tr('Stop and get help when…', 'Consignes de sécurité')}</h2><ul>${lims.slice(0, LIM).map(limLi).join('')}</ul>${lims.length > LIM ? `<details><summary>${tr('Show all', 'Afficher les')} ${lims.length} ${tr('warnings', 'avertissements')}</summary><ul>${lims.slice(LIM).map(limLi).join('')}</ul></details>` : ''}</section>` : '';
   const disagree = (t.gaps?.disagree || []).length ? `<div class="disagree"><b>${tr('Sources disagree', 'Les sources divergent')}</b><ul>${t.gaps.disagree.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
   const route = (t.route || []).length ? `<h2>${tr('Your learning route', 'Votre parcours d’apprentissage')}</h2><p class="muted small">${tr('Ticks are your own notes on this device. Reading or watching is not the same as practising safely.', 'Votre progression reste sur cet appareil. La lecture et les vidéos ne remplacent pas la pratique encadrée.')}</p>
     <ol class="route">${t.route.map((s, i) => { const k = id + ':' + i, p = progress[k] || {}; return `<li class="step${p.practised ? ' done' : ''}"><h3>${esc(s.title.replace(/^Step \d+:\s*/i, ''))}</h3>${s.goal ? `<p class="goal">${esc(s.goal)}</p>` : ''}
@@ -627,7 +632,7 @@ async function topicPage(id, open, y) {
       ${(t.choices || []).length ? `<p class="ask" id="askh">${learn ? tr('Where do you want to start?', 'Par où voulez-vous commencer ?') : tr('What’s happening?', 'Que se passe-t-il ?')}</p><div class="situations" aria-labelledby="askh">${sits}</div>` : ''}
       <div class="gnarrow">${limits}${disagree}</div>
       ${route}
-      ${vids.length ? secHead(tr('Videos for this', 'Vidéos associées'), `${vids.length} ${tr('picked video', 'vidéo sélectionnée')}${vids.length > 1 ? 's' : ''}`) + rail(vids.map(v => vcard(v)).join('')) : ''}
+      ${vids.length ? secHead(tr('Videos for this', 'Vidéos associées'), `${vids.length} ${vids.length > 1 ? tr('picked videos', 'vidéos sélectionnées') : tr('picked video', 'vidéo sélectionnée')}`) + rail(vids.map(v => vcard(v)).join('')) : ''}
       ${sec('prep', tr('Get ready before it happens', 'Se préparer à l’avance'), t.prepare)}
       ${sec('book', tr('Go deeper: full manuals & articles', 'Pour aller plus loin — manuels et articles complets'), t.learn)}
       ${(t.gaps?.missing || []).length ? `<details class="more"><summary>${ico('warn')}<span>${tr('Not in this library', 'Absent de la bibliothèque')}</span></summary><div class="body"><p class="muted small" style="margin-top:0">${tr('Looked for but not found when this guide was put together (October 2026):', 'Éléments introuvables lors de la rédaction de ce guide')}</p><ul>${t.gaps.missing.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : ''}
@@ -1369,14 +1374,18 @@ async function results(q, kind) {
   const g = kind === 'all' ? topicMatches(q) : [];
   out.innerHTML = `${g.length ? `<h2>${tr('Start with a guide', 'Commencer par un guide')}</h2>${g.map(({ t, c }) => `<a class="ghit" href="#/t/${t.id}${c ? '/' + c.id : ''}" ${tcStyle(t.id)}><span class="ico">${ico(t.id)}</span><span><b>${esc(SHORT[t.id] || t.title)}${c ? ' — ' + esc(c.label) : ''}</b><small>${tr('Picked pages with exact page numbers and safety limits', 'Sélection de pages avec références précises et consignes de sécurité')}</small></span></a>`).join('')}` : ''}
     <div id="spass"></div><div id="svid"></div><div id="sres"></div><div id="szim"></div>`;
-  const said = (any, broke) => { if (seq === searchSeq) $('#sstat').textContent = (any ? 'Results for “' : broke ? 'Search isn’t responding for “' : 'No results for “') + q + '”' };
+  const said = (any, broke) => {
+    if (seq !== searchSeq) return;
+    const label = any ? tr('Results for', 'Résultats pour') : broke ? tr('Search isn’t responding for', 'La recherche ne répond pas pour') : tr('No results for', 'Aucun résultat pour');
+    $('#sstat').textContent = label + tr(' “', ' « ') + q + tr('”', ' »');
+  };
   if (kind === 'wiki') return said(await zimResults(q, $('#szim'), 40));
   // Each part answers whether it found anything; "nothing matched" shows once, only when none did.
   const parts = kind === 'all' || kind === 'read' ? [passages(q, seq)] : [];
   // Each part shows as soon as it answers: the video search can take much longer than the rest.
   const find = k => api('/api/find?q=' + encodeURIComponent(q) + '&kind=' + k);
   // null: this part failed. Its message stays, and no "nothing matched" replaces it
-  const failed = e => { if (seq === searchSeq) $('#sres').innerHTML = errorBox(e, 'Search isn’t responding.') + '<p class="small muted">The library may be busy rebuilding its index. Try again in a minute.</p>'; return null };
+  const failed = e => { if (seq === searchSeq) $('#sres').innerHTML = errorBox(e, tr('Search isn’t responding.', 'La recherche ne répond pas.')) + `<p class="small muted">${tr('The library may be busy rebuilding its index. Try again in a minute.', 'La bibliothèque est peut-être en train de reconstruire son index. Réessayez dans une minute.')}</p>`; return null };
   $('#sres').innerHTML = `<p class="loading">${tr('Searching…', 'Recherche…')}</p>`;   // until results come, or every part has answered
   if (kind === 'video') parts.push(find('video').then(d => {
     if (seq === searchSeq && d.results.length) $('#sres').innerHTML = `<div class="vgrid" style="margin-top:14px">${d.results.map(r => vcard(r)).join('')}</div>`;

@@ -1,5 +1,6 @@
 """French desktop, with temporary guides and tiny local map and library fixtures."""
 import importlib.util
+import io
 import json
 import shutil
 import sqlite3
@@ -8,7 +9,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 from app.tests import test_map_wording, test_setup
@@ -19,9 +20,47 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class FrenchAPI(test_map_wording.MapHTTP):
     def api(self, path, **headers):
-        from urllib.request import Request
         with urlopen(Request(self.origin + '/api/' + path, headers=headers), timeout=5) as response:
             return json.load(response)
+
+    def test_chat_uses_the_active_guide_and_french_safety_rules(self):
+        assistant = self.server.assistant
+        self.server.LIB.mkdir()
+        (self.server.LIB / 'catalog.json').write_text('[]')
+        self.enterContext(patch.object(self.server, '_cat', {'mtime': 0}))
+        self.enterContext(patch.multiple(assistant, S=self.server, LOCAL=None, _status={'at': 0}))
+        for lang, chosen in [('fr', False), ('fr', True), ('en', False)]:
+            with self.subTest(lang=lang, text_only=chosen), patch.object(assistant, 'CHOSEN', chosen):
+                reply = io.BytesIO(b'data: {"choices":[{"delta":{"content":"OK"}}]}\n')
+                models = io.BytesIO(json.dumps({'data': [{'id': assistant.MODEL}]}).encode())
+                body = dict(lang=lang, about='topic:hurt', messages=[dict(role='user', content='?')])
+                req = Request(self.origin + '/api/chat', json.dumps(body).encode(), {'Content-Type': 'application/json'})
+                assistant._status['at'] = 0
+                with patch.object(assistant, 'model_open', side_effect=[models, reply]) as model, urlopen(req, timeout=5) as response:
+                    self.assertIn(b'"done"', response.read())
+                messages = json.loads(model.call_args.args[0].data)['messages']
+                prompt, guide = (m['content'] for m in messages[:2])
+                if lang == 'fr':
+                    self.assertIn("Quelqu'un est blessé ou malade", guide)
+                    for rule in ('français simple', 'Javel', '911', '15/18/112', '3 min', 'pastilles',
+                                 'iode uniquement sur ordre du préfet', '230 V / 50 Hz'):
+                        self.assertIn(rule, prompt)
+                else:
+                    self.assertNotIn('Javel', prompt)
+                    self.assertIn(json.loads((ROOT / 'content/topics/hurt.json').read_bytes())['title'], guide)
+
+    def test_trust_labels_follow_language_without_changing_ranking(self):
+        manual = dict(id='clinical-fe3d008bfe1dd1a2', path='manual.pdf', title='Manual', kind='pdf', publisher='CDC')
+        self.server.LIB.mkdir()
+        (self.server.LIB / 'catalog.json').write_text(json.dumps([manual]))
+        self.enterContext(patch.object(self.server, '_cat', {'mtime': 0}))
+        self.assertEqual(self.server.trust(manual), ('Government guidance', 1.4))
+        for lang, label in [('fr', 'Recommandations gouvernementales'), ('en', 'Government guidance')]:
+            self.assertEqual(self.server.trust(manual, lang=lang), (label, 1.4))
+            self.assertEqual(self.api('doc/' + manual['id'] + '?lang=' + lang)['trust'], label)
+            guides = self.api('topics?lang=' + lang)
+            sources = [item['src'] for t in guides for c in t['choices'] for item in c.get('read', []) if 'src' in item]
+            self.assertIn(label, [s['trust'] for s in sources])
 
     def test_emergency(self):
         for suffix in ('', '?country=FR'):
@@ -135,6 +174,20 @@ class CopyAddress(test_setup.Base):
 
 
 class Search(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('node'), 'requires Node')
+    def test_short_numbers_require_the_french_emergency_choice(self):
+        script = """require('./web/words.js');
+            const fr = require('./content/topics-fr/hurt.json'), en = require('./content/topics/hurt.json');
+            const rank = (q, t) => SearchWords.rankTopics(q, [t], new Set()).map(r => r.c?.id);
+            console.log(JSON.stringify(['15', '17', '18'].map(q => [
+              rank(' ' + q + ' ', fr), rank(q, en), rank(q + ' ans', fr)
+            ])));"""
+        results = json.loads(subprocess.check_output(['node', '-e', script], cwd=ROOT, text=True))
+        for french, english, age in results:
+            self.assertEqual(french, ['numeros-urgence'])
+            self.assertEqual(english, [])
+            self.assertNotIn('numeros-urgence', age)
+
     @unittest.skipUnless(shutil.which('node'), 'requires Node')
     def test_french_filler_and_english_son(self):
         from app.tests.test_topic_search import QSTOP

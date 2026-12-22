@@ -90,6 +90,7 @@
     "pompiers",
     "secours",
     "15",
+    "17",
     "18",
     "112",
     "114",
@@ -124,8 +125,8 @@
   "choices": [
     {
       "id": "numeros-urgence",
-      "label": "Qui appeler ? 15, 18, 112, 114 ou 196",
-      "hint": "SAMU 15, pompiers 18, urgence européenne 112, par SMS 114, secours en mer 196, centre antipoison d'Angers 02 41 48 21 21",
+      "label": "Qui appeler ? 15, 17, 18, 112, 114 ou 196",
+      "hint": "SAMU 15, police ou gendarmerie 17, pompiers 18, urgence européenne 112, par SMS 114, secours en mer 196, centre antipoison d'Angers 02 41 48 21 21",
       "read": [
         {
           "doc": "clinical-fe3d008bfe1dd1a2",
@@ -663,7 +664,7 @@
   ],
   "limits": [
     {
-      "text": "En France : 15 (SAMU), 18 (pompiers), 112 (partout en Europe), 114 par SMS si vous ne pouvez pas parler, 196 pour un secours en mer. Certaines vidéos citent un numéro américain ou britannique : ne le composez pas."
+      "text": "En France : 15 (SAMU), 17 (police ou gendarmerie), 18 (pompiers), 112 (partout en Europe), 114 par SMS si vous ne pouvez pas parler, 196 pour un secours en mer. Certaines vidéos citent un numéro américain ou britannique : ne le composez pas."
     },
     {
       "text": "Hémorragie d'un bras ou d'une jambe : si appuyer ne suffit pas ou n'est pas possible, posez un garrot à 5–7 cm au-dessus de la plaie, jamais sur une articulation. Serrez jusqu'à l'arrêt du sang, notez l'heure, ne desserrez pas, appelez le 15. (Source : PSC, juillet 2026.)"
@@ -678,7 +679,7 @@
       "text": "Produit avalé ou intoxication : ne faites pas vomir, ne donnez rien à boire. Centres antipoison, jour et nuit : Angers 02 41 48 21 21, Lille 0800 59 59 59, Paris 01 40 05 48 48. Malaise, convulsions ou gêne pour respirer : le 15 d'abord."
     },
     {
-      "text": "Brûlure : au moins 10 minutes, si possible 20, sous l'eau courante tempérée à faible pression. Ôtez bagues et vêtements qui ne collent pas. Brûlure plus grande que la moitié de la paume, au visage, aux mains, chimique ou électrique : appelez le 15. Rien sur la plaie, ne percez pas les cloques. (Source : PSC, juillet 2026.)"
+      "text": "Brûlure : au moins 10 minutes, si possible 20, sous l'eau courante tempérée à faible pression. Ôtez bagues et vêtements qui ne collent pas. Appelez le 15 si la brûlure dépasse la moitié de la paume, touche le visage, le cou, les mains ou une articulation, ou fait tout le tour d'un membre. Appelez aussi le 15 pour une brûlure chimique, électrique ou chez l'enfant. Rien sur la plaie, ne percez pas les cloques. (Source : PSC, juillet 2026.)"
     },
     {
       "text": "Ne répond pas mais respire : mettez la personne sur le côté, sauf après un accident ou une chute : laissez-la alors sur le dos et surveillez sa respiration ; ne la tournez que si elle vomit. (Source : PSC, juillet 2026.)"
