@@ -1098,3 +1098,11 @@ label.appearance{display:flex;align-items:center;justify-content:space-between;g
   .top-appearance .app-ico,.top-appearance .app-chev{color:ButtonText}
   .top-appearance:has(select:focus-visible){outline:3px solid Highlight;outline-offset:2px}
 }
+
+/* French emergency directory on Guides */
+.emergency { border: 1px solid var(--line2); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; }
+.emergency h2 { margin: 0; font-size: 1.15rem; }
+.emergency ul { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px 18px; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); }
+.emergency li { display: flex; align-items: baseline; gap: 10px; font-size: .92rem; }
+.emergency strong { color: var(--accent); min-width: 3ch; font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emergency summary { cursor: pointer; color: var(--accent); font-weight: bold; }

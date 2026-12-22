@@ -150,6 +150,7 @@ def layers(geo, archives):
     box = ','.join(map(str, BOUNDS))
     departments = ','.join(DEPARTMENTS)
     tool('build_map.py', packages[0], geo / 'national.sqlite', '--also', packages[1],
+         '--water-osm', pbfs[0], '--water-osm', pbfs[1],
          '--source', f'OpenStreetMap contributors, via Geofabrik {", ".join(EXTRACTS)} ({ODBL})',
          '--data-as-of', as_of, '--bounds=' + box, '--region', TITLE, '--no-buildings', '--no-waterways')
     tool('build_coast.py', pbfs[0], geo / 'national.sqlite', '--also', pbfs[1],

@@ -5,6 +5,8 @@
 (() => {
   const $ = s => document.querySelector(s);
   const main = $('#main'), live = $('#live');
+  const french = () => document.documentElement.lang === 'fr';
+  const wording = (en, fr) => french() ? fr : en;
   const languageHasFocus = () => $('#languageSettings')?.contains(document.activeElement);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const WIN = document.documentElement.classList.contains('plat-win');
@@ -45,22 +47,23 @@
   function size(b) {
     if (b == null || !isFinite(b)) return '';
     const g = b / UNIT ** 3;
-    if (g >= 100) return Math.round(g).toLocaleString() + ' GB';
-    if (g >= 1) return g.toFixed(1) + ' GB';
+    if (g >= 100) return Math.round(g).toLocaleString() + wording(' GB', ' Go');
+    if (g >= 1) return g.toFixed(1) + wording(' GB', ' Go');
     const m = b / UNIT ** 2;
-    return (m >= 10 ? Math.round(m) : m.toFixed(1)) + ' MB';
+    return (m >= 10 ? Math.round(m) : m.toFixed(1)) + wording(' MB', ' Mo');
   }
-  const ram = b => Math.round(b / 1024 ** 3) + ' GB';   // memory is counted in binary by both systems
-  const rate = bps => bps > 0 ? (bps / UNIT ** 2 >= 10 ? Math.round(bps / UNIT ** 2) : (bps / UNIT ** 2).toFixed(1)) + ' MB/s' : '';
+  const ram = b => Math.round(b / 1024 ** 3) + wording(' GB', ' Go');   // memory is counted in binary by both systems
+  const rate = bps => bps > 0 ? (bps / UNIT ** 2 >= 10 ? Math.round(bps / UNIT ** 2) : (bps / UNIT ** 2).toFixed(1)) + wording(' MB/s', ' Mo/s') : '';
   function eta(s) {
     if (s == null || !isFinite(s) || s < 0) return '';
+    if (french()) return s < 60 ? 'moins d’une minute restante' : 'environ ' + Math.round(s / 60) + ' min restantes';
     if (s < 60) return 'under a minute left';
     const m = Math.round(s / 60);
     if (m < 60) return `about ${m} min left`;
     const h = Math.floor(m / 60), r = m % 60;
     return `about ${h} h${r ? ` ${r} min` : ''} left`;
   }
-  const retryIn = s => `The server is busy. Retrying in ${s < 60 ? 'under a minute' : Math.ceil(s / 60) + ' min'}`;
+  const retryIn = s => french() ? `Serveur occupé. Nouvel essai dans ${s < 60 ? 'moins d’une minute' : Math.ceil(s / 60) + ' min'}` : `The server is busy. Retrying in ${s < 60 ? 'under a minute' : Math.ceil(s / 60) + ' min'}`;
   const home = p => String(p || '').replace(/^\/Users\/[^/]+/, '~').replace(/^[A-Z]:\\Users\\[^\\]+\\/i, '');   // ~/… on a Mac; Documents\… on Windows, as Explorer names it
 
   /* ------------------------------------------------------------ the engine */
@@ -142,6 +145,7 @@
   const mapAdds = () => choice.map && choice.map !== 'none' && choice.map !== mapNow() && mapNow() !== 'us' ? mapById(choice.map) : null;
   function packSummary(p) {
     const text = p.summary || '';
+    if (french() && p.id === 'small') return 'Une sélection de guides, manuels et vidéos à consulter hors ligne.';
     if (p.id !== 'medium' || !maps().length || skippedMap()) return text;
     // The manifest describes the archive's bundled map. Setup replaces it with the chosen state map.
     const state = selectedState();
@@ -242,6 +246,12 @@
     else if (view === 'copy') copyView();
     if (focus && !languageHasFocus()) { const h = main.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } scrollTo(0, 0) }
   }
+  let previousFrench = french();
+  document.addEventListener?.('lastbook:languagechange', () => {
+    if (previousFrench === french()) return;
+    previousFrench = french();
+    if (S && view !== 'done') keepFocus(() => render(false));
+  });
   function keepFocus(draw) {   // the control that had focus has it again after the redraw, so a keyboard user stays where they were
     const a = document.activeElement, inMain = a && a !== main && main.contains(a);
     const sel = !inMain ? '' : a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.act ? `[data-act="${CSS.escape(a.dataset.act)}"]`
@@ -386,6 +396,10 @@
     b.textContent = mapMissing() ? 'Choose your state to continue' : !c ? 'Download and install' : parts.length ? 'Get ' + parts.join(parts.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1') : 'Nothing to add';
     let key = mapMissing() ? 'setup.chooseRegionFirst' : !c ? 'setup.install' : parts.length ? null : 'setup.nothingToAdd';   // "Get …" names the parts, and stays English
     if (newPack && choice.pack === c.pack && !mapMissing()) { b.textContent = 'Download and install update'; key = 'setup.installUpdate' }
+    if (!key && french()) {
+      const additions = [newPack && packById(choice.pack).title, newAi && 'l’IA locale', newMap && 'la carte ' + newMap.title, newAddresses && !newMap && 'la recherche d’adresses'];
+      b.textContent = 'Installer ' + additions.filter(Boolean).join(', ');
+    }
     if (key) b.setAttribute('data-i18n', key);
     else { b.removeAttribute('data-i18n'); b.removeAttribute('lang'); b.removeAttribute('dir') }   // "Get …" is English again: no language left from an earlier label
     tr($('#sum')); tr(b);
@@ -452,7 +466,7 @@
   const srv = { open: false, address: '', models: null, note: '', ok: false, heading: false };
   function serverBox() {
     const ms = S.model_server, firstRun = !cur();
-    const after = firstRun ? ' Used once setup is done.' : '';
+    const after = firstRun ? wording(' Used once setup is done.', ' Utilisé après la configuration.') : '';
     const note = srv.note ? `<p class="s-note${srv.ok ? ' ok' : ''}" id="srvNote" role="status">${esc(srv.note)}</p>` : '';
     const head = (small, key) => `<div class="s-row">${ico('ai', 's-ri')}<span><b${i18n('setup.modelServer')}>Model server on this computer</b><small${key ? i18n(key) : ''}>${small}</small></span>`;
     // First-run Setup shows only a link until the person opens the chooser or has chosen a server.
@@ -462,19 +476,19 @@
   }
   function serverRow(ms, head, after, note) {
     if (!srv.open) return ms
-      ? `<div class="s-have">${head(`${esc(ms.model)} at ${esc(ms.address)} · answers instead of the local AI.${after}`)}
-          <span class="s-confirm"><button class="btn plain" id="srvOpen">Change</button><button class="btn plain" id="srvStop">Stop using</button></span></div></div>${note}`
+      ? `<div class="s-have">${head(`${esc(ms.model)} ${wording('at', 'sur')} ${esc(ms.address)} · ${wording('answers instead of the local AI.', 'répond à la place de l’IA locale.')}${after}`)}
+          <span class="s-confirm"><button class="btn plain" id="srvOpen">${wording('Change', 'Modifier')}</button><button class="btn plain" id="srvStop">${wording('Stop using', 'Désactiver')}</button></span></div></div>${note}`
       : `<div class="s-have">${head('Use a model you already run with Ollama or llama.cpp, instead of the local AI.', 'setup.modelServerAbout')}
           <button class="btn plain" id="srvOpen"${i18n('setup.choose')}>Choose…</button></div></div>${note}`;
     const opts = (srv.models || []).map(m => `<option${ms && ms.model === m ? ' selected' : ''}>${esc(m)}</option>`).join('');
-    return `<div class="s-have s-srv">${head(`Lastbook asks only this computer, and only when you press List models.${after}`)}</div>
+    return `<div class="s-have s-srv">${head(`${wording('Lastbook asks only this computer, and only when you press List models.', 'Lastbook interroge uniquement cet ordinateur quand vous demandez la liste des modèles.')}${after}`)}</div>
         <div class="s-srv-in">
-          <label class="s-maplabel" for="srvAddr">Address</label>
+          <label class="s-maplabel" for="srvAddr">${wording('Address', 'Adresse')}</label>
           <input id="srvAddr" class="s-select" inputmode="url" autocomplete="off" spellcheck="false" placeholder="127.0.0.1:11434" value="${esc(srv.address)}" aria-describedby="srvHint">
-          <p class="s-hint" id="srvHint">Ollama uses port 11434, llama.cpp port 8080. A server that needs a key does not work yet.</p>
-          ${opts ? `<label class="s-maplabel" for="srvModel">Model</label><select id="srvModel" class="s-select">${opts}</select>` : ''}
-          <div class="s-go left">${opts ? '<button class="btn" id="srvUse">Use this model</button><button class="btn plain" id="srvList">List again</button>' : '<button class="btn" id="srvList">List models</button>'}
-            <button class="s-link" id="srvCancel">Cancel</button></div>
+          <p class="s-hint" id="srvHint">${wording('Ollama uses port 11434, llama.cpp port 8080. A server that needs a key does not work yet.', 'Ollama utilise le port 11434 et llama.cpp le port 8080. Les serveurs qui demandent une clé ne sont pas pris en charge.')}</p>
+          ${opts ? `<label class="s-maplabel" for="srvModel">${wording('Model', 'Modèle')}</label><select id="srvModel" class="s-select">${opts}</select>` : ''}
+          <div class="s-go left">${opts ? `<button class="btn" id="srvUse">${wording('Use this model', 'Utiliser ce modèle')}</button><button class="btn plain" id="srvList">${wording('List again', 'Actualiser')}</button>` : `<button class="btn" id="srvList">${wording('List models', 'Lister les modèles')}</button>`}
+            <button class="s-link" id="srvCancel">${wording('Cancel', 'Annuler')}</button></div>
         </div></div>${note}`;
   }
   function renderServer(focus) {
@@ -603,10 +617,10 @@
     const c = cur() || {}, p = packById(c.pack), r = copyTo || {};
     const need = p && p.installed_bytes;
     main.innerHTML = `<h1 data-i18n="setup.copyTitle">Copy for someone else</h1>
-      <p class="lead">Copy the ${esc(p ? p.title : 'Lastbook')} library${need ? ` (${size(need)})` : ''} to ${esc(r.disk || home(r.path || ''))}, with a START-HERE.txt that says how to set it up on another computer.</p>
-      <div class="s-have"><div class="s-row">${ico('folder', 's-ri')}<span><b>${esc(home(r.path || ''))}</b><small>${r.free_bytes != null ? size(r.free_bytes) + ' free there' : ''}</small></span></div></div>
-      <p class="s-note">Not copied: your settings, saved things, chats, notes, address search and the local AI. Only the library’s own files go onto the drive, and each is read back from the drive to make sure it arrived whole.</p>
-      <p class="s-two"><button class="btn big" id="copyGo">Copy</button> <button class="btn big plain" id="copyBack">Back</button></p>
+      <p class="lead">${french() ? `Copier la bibliothèque ${esc(p ? p.title : 'Lastbook')} sur ${esc(r.disk || home(r.path || ''))} avec le guide d’installation START-HERE.txt.` : `Copy the ${esc(p ? p.title : 'Lastbook')} library${need ? ` (${size(need)})` : ''} to ${esc(r.disk || home(r.path || ''))}, with a START-HERE.txt that says how to set it up on another computer.`}</p>
+      <div class="s-have"><div class="s-row">${ico('folder', 's-ri')}<span><b>${esc(home(r.path || ''))}</b><small>${r.free_bytes != null ? size(r.free_bytes) + wording(' free there', ' disponibles') : ''}</small></span></div></div>
+      <p class="s-note">${wording('The library and its offline address indexes are copied and checked. Settings, saved items, chats, notes and the local AI stay on this computer.', 'La bibliothèque et ses index d’adresses hors ligne sont copiés et vérifiés. Les paramètres, favoris, discussions, notes et l’IA locale restent sur cet ordinateur.')}</p>
+      <p class="s-two"><button class="btn big" id="copyGo">${wording('Copy', 'Copier')}</button> <button class="btn big plain" id="copyBack">${wording('Back', 'Retour')}</button></p>
       <p class="s-note" id="haveNote"${note ? '' : ' hidden'}>${esc(note)}</p>`;
     $('#copyBack').onclick = () => go('manage');
     $('#copyGo').onclick = async () => {
@@ -619,10 +633,10 @@
   }
   function copiedView() {
     const r = (S.job && S.job.result) || {};
-    main.innerHTML = `<div class="s-done">${ico('ok', 's-big')}<h1>Copied</h1>
-      <p class="lead">The drive now holds the library (${r.files || 0} files${r.bytes ? ', ' + size(r.bytes) : ''}, each read back and checked) and ${esc(r.start_here || 'START-HERE.txt')}, which says how to set it up on another computer.</p>
-      <p class="s-note"><b>Eject the drive before you unplug it</b>, so the last files are written.</p>
-      <button class="btn big" id="back">Back to Library and local AI</button></div>`;
+    main.innerHTML = `<div class="s-done">${ico('ok', 's-big')}<h1>${wording('Copied', 'Copie terminée')}</h1>
+      <p class="lead">${french() ? `Le disque contient la bibliothèque (${r.files || 0} fichiers vérifiés) et le guide ${esc(r.start_here || 'START-HERE.txt')}.` : `The drive now holds the library (${r.files || 0} files${r.bytes ? ', ' + size(r.bytes) : ''}, each read back and checked) and ${esc(r.start_here || 'START-HERE.txt')}, which says how to set it up on another computer.`}</p>
+      <p class="s-note">${wording('Eject the drive before you unplug it, so the last files are written.', 'Éjectez le disque avant de le débrancher pour terminer l’écriture des fichiers.')}</p>
+      <button class="btn big" id="back">${wording('Back to Library and local AI', 'Retour à Bibliothèque et IA locale')}</button></div>`;
     live.textContent = 'Copied.';
     S.job = null;
     $('#back').onclick = async () => { S = await call('state').catch(() => S); go('manage') };
@@ -634,6 +648,7 @@
     const ai = ck.model_ok === false, map = ck.map_ok === false, files = (ck.damaged || 0) - (ai ? 1 : 0) - (map ? 1 : 0);   // 'damaged' counts the AI file and the map too
     const what = ck.repaired ? `${ck.damaged} damaged or missing, repaired`
       : [files ? `${files} damaged or missing` : '', ai ? 'the local AI file did not match' : '', map ? 'the detailed map is damaged' : ''].filter(Boolean).join(' · ') || 'every file as published';
+    if (french()) return `Dernière vérification le ${esc(new Date(ck.at).toLocaleDateString('fr'))} · ${ck.repaired ? 'réparation effectuée' : ck.damaged ? ck.damaged + ' fichiers endommagés ou absents' : 'tous les fichiers sont conformes'}`;
     return `Last checked ${esc(when)} · ${what}`;
   }
   async function act(path, done, body) {
@@ -729,26 +744,30 @@
     const showPct = !bar.classList.contains('busy');
     bar.firstChild.style.width = (showPct ? pct : 100) + '%';
     if (showPct) bar.setAttribute('aria-valuenow', Math.round(pct)); else bar.removeAttribute('aria-valuenow');
+    const fr = globalThis.document?.documentElement?.lang === 'fr';
+    const progress = (done = it.bytes_done) => `${size(done)} ${fr ? 'sur' : 'of'} ${size(it.bytes_total)}`;
+    const after = fr ? ', après le précédent' : ', after the one above';
     let t = '';
     if (it.state === 'done') t = it.bytes_total ? size(it.bytes_total) : '';
-    else if (it.state === 'downloading') t = [`${size(it.bytes_done)} of ${size(it.bytes_total)}`, it.retry_in_s ? retryIn(it.retry_in_s) : rate(it.rate_bps), eta(it.eta_s)].filter(Boolean).join(' · ');
-    else if (it.kind === 'copy' && it.state === 'waiting') t = it.bytes_total ? `${size(it.bytes_total)} to copy` : '';   // a copy's lines come before a download's: it downloads nothing
-    else if (it.kind === 'copy' && (it.state === 'copying' || it.state === 'paused' || it.state === 'failed')) t = [`${size(it.bytes_done)} of ${size(it.bytes_total)} copied and checked`, it.state === 'copying' ? rate(it.rate_bps) : '', it.state === 'copying' ? eta(it.eta_s) : ''].filter(Boolean).join(' · ');
-    else if (it.state === 'paused' && noDownload(it)) t = `${STOPPED[it.paused_from] || 'Stopped'}${it.paused_from === 'unpacking' && it.bytes_done && it.bytes_total ? ` at ${size(it.bytes_done)} of ${size(it.bytes_total)}` : ''}. Nothing to download.`;
-    else if (S.job && S.job.check && !it.bytes_done && (it.state === 'waiting' || it.state === 'paused')) t = it.bytes_total ? `Already on this computer: ${size(it.bytes_total)} to check${afterAbove(it) ? ', after the one above' : ''}` : '';
-    else if (it.state === 'waiting' && !it.bytes_done && checkOnly(it)) t = it.bytes_total ? `Already on this computer: ${size(it.bytes_total)} to check${afterAbove(it) ? ', after the one above' : ''}` : '';
-    else if ((it.state === 'waiting' || it.state === 'paused') && !it.bytes_done) t = it.bytes_total ? `${size(it.bytes_total)} to download${behind(it) ? ', after the one above' : ''}` : '';
- else if (it.state === 'paused' || it.state === 'waiting' || it.state === 'failed') t = it.bytes_total && it.bytes_done ? `${size(it.bytes_done)} of ${size(it.bytes_total)}` : '';
+    else if (it.state === 'downloading') t = [progress(), it.retry_in_s ? retryIn(it.retry_in_s) : rate(it.rate_bps), eta(it.eta_s)].filter(Boolean).join(' · ');
+    else if (it.kind === 'copy' && it.state === 'waiting') t = it.bytes_total ? `${size(it.bytes_total)} ${fr ? 'à copier' : 'to copy'}` : '';   // a copy's lines come before a download's: it downloads nothing
+    else if (it.kind === 'copy' && (it.state === 'copying' || it.state === 'paused' || it.state === 'failed')) t = [`${progress()} ${fr ? 'copiés et vérifiés' : 'copied and checked'}`, it.state === 'copying' ? rate(it.rate_bps) : '', it.state === 'copying' ? eta(it.eta_s) : ''].filter(Boolean).join(' · ');
+    else if (it.state === 'paused' && noDownload(it)) t = fr ? `En pause${it.paused_from === 'unpacking' && it.bytes_done && it.bytes_total ? ' · ' + progress() : ''}. Rien à télécharger.` : `${STOPPED[it.paused_from] || 'Stopped'}${it.paused_from === 'unpacking' && it.bytes_done && it.bytes_total ? ` at ${progress()}` : ''}. Nothing to download.`;
+    else if (S.job && S.job.check && !it.bytes_done && (it.state === 'waiting' || it.state === 'paused')) t = it.bytes_total ? `${fr ? 'Déjà disponible · ' : 'Already on this computer: '}${size(it.bytes_total)} ${fr ? 'à vérifier' : 'to check'}${afterAbove(it) ? after : ''}` : '';
+    else if (it.state === 'waiting' && !it.bytes_done && checkOnly(it)) t = it.bytes_total ? `${fr ? 'Déjà disponible · ' : 'Already on this computer: '}${size(it.bytes_total)} ${fr ? 'à vérifier' : 'to check'}${afterAbove(it) ? after : ''}` : '';
+    else if ((it.state === 'waiting' || it.state === 'paused') && !it.bytes_done) t = it.bytes_total ? `${size(it.bytes_total)} ${fr ? 'à télécharger' : 'to download'}${behind(it) ? after : ''}` : '';
+    else if (it.state === 'paused' || it.state === 'waiting' || it.state === 'failed') t = it.bytes_total && it.bytes_done ? progress() : '';
     else if (it.state === 'verifying') {
       /* a resumed download re-reads the part it already has while the job stays 'downloading'; a check of a whole item (a repair,
          or a file already here) sets the job to 'verifying' too. Only that whole check has a true time left */
       const resumed = !!(S.job && S.job.state === 'downloading'), whole = !resumed && (it.source === 'found' || !!(S.job && S.job.repair));
-      t = !it.bytes_total ? 'Making sure every byte is right'
-        : resumed ? `Checking what is already downloaded: ${size(it.bytes_done)} so far`
-        : [`Checking: ${size(Math.min(it.bytes_done, it.bytes_total))} of ${size(it.bytes_total)}`, whole ? eta(it.eta_s) : ''].filter(Boolean).join(' · ');
+      t = !it.bytes_total ? (fr ? 'Vérification des données' : 'Making sure every byte is right')
+        : resumed ? (fr ? `Vérification du téléchargement · ${size(it.bytes_done)}` : `Checking what is already downloaded: ${size(it.bytes_done)} so far`)
+        : [`${fr ? 'Vérification · ' : 'Checking: '}${progress(Math.min(it.bytes_done, it.bytes_total))}`, whole ? eta(it.eta_s) : ''].filter(Boolean).join(' · ');
     }
-    else if (it.state === 'unpacking') t = it.bytes_total ? `Unpacking: ${size(it.bytes_done)} of ${size(it.bytes_total)}${it.eta_s != null ? ' · ' + eta(it.eta_s) : ''}` : 'Opening the files into the library folder';
-    else if (it.state === 'activating') t = it.kind === 'map' ? 'Switching to the new map' : 'Switching to the new library';
+    else if (it.state === 'unpacking') t = it.bytes_total ? `${fr ? 'Extraction · ' : 'Unpacking: '}${progress()}${it.eta_s != null ? ' · ' + eta(it.eta_s) : ''}` : fr ? 'Ouverture des fichiers dans le dossier de la bibliothèque' : 'Opening the files into the library folder';
+    else if (it.state === 'activating') t = it.kind === 'map' ? (fr ? 'Activation de la nouvelle carte' : 'Switching to the new map')
+      : (fr ? 'Activation de la nouvelle bibliothèque' : 'Switching to the new library');
     line.textContent = t;
   }
   /* the job screen's heading. A Check now is known from the engine's job (check), so also after a restart */
@@ -770,19 +789,36 @@
     }
     syncRepair(j);
     const key = j.state + '|' + errCode(j.error) + '|' + confirmCancel + '|' + j.items.map(i => i.kind + ':' + i.id + ':' + i.state).join(',');
-    const head = jobHead(j);
+    const head = french() ? ({ paused: 'En pause', failed: errCode(j.error) === 'cancelled' ? 'Annulé' : 'Arrêté' }[j.state]
+      || (j.copy ? 'Copie sur le disque' : j.check || (repair && !repair.fixed) ? 'Vérification de la bibliothèque' : repair ? 'Réparation' : 'Installation')) : jobHead(j);
     if (key !== shapeKey) {
       const had = lastAct || (document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act : null);
       lastAct = null;
       const first = !shapeKey;
       shapeKey = key;
-      const lead = jobLead(j);
+      const lead = !french() || j.state === 'failed' ? jobLead(j)
+        : j.copy ? 'Si vous fermez Lastbook, relancez la copie au même endroit pour la poursuivre.'
+        : j.check ? 'La vérification lit chaque fichier sans rien télécharger.'
+        : 'Vous pouvez continuer à utiliser cet ordinateur. Fermer Lastbook met le travail en pause.';
       main.innerHTML = `<h1>${head}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}
         ${j.state === 'failed' ? errorBox(j) : ''}
         <div class="s-items">${j.items.map(it => itemHTML(it, j)).join('')}</div>
         ${j.state === 'failed' ? '' : `<div class="s-go left">${confirmCancel
           ? `<span class="s-confirm"><span>${j.check ? 'Stop checking? Nothing is changed.' : j.copy ? 'Stop copying? What is copied stays on the drive.' : 'Stop and throw away the download?'}</span><button class="btn danger" data-act="cancel-yes">Stop</button><button class="btn plain" data-act="cancel-no">Keep going</button></span>`
           : jobControls(j)}</div>`}`;
+      if (french()) {
+        const labels = { Waiting: 'En attente', Downloading: 'Téléchargement', Paused: 'En pause', Checking: 'Vérification',
+          Unpacking: 'Extraction', Finishing: 'Finalisation', Copying: 'Copie', Done: 'Terminé', Stopped: 'Arrêté',
+          Download: 'Télécharger', Check: 'Vérifier', Unpack: 'Extraire', Finish: 'Terminer', Copy: 'Copier',
+          Cancel: 'Annuler', Stop: 'Arrêter', 'Keep going': 'Continuer', Resume: 'Reprendre', Retry: 'Réessayer',
+          'Stop checking? Nothing is changed.': 'Arrêter la vérification ? Les fichiers restent intacts.',
+          'Stop copying? What is copied stays on the drive.': 'Arrêter la copie ? Les fichiers copiés restent sur le disque.',
+          'Stop and throw away the download?': 'Arrêter et supprimer le téléchargement ?' };
+        main.querySelectorAll('.s-state, .s-steps li, [data-act], .s-confirm > span').forEach(el => {
+          const text = el.lastChild;
+          if (text?.nodeType === 3 && Object.hasOwn(labels, text.data)) text.data = labels[text.data];
+        });
+      }
       main.querySelectorAll('[data-act]').forEach(b => b.onclick = () => jobAct(b.dataset.act, b));
       const again = had && main.querySelector(`[data-act="${had}"]`) || (had && main.querySelector('[data-act]'));
       if (!languageHasFocus()) {
@@ -862,15 +898,15 @@
     const j = S.job || { items: [] }, r = j.result;   // the engine's result says what a repair did; without one, what this page saw
     const fixed = repair && (r ? !!r.repaired : repair.fixed), checked = repair && !fixed, unsure = checked && !r && !repair.sure;   // unsure: opened again late in a repair
     const got = j.items.filter(i => i.id !== 'repair' && i.id !== 'library').map(i => esc(itemTitle(i))).join(', ').replace(/, ([^,]*)$/, ' and $1');
-    main.innerHTML = `<div class="s-done">${ico('ok', 's-big')}<h1>${unsure ? 'Checked' : checked ? 'All good' : fixed ? 'Repaired' : 'Ready'}</h1>
-      <p class="lead">${unsure ? 'The library was checked and is complete. Anything that was damaged was downloaded again.' : checked ? 'The library was checked and is complete.' : fixed ? repairedWords(r || {}) : got ? `Installed: ${got}.` : j.items.some(i => i.id === 'library') ? 'The library you chose is ready to open.' : 'The library is installed.'}</p>
-      <button class="btn big" id="open">Open the library</button><p class="s-note" id="openNote" hidden></p></div>`;
+    main.innerHTML = `<div class="s-done">${ico('ok', 's-big')}<h1>${french() ? (unsure ? 'Vérification terminée' : checked ? 'Tout est en ordre' : fixed ? 'Réparation terminée' : 'Prêt') : unsure ? 'Checked' : checked ? 'All good' : fixed ? 'Repaired' : 'Ready'}</h1>
+      <p class="lead">${french() ? (checked ? 'La bibliothèque a été vérifiée.' : 'La bibliothèque est prête à être ouverte.') : unsure ? 'The library was checked and is complete. Anything that was damaged was downloaded again.' : checked ? 'The library was checked and is complete.' : fixed ? repairedWords(r || {}) : got ? `Installed: ${got}.` : j.items.some(i => i.id === 'library') ? 'The library you chose is ready to open.' : 'The library is installed.'}</p>
+      <button class="btn big" id="open">${wording('Open the library', 'Ouvrir la bibliothèque')}</button><p class="s-note" id="openNote" hidden></p></div>`;
     live.textContent = checked ? 'The library was checked.' : fixed ? 'Repaired. Ready to open.' : 'Installed. Ready to open.';
     $('#open').onclick = async () => {
-      const b = $('#open'); b.disabled = true; b.textContent = 'Opening your library…';
+      const b = $('#open'); b.disabled = true; b.textContent = wording('Opening your library…', 'Ouverture de la bibliothèque…');
       const r = await call('finish', {}).catch(e => ({ error: e.message }));   // on {ok} the app relaunches itself into the library
       if (!r || r.error) { b.disabled = false; b.textContent = 'Open the library'; const n = $('#openNote'); n.hidden = false; n.textContent = (r && r.error) || 'The library did not open. Try again.' }
-      else live.textContent = 'Opening your library…';
+      else live.textContent = wording('Opening your library…', 'Ouverture de la bibliothèque…');
     };
   }
 
@@ -896,8 +932,8 @@
       ? `<div class="s-done">${ico('warn', 's-big')}<h1>Something needs repair</h1>
         <p class="lead">${esc(what[0].toUpperCase() + what.slice(1))}. Nothing was changed or downloaded. ${repairOffer(bad, ai, map)}</p>
         <p class="s-two"><button class="btn big" id="doRepair">${ico('repair')}Repair</button> <button class="btn big plain" id="back">Not now</button></p></div>`
-      : `<div class="s-done">${ico('ok', 's-big')}<h1>All good</h1><p class="lead">Every file matches the published library. Nothing was downloaded.</p>
-        <button class="btn big" id="back">Back to Library and local AI</button></div>`;
+      : `<div class="s-done">${ico('ok', 's-big')}<h1>${wording('All good', 'Tout est en ordre')}</h1><p class="lead">${wording('Every file matches the published library. Nothing was downloaded.', 'Tous les fichiers sont conformes. Aucun téléchargement effectué.')}</p>
+        <button class="btn big" id="back">${wording('Back to Library and local AI', 'Retour à Bibliothèque et IA locale')}</button></div>`;
     live.textContent = bad || ai || map ? 'The check found damage.' : 'The library was checked. All good.';
     repair = null;
     S.job = null;

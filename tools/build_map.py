@@ -136,6 +136,27 @@ MAP_SCHEMA = '''DROP TABLE IF EXISTS feat; DROP TABLE IF EXISTS feat_idx; DROP T
       CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);'''
 
 
+def add_water_nodes(db, extracts):
+    """The GeoPackage omits pump tags. Prefer raw OSM tags at the same point, including explicit non-potability."""
+    import osmium
+    for path in extracts:
+        nodes = osmium.FileProcessor(str(path), osmium.osm.NODE).with_filter(
+            osmium.filter.TagFilter(('man_made', 'water_well'), ('pump', 'manual'), ('amenity', 'drinking_water')))
+        for node in nodes:
+            if not node.location.valid():
+                continue
+            tags = node.tags
+            lon, lat = node.location.lon, node.location.lat
+            db.execute("DELETE FROM poi WHERE cls IN ('drinking_water','water_well') AND lon=? AND lat=?", (lon, lat))
+            if tags.get('amenity') == 'drinking_water' and tags.get('drinking_water') != 'no':
+                kind = 'drinking_water'
+            elif tags.get('man_made') == 'water_well' or tags.get('pump') == 'manual':
+                kind = 'water_well'
+            else:
+                continue
+            db.execute('INSERT INTO poi(cls,name,lon,lat) VALUES(?,?,?,?)', (kind, tags.get('name', ''), lon, lat))
+
+
 def build(src, dst, metadata, buildings=True, waterways=True, others=()):
     t0 = time.time()
     dst.executescript('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;')
@@ -233,6 +254,7 @@ if __name__ == '__main__':
     ap.add_argument('src', help='extracted .gpkg (read only)')
     ap.add_argument('dst', help='map database to write (its four tables are replaced)')
     ap.add_argument('--also', action='append', default=[], help='another overlapping Geofabrik GeoPackage (repeatable)')
+    ap.add_argument('--water-osm', action='append', help='OSM extract for wells, hand pumps and taps (repeatable)')
     ap.add_argument('--source', default='OpenStreetMap contributors, via Geofabrik socal-latest-free.gpkg.zip (ODbL 1.0)', help='meta.source')
     ap.add_argument('--data-as-of', default='2026-10-25T21:21:21Z', help='meta.data_as_of: the date in the extract\'s README')
     ap.add_argument('--bounds', default='-121.36,32.50,-114.10,35.89', help='meta.bounds: west,south,east,north')
@@ -247,3 +269,6 @@ if __name__ == '__main__':
                    for p in (a.src, *a.also)]
         output = stack.enter_context(closing(sqlite3.connect(a.dst)))
         build(sources[0], output, metadata, buildings=not a.no_buildings, waterways=not a.no_waterways, others=sources[1:])
+        if a.water_osm:
+            with output:
+                add_water_nodes(output, a.water_osm)

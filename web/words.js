@@ -228,6 +228,7 @@
   // these words would let through in "unless" ("our water", "baby coming from"). Numbers pass too, alone or with a
   // unit ("5", "5mins", "38wks").
   const PLAIN = new Set((
+    'le la les de du des un une mon ma mes ton ta tes sa ses nos vos leurs est sont etait pas plus qui que quoi dont ou pour avec dans sur sous par sans chez vers comment faire avoir etre il elle je tu nous vous ils elles au aux ce cet cette ces se ne si tres tout tous toute toutes ' +
     'mine myself yours yourself us ours ourselves herself he itself they them their theirs these those whom whose ' +
     'whatever some any every each all both such but nor yet because whether whenever while as then than am were be ' +
     'been being has had having did doing done would shall should could may might must ought gonna wanna gotta needs ' +

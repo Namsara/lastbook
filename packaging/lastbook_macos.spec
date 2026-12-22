@@ -32,6 +32,7 @@ def clean_sysconfig():
 
 
 datas = files('web', 'web') + files('content', 'content', 'gaps.json') + files('content/topics', 'content/topics', '*.json')
+datas += files('content', 'content', 'gaps-fr.json') + files('content/topics-fr', 'content/topics-fr', '*.json')
 datas += files('content/emergency', 'content/emergency', '*.json')
 binaries = []
 hidden = ['server', 'retrieval', 'assistant', 'llm_local', 'engine.paths', 'engine.library', 'engine.safe_paths', 'engine.encyclopedias', 'engine.saved_pages', 'engine.address_search', 'engine.page_tables', 'engine.notes', 'engine.model_server', 'bridge', 'shell_macos', 'PyObjCTools.AppHelper', 'update_macos']
